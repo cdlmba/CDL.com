@@ -112,7 +112,7 @@ mustInclude(
   "sitemap.xml must include the booking URL",
 );
 
-mustInclude(home, "<title>Christopher D. Lynn</title>", "Home must set a document title");
+mustInclude(home, "<title>Christopher D. Lynn · Business &amp; Household Systems</title>", "Home must set a document title");
 mustInclude(
   home,
   'content="Build better systems. Reclaim your time. Process and intelligent AI for 5–20 person local businesses, and COO for Families at home."',
@@ -138,7 +138,7 @@ mustInclude(
 mustInclude(home, 'property="og:image:width" content="1200"', "Home og:image:width must be 1200");
 mustInclude(home, 'property="og:image:height" content="630"', "Home og:image:height must be 630");
 
-if (metaContent(home, "property", "og:title") !== "Christopher D. Lynn") {
+if (metaContent(home, "property", "og:title") !== "Christopher D. Lynn · Business &amp; Household Systems") {
   errors.push("Home og:title must match the document title");
 }
 if (

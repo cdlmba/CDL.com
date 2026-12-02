@@ -101,14 +101,14 @@ for (const [page, label] of [
   );
 }
 
-mustInclude(home, "<title>Christopher D. Lynn</title>", "Home must set a document title");
+mustInclude(home, "<title>Christopher D. Lynn · Business &amp; Household Systems</title>", "Home must set a document title");
 mustInclude(
   home,
   "Build better systems. Reclaim your time.",
   "Home must set a default description",
 );
 
-mustInclude(systems, "<title>Systems · Christopher D. Lynn</title>", "Systems must set a title");
+mustInclude(systems, "<title>Business Systems for 5–20 Person Shops · Christopher D. Lynn</title>", "Systems must set a title");
 mustInclude(systems, 'class="path-card path-systems"', "Systems must use path-systems");
 mustInclude(systems, "<h2>", "Systems must include at least one content section");
 mustInclude(
@@ -117,7 +117,7 @@ mustInclude(
   "Systems must set a meta description",
 );
 
-mustInclude(dads, "<title>Dads · Christopher D. Lynn</title>", "Dads must set a title");
+mustInclude(dads, "<title>The Systems Dad · Household Systems &amp; Field Notes</title>", "Dads must set a title");
 mustInclude(dads, 'class="path-card path-dads"', "Dads must use path-dads");
 mustInclude(dads, "<h2>", "Dads must include at least one content section");
 mustInclude(
@@ -140,7 +140,7 @@ if (/buy\.stripe\.com|stan\.store/i.test(dads)) {
   errors.push("Dads must not add a checkout link next to the no-sale claim");
 }
 
-mustInclude(about, "<title>About · Christopher D. Lynn</title>", "About must set a title");
+mustInclude(about, "<title>About Christopher D. Lynn · Program Manager &amp; Systems</title>", "About must set a title");
 mustInclude(
   about,
   '<h1 class="sr-only">About Christopher D. Lynn</h1>',
