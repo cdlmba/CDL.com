@@ -1,0 +1,11 @@
+.git/
+.github/
+.wrangler/
+.nojekyll
+.gitignore
+.assetsignore
+README.md
+package.json
+scripts/
+site/
+wrangler.jsonc

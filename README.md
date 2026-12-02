@@ -18,7 +18,9 @@ npm test         # token, page, and stack checks (Node only; no install)
 
 ## Deploy with Tailscale
 
-`index.html` is at the repository root so GitHub Pages can publish from `/` on `main`. From the repo root, on a machine already on your tailnet:
+`index.html` is at the repository root so GitHub and GitHub Pages can find it. Production is the Cloudflare Worker `cdl-com` (christopherdlynn.com), configured in `wrangler.jsonc`.
+
+From the repo root, on a machine already on your tailnet:
 
 ```bash
 # Tailnet only (HTTPS on your machine.ts.net)
