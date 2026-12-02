@@ -119,6 +119,9 @@
       .section+.section{margin-top:var(--section-gap)}.text-block{width:100%;max-width:var(--content-max)}
       .portrait{width:min(15rem,100%);aspect-ratio:1;margin:0;border-radius:50%;overflow:hidden;border:4px solid var(--surface-elevated);background:var(--background)}
       .portrait-image{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:center 14%;border-radius:50%;transform:scale(1.04)}
+      .hero-top{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:var(--space-lg) var(--space-xl);margin-bottom:var(--space-lg)}
+      .hero-top h1 span{display:block}
+      @media(max-width:767px){.hero-top{grid-template-columns:1fr;gap:var(--space-lg)}}
       .path-card{display:flex;flex-direction:column;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-left-width:var(--path-border-width);padding:var(--space-lg)}
       .path-systems{border-left-color:var(--accent-primary)}.path-dads{border-left-color:var(--accent-secondary)}
     </style>
@@ -273,22 +276,24 @@
         </button>
       </header>
       <main id="main" class="site-main" tabindex="-1">
-        <section class="section portrait-block" aria-label="Portrait">
-          <figure class="portrait">
-            <img
-              class="portrait-image"
-              src="/images/christopher-lynn-portrait.jpg"
-              alt="Head-and-shoulders portrait of Christopher D. Lynn, smiling, with a grey beard, glasses, a dark jacket, and a blue collared shirt"
-              width="675"
-              height="1024"
-              decoding="async"
-              fetchpriority="high"
-            />
-          </figure>
-        </section>
-
         <section class="section hero text-block" aria-labelledby="hero-heading">
-          <h1 id="hero-heading">Build better systems. Reclaim your time.</h1>
+          <div class="hero-top">
+            <figure class="portrait">
+              <img
+                class="portrait-image"
+                src="/images/christopher-lynn-portrait.jpg"
+                alt="Head-and-shoulders portrait of Christopher D. Lynn, smiling, with a grey beard, glasses, a dark jacket, and a blue collared shirt"
+                width="675"
+                height="1024"
+                decoding="async"
+                fetchpriority="high"
+              />
+            </figure>
+            <h1 id="hero-heading">
+              <span>Build better systems.</span>
+              <span>Reclaim your time.</span>
+            </h1>
+          </div>
           <div>
             <p class="lead">
               When work lives in text threads, side emails, and your own head,

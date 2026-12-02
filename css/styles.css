@@ -735,6 +735,25 @@ a.btn-primary:hover {
   width: 100%;
 }
 
+.hero-top {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-lg) var(--space-xl);
+  margin-bottom: var(--space-lg);
+}
+
+.hero-top h1 span {
+  display: block;
+}
+
+@media (max-width: 767px) {
+  .hero-top {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+}
+
 .portrait {
   /* Match TheSystemsDad.com circular headshot: 240px frame, no leftover rectangular pixels. */
   width: min(15rem, 100%);
