@@ -803,6 +803,54 @@ a.btn-primary:hover {
 }
 
 /* -------------------------------------------------------------------------- */
+/* Proof of Capability & Local Business Callout (CHR-116)                     */
+/* -------------------------------------------------------------------------- */
+.proof-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+  margin-top: var(--space-lg);
+}
+
+@media (min-width: 768px) {
+  .proof-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.proof-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: var(--path-border-width) solid var(--accent-primary);
+  padding: var(--space-lg);
+}
+
+.proof-card h3 {
+  font-size: clamp(1.15rem, 2vw, 1.35rem);
+  margin-bottom: var(--space-sm);
+}
+
+.proof-card p {
+  color: var(--text-secondary);
+}
+
+.callout-banner {
+  margin-top: var(--space-xl);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: var(--path-border-width) solid var(--accent-primary);
+  padding: var(--space-lg);
+}
+
+.callout-banner p {
+  color: var(--text-secondary);
+}
+
+.callout-banner .btn {
+  margin-top: var(--space-md);
+}
+
+/* -------------------------------------------------------------------------- */
 /* Placeholder copy (CHR-79)                                                  */
 /* -------------------------------------------------------------------------- */
 /*
