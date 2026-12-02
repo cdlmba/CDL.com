@@ -1,6 +1,8 @@
 {
   "name": "cdl-com",
   "compatibility_date": "2026-11-29",
+  "workers_dev": true,
+  "preview_urls": true,
   "assets": {
     "directory": ".",
     "html_handling": "auto-trailing-slash",
