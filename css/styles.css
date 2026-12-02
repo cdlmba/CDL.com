@@ -491,6 +491,11 @@ img {
 
   .js .site-header.is-nav-open .site-nav {
     display: block;
+    background: var(--surface-elevated);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: var(--space-sm) var(--space-md);
+    box-shadow: var(--shadow);
   }
 
   .js .site-header.is-nav-open .site-nav ul {
