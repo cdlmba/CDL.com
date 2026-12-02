@@ -93,6 +93,39 @@ mustInclude(
   "The Systems Dad: simple household kits, weekly Field Notes, and Pick Up Until You Find It",
   "Dads must set a meta description",
 );
+mustInclude(
+  dads,
+  'href="https://thesystemsdad.com/field-notes"',
+  "Dads must link Field Notes to thesystemsdad.com/field-notes",
+);
+mustInclude(
+  dads,
+  'href="https://christopherlynn.substack.com/"',
+  "Dads must link Substack for the weekly letter",
+);
+mustInclude(
+  dads,
+  'href="https://thesystemsdad.com/blog/2026-05-11-pick-up-until-you-find-it"',
+  "Dads must link Pick Up Until You Find It",
+);
+mustInclude(
+  dads,
+  "for sale on this page",
+  "Dads must keep the no-sale claim scoped to this page",
+);
+mustInclude(
+  dads,
+  "no kits, no checkout",
+  "Dads must name what is not sold on this page",
+);
+mustInclude(
+  dads,
+  "This page does not",
+  "Dads must say the book is not sold on this page",
+);
+if (/buy\.stripe\.com|stan\.store/i.test(dads)) {
+  errors.push("Dads must not add a checkout link next to the no-sale claim");
+}
 
 mustInclude(about, "<title>About · Christopher D. Lynn</title>", "About must set a title");
 mustInclude(about, "<h1>About</h1>", "About page must have a title");
