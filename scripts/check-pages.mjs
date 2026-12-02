@@ -83,7 +83,7 @@ mustInclude(systems, "data-content-key=", "Systems placeholders must have conten
 mustInclude(systems, "<h2>", "Systems must include at least one content section");
 mustInclude(
   systems,
-  "Christopher Lynn Systems helps 15-to-50 person teams clean up broken handoffs and end Friday calls on time.",
+  "I set up the systems a small business runs on, from how customers find you to how work gets done.",
   "Systems must set a meta description",
 );
 
