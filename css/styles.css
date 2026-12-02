@@ -1087,6 +1087,83 @@ a.btn-primary:hover {
 }
 
 /* -------------------------------------------------------------------------- */
+/* Local Business Systems Checkup (CHR-158)                                   */
+/* -------------------------------------------------------------------------- */
+.checkup-form {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.checkup-group {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: var(--space-lg);
+}
+
+.checkup-group legend {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--text-primary);
+  padding-inline: var(--space-xs);
+}
+
+.checkup-question + .checkup-question {
+  margin-top: var(--space-md);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--border);
+}
+
+.checkup-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm) var(--space-lg);
+  margin-top: var(--space-xs);
+}
+
+.checkup-options label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.checkup-result {
+  margin-top: var(--space-xl);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: var(--path-border-width) solid var(--accent-primary);
+  padding: var(--space-lg);
+}
+
+.checkup-result h2 {
+  margin-top: var(--space-sm);
+}
+
+.checkup-result h3 {
+  margin-top: var(--space-lg);
+  font-size: 1.2rem;
+}
+
+.checkup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+}
+
+.checkup-actions button.path-cta {
+  background: transparent;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* -------------------------------------------------------------------------- */
 /* Placeholder copy (CHR-79)                                                  */
 /* -------------------------------------------------------------------------- */
 /*
