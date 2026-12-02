@@ -1164,6 +1164,48 @@ a.btn-primary:hover {
 }
 
 /* -------------------------------------------------------------------------- */
+/* The Margin Method 4-step framework (CHR-165)                               */
+/* -------------------------------------------------------------------------- */
+.method-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+}
+
+@media (min-width: 640px) {
+  .method-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.method-step {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-top: var(--path-border-width) solid var(--accent-primary);
+  border-radius: 4px;
+  padding: var(--space-lg);
+}
+
+.method-num {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--accent-primary);
+  margin-bottom: var(--space-xs);
+}
+
+.method-step h3 {
+  font-size: clamp(1.15rem, 2vw, 1.35rem);
+  margin-bottom: var(--space-xs);
+}
+
+.method-step p {
+  color: var(--text-secondary);
+}
+
+/* -------------------------------------------------------------------------- */
 /* Placeholder copy (CHR-79)                                                  */
 /* -------------------------------------------------------------------------- */
 /*
