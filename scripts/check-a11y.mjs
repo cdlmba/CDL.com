@@ -134,6 +134,18 @@ mustInclude(home, 'width="675"', "Portrait must declare width to prevent layout 
 mustInclude(home, 'height="1024"', "Portrait must declare height to prevent layout shift");
 
 for (const [label, page] of pages) {
+  mustInclude(
+    page,
+    'src="/images/cdl-wordmark.png"',
+    `${label} header must render the CDL wordmark`,
+  );
+  mustInclude(
+    page,
+    'alt="Christopher D. Lynn"',
+    `${label} wordmark must have accessible alt text`,
+  );
+  mustInclude(page, 'width="730"', `${label} wordmark must declare width`);
+  mustInclude(page, 'height="327"', `${label} wordmark must declare height`);
   mustInclude(page, "Skip to content", `${label} must include a skip link`);
   mustInclude(page, 'id="main"', `${label} main must be the skip-link target`);
   mustInclude(page, 'tabindex="-1"', `${label} main must be programmatically focusable`);
@@ -152,6 +164,11 @@ for (const [label, page] of pages) {
   mustInclude(page, 'aria-label="Switch to dark theme"', `${label} theme toggle needs an accessible name`);
 }
 
+mustInclude(
+  css,
+  '[data-theme="dark"] .site-wordmark',
+  "Dark theme must invert the wordmark so it stays visible on the dark background",
+);
 mustInclude(css, ":focus-visible", "Focusable elements must have :focus-visible styles");
 mustInclude(css, "var(--border-focus)", "Focus rings must use --border-focus");
 mustInclude(css, ".theme-toggle-label", "Theme toggle labels must be stacked to avoid layout shift");
