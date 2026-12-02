@@ -12,6 +12,8 @@ function withCacheControl(request, response) {
     pathname.startsWith("/images/")
   ) {
     cacheControl = "public, max-age=604800, stale-while-revalidate=2592000";
+  } else if (response.headers.get("content-type")?.includes("text/html")) {
+    cacheControl = "public, max-age=300, stale-while-revalidate=86400";
   }
 
   if (!cacheControl) return response;
