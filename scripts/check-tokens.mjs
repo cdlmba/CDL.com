@@ -78,12 +78,20 @@ if (!css.includes("--section-gap: 5rem")) {
   errors.push("Desktop section gap must be at least 5rem (80px)");
 }
 
-if (!css.includes("--font-heading") || !home.includes("Libre+Baskerville")) {
-  errors.push("Libre Baskerville must be loaded for headings");
+if (
+  !css.includes("--font-heading") ||
+  !css.includes('font-family: "Libre Baskerville"') ||
+  !home.includes("/fonts/libre-baskerville-latin-400.woff2")
+) {
+  errors.push("Libre Baskerville must be self-hosted for headings");
 }
 
-if (!css.includes("--font-body") || !home.includes("family=Geist")) {
-  errors.push("Geist must be loaded for body text");
+if (
+  !css.includes("--font-body") ||
+  !css.includes('font-family: "Geist"') ||
+  !home.includes("/fonts/geist-latin.woff2")
+) {
+  errors.push("Geist must be self-hosted for body text");
 }
 
 if (!home.includes('data-theme="light"')) {
