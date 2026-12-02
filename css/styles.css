@@ -770,13 +770,6 @@ a.btn-primary:hover {
   }
 }
 
-.path-audience {
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--text-secondary);
-  margin-bottom: var(--space-xs);
-}
-
 .path-card h2 a {
   color: inherit;
   text-decoration: none;
@@ -972,7 +965,7 @@ a.btn-primary:hover {
   color: var(--text-secondary);
 }
 
-.callout-banner {
+.callout {
   margin-top: var(--space-xl);
   background: var(--surface);
   border: 1px solid var(--border);
@@ -980,11 +973,11 @@ a.btn-primary:hover {
   padding: var(--space-lg);
 }
 
-.callout-banner p {
+.callout p {
   color: var(--text-secondary);
 }
 
-.callout-banner .btn {
+.callout .btn {
   margin-top: var(--space-md);
 }
 
