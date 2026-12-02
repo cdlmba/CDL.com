@@ -152,13 +152,18 @@ for (const [label, page] of pages) {
   mustInclude(page, 'class="theme-toggle"', `${label} must include the theme toggle`);
   mustInclude(
     page,
-    'data-for="light">Dark</span>',
-    `${label} theme toggle must keep a Dark label in-flow`,
+    'data-icon="moon"',
+    `${label} theme toggle must keep a moon icon in-flow`,
   );
   mustInclude(
     page,
-    'data-for="dark">Light</span>',
-    `${label} theme toggle must keep a Light label in-flow`,
+    'data-icon="sun"',
+    `${label} theme toggle must keep a sun icon in-flow`,
+  );
+  mustInclude(
+    page,
+    'aria-hidden="true"',
+    `${label} theme toggle icons must be hidden from assistive tech`,
   );
   mustInclude(page, 'type="button"', `${label} theme toggle must be a button`);
   mustInclude(page, 'aria-label="Switch to dark theme"', `${label} theme toggle needs an accessible name`);
@@ -182,8 +187,14 @@ if (/position:\s*static/.test(skipFocusBlock)) {
     "Focused skip link must not use position: static; that pulls it into flow and shifts the page",
   );
 }
-mustInclude(css, ".theme-toggle-label", "Theme toggle labels must be stacked to avoid layout shift");
-mustInclude(css, "min-width: 4.75rem", "Theme toggle must reserve a stable width");
+mustInclude(css, ".theme-toggle-icon", "Theme toggle icons must be stacked to avoid layout shift");
+const toggleA11yBlock = extractBlock(css, ".theme-toggle");
+if (
+  !toggleA11yBlock.includes("min-width: 44px") ||
+  !toggleA11yBlock.includes("min-height: 44px")
+) {
+  errors.push("Theme toggle must keep a stable 44×44px tap target");
+}
 mustInclude(css, "overflow-x: clip", "Layout must clip horizontal overflow without using 100vw");
 mustInclude(css, "max-width: 100%", "Root layout must not use 100vw (scrollbar overflow)");
 mustInclude(css, "overflow-wrap: break-word", "Long strings must wrap instead of overflowing");
