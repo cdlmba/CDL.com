@@ -512,11 +512,6 @@ img {
   }
 }
 
-@media (min-width: 640px) {
-  .site-wordmark {
-    height: 2.75rem;
-  }
-}
 
 @media (min-width: 800px) {
   .site-header {
