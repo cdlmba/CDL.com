@@ -966,6 +966,7 @@ a.btn-primary:hover {
 }
 
 .about-choice p {
+  flex: 1;
   color: var(--text-secondary);
 }
 
