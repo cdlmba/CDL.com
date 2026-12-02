@@ -1,9 +1,8 @@
 import type { ReactNode } from "react";
 import { Suspense } from "react";
-import {
-  SiteHeader,
-  SiteHeaderFallback,
-} from "@/app/components/SiteHeader";
+import Link from "next/link";
+import { SiteNav, SiteNavFallback } from "@/app/components/SiteNav";
+import { ThemeToggle } from "@/app/components/ThemeToggle";
 
 export function SiteShell({ children }: { children: ReactNode }) {
   return (
@@ -11,9 +10,15 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <Suspense fallback={<SiteHeaderFallback />}>
-        <SiteHeader />
-      </Suspense>
+      <header className="site-header">
+        <Link className="site-name" href="/">
+          Christopher D. Lynn
+        </Link>
+        <Suspense fallback={<SiteNavFallback />}>
+          <SiteNav />
+        </Suspense>
+        <ThemeToggle />
+      </header>
       <main id="main" className="site-main">
         {children}
       </main>

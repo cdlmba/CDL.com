@@ -6,10 +6,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const css = readFileSync(join(root, "app/globals.css"), "utf8");
 const layout = readFileSync(join(root, "app/layout.tsx"), "utf8");
 const shell = readFileSync(join(root, "app/components/SiteShell.tsx"), "utf8");
-const header = readFileSync(
-  join(root, "app/components/SiteHeader.tsx"),
-  "utf8",
-);
+const siteNav = readFileSync(join(root, "app/components/SiteNav.tsx"), "utf8");
 const themeToggle = readFileSync(
   join(root, "app/components/ThemeToggle.tsx"),
   "utf8",
@@ -107,19 +104,19 @@ if (!shell.includes("Skip to content") || !css.includes(".skip-link")) {
   errors.push("Skip link must be present and styled");
 }
 
-if (!header.includes('"/systems"') || !header.includes('"/dads"')) {
-  errors.push("Header must link to Systems and Dads");
+if (!siteNav.includes("primaryNav")) {
+  errors.push("Header nav must render primaryNav");
 }
 
-if (!header.includes("Christopher D. Lynn")) {
+if (!shell.includes("Christopher D. Lynn")) {
   errors.push("Header must include the site name");
 }
 
-if (!header.includes("ThemeToggle")) {
+if (!shell.includes("ThemeToggle")) {
   errors.push("Dark mode toggle must live in the header");
 }
 
-if (!header.includes('aria-current={active ? "page" : undefined}')) {
+if (!siteNav.includes('aria-current={active ? "page" : undefined}')) {
   errors.push("Active page state must set aria-current");
 }
 

@@ -23,7 +23,10 @@ const libreBaskerville = Libre_Baskerville({
 });
 
 export const metadata: Metadata = {
-  title: "Christopher D. Lynn",
+  title: {
+    default: "Christopher D. Lynn",
+    template: "%s · Christopher D. Lynn",
+  },
   description: "Personal site. Two paths: systems and dads.",
 };
 
