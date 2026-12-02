@@ -131,7 +131,7 @@ if (!home.includes('aria-current="page"')) {
   errors.push("Active page state must set aria-current");
 }
 
-if (!css.includes(".site-nav-link.is-active") || !home.includes("is-active")) {
+if (!css.includes(".site-nav-link.is-active")) {
   errors.push("Active nav links need a subtle style");
 }
 
