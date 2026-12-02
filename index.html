@@ -83,7 +83,51 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="/css/styles.css" />
+    <style>
+      :root{--font-heading:"Libre Baskerville",Georgia,"Times New Roman",serif;--font-body:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;--font-mono:"Geist Mono",ui-monospace,"Cascadia Code",Menlo,Consolas,monospace;--content-max:45rem;--page-gutter:1.25rem;--section-gap:5rem;--space-xs:.25rem;--space-sm:.5rem;--space-md:1rem;--space-lg:1.5rem;--space-xl:2.5rem;--path-border-width:4px}
+      @font-face{font-family:"Geist";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/geist-latin.woff2") format("woff2")}
+      @font-face{font-family:"Geist";font-style:normal;font-weight:500;font-display:swap;src:url("/fonts/geist-latin.woff2") format("woff2")}
+      @font-face{font-family:"Libre Baskerville";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/libre-baskerville-latin-400.woff2") format("woff2")}
+      @font-face{font-family:"Libre Baskerville";font-style:normal;font-weight:700;font-display:swap;src:url("/fonts/libre-baskerville-latin-700.woff2") format("woff2")}
+      @media(max-width:767px){:root{--section-gap:3rem;--page-gutter:1rem}}
+      :root,[data-theme="light"]{color-scheme:light;--background:#f6f3ec;--surface:#efebe2;--surface-elevated:#fffdf8;--text-primary:#1b1a17;--text-secondary:#5a564c;--border:#d8d2c4;--border-focus:#2f4f3e;--accent-primary:#2f4f3e;--accent-secondary:#a67c2d;--on-accent:#f6f3ec}
+      [data-theme="dark"]{color-scheme:dark;--background:#121411;--surface:#1c1f1a;--surface-elevated:#262a24;--text-primary:#f1ece3;--text-secondary:#b7b2a6;--border:#3a3e36;--border-focus:#a8c4b0;--accent-primary:#a8c4b0;--accent-secondary:#c9a24a;--on-accent:#121411}
+      *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+      html{height:100%;scrollbar-gutter:stable}
+      body{min-height:100%;display:flex;flex-direction:column;background:var(--background);color:var(--text-primary);font-family:var(--font-body);font-size:1.125rem;line-height:1.7;-webkit-font-smoothing:antialiased}
+      h1,h2,h3{font-family:var(--font-heading);font-weight:700;color:var(--text-primary);line-height:1.25;letter-spacing:-.015em}
+      h1{font-size:clamp(2rem,4vw,2.75rem)}h2{font-size:clamp(1.5rem,2.5vw,1.875rem)}
+      p{color:var(--text-secondary);max-width:65ch}p+p{margin-top:var(--space-md)}
+      img{max-width:100%;height:auto}
+      .site{min-height:100%;display:flex;flex-direction:column;flex:1;min-width:0}
+      .skip-link{position:absolute;left:var(--page-gutter);top:var(--space-sm);transform:translateY(-200%)}
+      .site-header{display:grid;grid-template-columns:1fr auto;grid-template-areas:"name toggle" "nav nav";align-items:center;column-gap:var(--space-md);row-gap:var(--space-sm);width:min(var(--content-max),calc(100% - 2 * var(--page-gutter)));margin-inline:auto;padding-block:var(--space-lg);min-width:0}
+      .site-name{grid-area:name;min-height:44px;display:inline-grid;align-items:center;text-decoration:none;color:var(--text-primary)}
+      .site-wordmark{grid-area:1/1;display:block;height:2.5rem;width:auto;max-width:min(16.5rem,100%);object-fit:contain;object-position:left center}
+      .site-wordmark-dark,[data-theme="dark"] .site-wordmark-light{visibility:hidden}
+      [data-theme="dark"] .site-wordmark-dark{visibility:visible}
+      .site-nav{grid-area:nav}.site-nav ul{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-sm) var(--space-md)}
+      .theme-toggle,.site-nav-toggle{grid-area:toggle;justify-self:end;display:inline-grid;place-items:center;background:var(--surface);color:var(--text-primary);border:1px solid var(--border);border-radius:4px;min-height:44px;min-width:44px}
+      .site-nav-toggle{grid-area:menu;display:none}
+      .theme-toggle-icon,.site-nav-toggle-icon{grid-area:1/1;display:block;width:1.25rem;height:1.25rem}
+      .theme-toggle-icon svg,.site-nav-toggle-icon svg{display:block;width:100%;height:100%}
+      .theme-toggle-icon[data-for="dark"],[data-theme="dark"] .theme-toggle-icon[data-for="light"],.site-nav-toggle-icon[data-icon="close"]{visibility:hidden}
+      [data-theme="dark"] .theme-toggle-icon[data-for="dark"]{visibility:visible}
+      @media(max-width:799px){.js .site-header{grid-template-columns:1fr auto auto;grid-template-areas:"name toggle menu"}.js .site-nav-toggle{display:inline-grid}.js .site-nav{display:none}.js .site-nav.is-open{display:block}}
+      .site-main{flex:1;width:min(var(--content-max),calc(100% - 2 * var(--page-gutter)));margin-inline:auto;padding-bottom:var(--section-gap);min-width:0}
+      .section+.section{margin-top:var(--section-gap)}.text-block{width:100%;max-width:var(--content-max)}
+      .portrait{width:min(15rem,100%);aspect-ratio:1;margin:0;border-radius:50%;overflow:hidden;border:4px solid var(--surface-elevated);background:var(--background)}
+      .portrait-image{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:center 14%;border-radius:50%;transform:scale(1.04)}
+      .path-card{display:flex;flex-direction:column;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-left-width:var(--path-border-width);padding:var(--space-lg)}
+      .path-systems{border-left-color:var(--accent-primary)}.path-dads{border-left-color:var(--accent-secondary)}
+    </style>
+    <link
+      rel="preload"
+      href="/css/styles.css"
+      as="style"
+      onload="this.onload=null;this.rel='stylesheet'"
+    />
+    <noscript><link rel="stylesheet" href="/css/styles.css" /></noscript>
     <script>
       (function () {
         document.documentElement.classList.add("js");
@@ -396,7 +440,7 @@
         </div>
       </footer>
     </div>
-    <script src="/js/theme.js"></script>
-    <script src="/js/nav.js"></script>
+    <script src="/js/theme.js" defer></script>
+    <script src="/js/nav.js" defer></script>
   </body>
 </html>
