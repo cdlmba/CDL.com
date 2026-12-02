@@ -965,6 +965,15 @@ a.btn-primary:hover {
   color: var(--text-secondary);
 }
 
+.proof-meta {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--text-primary);
+  margin-top: var(--space-md);
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--border);
+}
+
 .callout {
   margin-top: var(--space-xl);
   background: var(--surface);
@@ -979,6 +988,31 @@ a.btn-primary:hover {
 
 .callout .btn {
   margin-top: var(--space-md);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Straight Answers Q&A (CHR-126)                                             */
+/* -------------------------------------------------------------------------- */
+.qa-list {
+  display: grid;
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+}
+
+.qa-item {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: var(--space-lg);
+}
+
+.qa-item h3 {
+  font-size: clamp(1.1rem, 2vw, 1.25rem);
+  margin-bottom: var(--space-xs);
+}
+
+.qa-item p {
+  color: var(--text-secondary);
 }
 
 /* -------------------------------------------------------------------------- */
