@@ -15,12 +15,17 @@ const gone = [
   "app/components/SiteNav.tsx",
   "app/components/SiteShell.tsx",
   "package-lock.json",
+  "site/index.html",
 ];
 
 for (const relativePath of gone) {
   if (existsSync(join(root, relativePath))) {
     errors.push(`${relativePath} should be removed from the static site`);
   }
+}
+
+if (!existsSync(join(root, "index.html"))) {
+  errors.push("index.html must exist at the repository root for GitHub Pages");
 }
 
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));

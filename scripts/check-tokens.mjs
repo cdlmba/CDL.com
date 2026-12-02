@@ -3,9 +3,9 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const css = readFileSync(join(root, "site/css/styles.css"), "utf8");
-const home = readFileSync(join(root, "site/index.html"), "utf8");
-const themeJs = readFileSync(join(root, "site/js/theme.js"), "utf8");
+const css = readFileSync(join(root, "css/styles.css"), "utf8");
+const home = readFileSync(join(root, "index.html"), "utf8");
+const themeJs = readFileSync(join(root, "js/theme.js"), "utf8");
 
 const requiredTokens = [
   "--background",

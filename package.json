@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "python3 -m http.server 8080 --directory site --bind 127.0.0.1",
+    "dev": "python3 -m http.server 8080 --bind 127.0.0.1",
     "test": "node scripts/check-tokens.mjs && node scripts/check-home.mjs && node scripts/check-pages.mjs && node scripts/check-stack.mjs"
   }
 }

@@ -7,7 +7,7 @@ Static HTML and CSS. Two paths: `/systems` and `/dads`. Served as a folder — n
 ## Run locally
 
 ```bash
-python3 -m http.server 8080 --directory site --bind 127.0.0.1
+python3 -m http.server 8080 --bind 127.0.0.1
 ```
 
 Or `npm run dev`. Open [http://127.0.0.1:8080](http://127.0.0.1:8080).
@@ -18,20 +18,20 @@ npm test         # token, page, and stack checks (Node only; no install)
 
 ## Deploy with Tailscale
 
-The `site/` directory is the whole deployment. From the repo root, on a machine already on your tailnet:
+`index.html` is at the repository root so GitHub Pages can publish from `/` on `main`. From the repo root, on a machine already on your tailnet:
 
 ```bash
 # Tailnet only (HTTPS on your machine.ts.net)
-sudo tailscale serve ./site
+sudo tailscale serve .
 
 # Public internet (same URL, Funnel)
-sudo tailscale funnel ./site
+sudo tailscale funnel .
 ```
 
 Add `--bg` to keep the share running after the command exits:
 
 ```bash
-sudo tailscale funnel --bg ./site
+sudo tailscale funnel --bg .
 ```
 
 `tailscale serve status` / `tailscale funnel status` shows the hostname. Funnel requires MagicDNS, HTTPS certs, and a funnel node attribute in the tailnet policy. Custom domain wiring for christopherdlynn.com is tracked in Linear CHR-80.
@@ -39,7 +39,7 @@ sudo tailscale funnel --bg ./site
 ## Locked design
 
 - **Type:** Libre Baskerville on headings; Geist on body and UI
-- **Theme:** `html[data-theme="light"|"dark"]` swaps the CSS custom properties in `site/css/styles.css`
+- **Theme:** `html[data-theme="light"|"dark"]` swaps the CSS custom properties in `css/styles.css`
 - **Layout:** primary text blocks max 720px; section gap 80px on desktop
 - **Focus:** `:focus-visible` uses `--border-focus`
 - **Paths:** 4px left border — Systems `--accent-primary` (pine), Dads `--accent-secondary` (brass)
