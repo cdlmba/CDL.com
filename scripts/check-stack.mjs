@@ -40,6 +40,17 @@ if (!existsSync(join(root, "wrangler.jsonc"))) {
   }
 }
 
+if (!existsSync(join(root, ".assetsignore"))) {
+  errors.push(".assetsignore must exist so Workers does not upload the repo as assets");
+} else {
+  const assetsIgnore = readFileSync(join(root, ".assetsignore"), "utf8");
+  if (!assetsIgnore.includes("node_modules")) {
+    errors.push(
+      ".assetsignore must exclude node_modules so workerd is not uploaded as a Worker asset",
+    );
+  }
+}
+
 if (!existsSync(join(root, "site/wrangler.jsonc"))) {
   errors.push(
     "site/wrangler.jsonc must exist for Workers Builds whose root directory is site/",
