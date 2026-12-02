@@ -26,6 +26,28 @@ function metaContent(source, attr, name) {
   return match ? match[1] || match[2] : null;
 }
 
+function jpegDimensions(relativePath) {
+  const buf = readFileSync(join(root, relativePath));
+  let offset = 2;
+  while (offset + 9 < buf.length) {
+    if (buf[offset] !== 0xff) break;
+    const marker = buf[offset + 1];
+    if (marker === 0xd8 || marker === 0xd9) {
+      offset += 2;
+      continue;
+    }
+    const length = buf.readUInt16BE(offset + 2);
+    if (marker >= 0xc0 && marker <= 0xc3) {
+      return {
+        height: buf.readUInt16BE(offset + 5),
+        width: buf.readUInt16BE(offset + 7),
+      };
+    }
+    offset += 2 + length;
+  }
+  return null;
+}
+
 function luminance(hex) {
   const value = hex.replace("#", "");
   const channels = [0, 2, 4].map((offset) => {
@@ -84,7 +106,7 @@ mustInclude(read("sitemap.xml"), "https://christopherdlynn.com/", "sitemap.xml m
 mustInclude(home, "<title>Christopher D. Lynn</title>", "Home must set a document title");
 mustInclude(
   home,
-  'content="Christopher D. Lynn builds simple systems for work and home: team handoffs at /systems, and The Systems Dad at /dads."',
+  'content="Christopher D. Lynn builds simple systems for local owner-run businesses of 5 to 20 people, starting with a $250 Strategy Session, and The Systems Dad for home."',
   "Home must set a meta description",
 );
 mustInclude(home, 'rel="canonical"', "Home must include a canonical URL");
@@ -96,9 +118,16 @@ mustInclude(home, 'property="og:url"', "Home must include og:url");
 mustInclude(home, 'name="twitter:card"', "Home must include a Twitter card");
 mustInclude(
   home,
-  "https://christopherdlynn.com/images/christopher-lynn-portrait.jpg",
-  "Home Open Graph image must be the portrait",
+  'content="summary_large_image"',
+  "Home Twitter card must be summary_large_image for the wide share crop",
 );
+mustInclude(
+  home,
+  "https://christopherdlynn.com/images/christopher-lynn-share.jpg",
+  "Home Open Graph image must be the 1200×630 share crop",
+);
+mustInclude(home, 'property="og:image:width" content="1200"', "Home og:image:width must be 1200");
+mustInclude(home, 'property="og:image:height" content="630"', "Home og:image:height must be 630");
 
 if (metaContent(home, "property", "og:title") !== "Christopher D. Lynn") {
   errors.push("Home og:title must match the document title");
@@ -108,6 +137,41 @@ if (
   metaContent(home, "name", "description")
 ) {
   errors.push("Home og:description must match the meta description");
+}
+
+mustExist(
+  "images/christopher-lynn-share.jpg",
+  "1200×630 share image must exist at images/christopher-lynn-share.jpg",
+);
+if (existsSync(join(root, "images/christopher-lynn-share.jpg"))) {
+  const shareSize = jpegDimensions("images/christopher-lynn-share.jpg");
+  if (!shareSize || shareSize.width !== 1200 || shareSize.height !== 630) {
+    errors.push(
+      `Share image must be 1200×630, found ${shareSize ? `${shareSize.width}×${shareSize.height}` : "unreadable"}`,
+    );
+  }
+}
+
+for (const [label, page] of pages) {
+  if (label === "404") continue;
+  const description = metaContent(page, "name", "description") || "";
+  if (/\/(?:systems|dads|about)\b/.test(description)) {
+    errors.push(`${label} meta description must not include raw page paths`);
+  }
+  if (/team handoff/i.test(description)) {
+    errors.push(
+      `${label} meta description must not use the old team-handoffs pitch`,
+    );
+  }
+  if (metaContent(page, "name", "twitter:card") !== "summary_large_image") {
+    errors.push(`${label} Twitter card must be summary_large_image`);
+  }
+  if (
+    metaContent(page, "property", "og:image") !==
+    "https://christopherdlynn.com/images/christopher-lynn-share.jpg"
+  ) {
+    errors.push(`${label} og:image must be the 1200×630 share crop`);
+  }
 }
 
 const portraitAltMatch = home.match(

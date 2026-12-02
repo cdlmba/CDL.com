@@ -72,7 +72,7 @@ for (const [page, label] of [
 mustInclude(home, "<title>Christopher D. Lynn</title>", "Home must set a document title");
 mustInclude(
   home,
-  "Christopher D. Lynn builds simple systems for work and home:",
+  "Christopher D. Lynn builds simple systems for local owner-run businesses of 5 to 20 people, starting with a $250 Strategy Session, and The Systems Dad for home.",
   "Home must set a default description",
 );
 
