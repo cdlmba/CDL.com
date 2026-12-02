@@ -431,7 +431,9 @@ a.path-card:hover p {
 }
 
 h2 + p,
-h3 + p {
+h3 + p,
+h2 + [data-placeholder] > p:first-child,
+h3 + [data-placeholder] > p:first-child {
   margin-top: var(--space-md);
 }
 
@@ -514,3 +516,13 @@ a.path-card:hover .path-cta {
 .lead {
   margin-top: var(--space-lg);
 }
+
+/* -------------------------------------------------------------------------- */
+/* Placeholder copy (CHR-79)                                                  */
+/* -------------------------------------------------------------------------- */
+/*
+ * Body copy marked data-placeholder="true" is stand-in text of realistic
+ * length. Replace the inner HTML of that element. Keep data-content-key
+ * until final copy lands, then remove both attributes.
+ * Keys are listed in scripts/check-placeholders.mjs.
+ */
