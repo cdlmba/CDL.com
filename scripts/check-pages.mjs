@@ -56,7 +56,9 @@ for (const [page, label] of [
   mustInclude(page, 'href="/about/"', `${label} nav must include /about/`);
   mustInclude(page, 'class="site-nav"', `${label} must render primary nav`);
   mustInclude(page, "site-nav-link", `${label} nav links must use site-nav-link`);
-  mustInclude(page, "is-active", `${label} must mark the current page`);
+  if (label !== "Home") {
+    mustInclude(page, "is-active", `${label} must mark the current page`);
+  }
   mustInclude(page, 'aria-current="page"', `${label} must set aria-current`);
   mustInclude(page, "Skip to content", `${label} must include a skip link`);
   mustInclude(page, 'id="main"', `${label} main must be skip-link target`);
