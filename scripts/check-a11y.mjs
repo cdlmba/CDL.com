@@ -171,6 +171,17 @@ mustInclude(
 );
 mustInclude(css, ":focus-visible", "Focusable elements must have :focus-visible styles");
 mustInclude(css, "var(--border-focus)", "Focus rings must use --border-focus");
+
+const skipLinkBlock = extractBlock(css, ".skip-link");
+const skipFocusBlock = extractBlock(css, ".skip-link:focus");
+if (!/position:\s*(absolute|fixed)/.test(skipLinkBlock)) {
+  errors.push("Skip link must stay position: absolute or fixed so it overlays the header");
+}
+if (/position:\s*static/.test(skipFocusBlock)) {
+  errors.push(
+    "Focused skip link must not use position: static; that pulls it into flow and shifts the page",
+  );
+}
 mustInclude(css, ".theme-toggle-label", "Theme toggle labels must be stacked to avoid layout shift");
 mustInclude(css, "min-width: 4.75rem", "Theme toggle must reserve a stable width");
 mustInclude(css, "overflow-x: clip", "Layout must clip horizontal overflow without using 100vw");

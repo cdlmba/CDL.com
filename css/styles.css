@@ -213,20 +213,18 @@ img {
 .skip-link {
   position: absolute;
   left: var(--page-gutter);
-  top: -5rem;
+  top: var(--space-sm);
   z-index: 20;
   background: var(--surface-elevated);
   color: var(--text-primary);
   padding: var(--space-sm) var(--space-md);
   text-decoration: none;
+  transform: translateY(-200%);
 }
 
 .skip-link:focus,
 .skip-link:focus-visible {
-  position: static;
-  align-self: start;
-  margin: var(--space-sm) var(--page-gutter) 0;
-  top: auto;
+  transform: none;
 }
 
 .site-header {
