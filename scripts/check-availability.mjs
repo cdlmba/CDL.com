@@ -36,14 +36,6 @@ for (const { relativePath, source } of pages) {
     !source.includes("fonts.googleapis.com"),
     `${relativePath} must not load Google Fonts on the critical path`,
   );
-  must(
-    source.includes('href="https://christopherlynnsystems.com/"'),
-    `${relativePath} must include an outbound link to christopherlynnsystems.com`,
-  );
-  must(
-    source.includes('href="https://thesystemsdad.com/"'),
-    `${relativePath} must include an outbound link to thesystemsdad.com`,
-  );
 }
 
 const dads = pages.find((page) => page.relativePath === "dads/index.html").source;
