@@ -8,6 +8,40 @@
       name="description"
       content="Christopher D. Lynn — a personal site with two paths: systems and dads."
     />
+    <link rel="canonical" href="https://christopherdlynn.com/about/" />
+    <meta
+      name="theme-color"
+      content="#f6f3ec"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#121411"
+      media="(prefers-color-scheme: dark)"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="Christopher D. Lynn" />
+    <meta property="og:url" content="https://christopherdlynn.com/about/" />
+    <meta property="og:title" content="About · Christopher D. Lynn" />
+    <meta
+      property="og:description"
+      content="Christopher D. Lynn — a personal site with two paths: systems and dads."
+    />
+    <meta
+      property="og:image"
+      content="https://christopherdlynn.com/images/christopher-lynn-portrait.jpg"
+    />
+    <meta
+      property="og:image:alt"
+      content="Head-and-shoulders portrait of Christopher D. Lynn, smiling, with a grey beard, glasses, a dark jacket, and a blue collared shirt"
+    />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="About · Christopher D. Lynn" />
+    <meta
+      name="twitter:description"
+      content="Christopher D. Lynn — a personal site with two paths: systems and dads."
+    />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -62,10 +96,11 @@
           aria-pressed="false"
           aria-label="Switch to dark theme"
         >
-          Dark
+          <span class="theme-toggle-label" data-for="light">Dark</span>
+          <span class="theme-toggle-label" data-for="dark">Light</span>
         </button>
       </header>
-      <main id="main" class="site-main">
+      <main id="main" class="site-main" tabindex="-1">
         <section class="section text-block">
           <h1>About</h1>
           <p class="lead" data-placeholder="true">

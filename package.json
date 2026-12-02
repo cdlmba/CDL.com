@@ -4,6 +4,6 @@
   "private": true,
   "scripts": {
     "dev": "python3 -m http.server 8080 --bind 127.0.0.1",
-    "test": "node scripts/check-tokens.mjs && node scripts/check-home.mjs && node scripts/check-pages.mjs && node scripts/check-stack.mjs"
+    "test": "node scripts/check-tokens.mjs && node scripts/check-home.mjs && node scripts/check-pages.mjs && node scripts/check-stack.mjs && node scripts/check-a11y.mjs"
   }
 }

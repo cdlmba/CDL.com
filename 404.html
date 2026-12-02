@@ -8,6 +8,7 @@
       name="description"
       content="That address is not on this site."
     />
+    <meta name="robots" content="noindex" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -55,10 +56,11 @@
           aria-pressed="false"
           aria-label="Switch to dark theme"
         >
-          Dark
+          <span class="theme-toggle-label" data-for="light">Dark</span>
+          <span class="theme-toggle-label" data-for="dark">Light</span>
         </button>
       </header>
-      <main id="main" class="site-main">
+      <main id="main" class="site-main" tabindex="-1">
         <section class="section text-block">
           <h1>Page not found</h1>
           <p>

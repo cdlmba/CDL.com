@@ -1,0 +1,217 @@
+import { existsSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const errors = [];
+
+function read(relativePath) {
+  return readFileSync(join(root, relativePath), "utf8");
+}
+
+function mustExist(relativePath, message) {
+  if (!existsSync(join(root, relativePath))) errors.push(message);
+}
+
+function mustInclude(source, needle, message) {
+  if (!source.includes(needle)) errors.push(message);
+}
+
+function metaContent(source, attr, name) {
+  const pattern = new RegExp(
+    `<meta[^>]+${attr}="${name}"[^>]*content="([^"]+)"|<meta[^>]+content="([^"]+)"[^>]*${attr}="${name}"`,
+    "i",
+  );
+  const match = source.match(pattern);
+  return match ? match[1] || match[2] : null;
+}
+
+function luminance(hex) {
+  const value = hex.replace("#", "");
+  const channels = [0, 2, 4].map((offset) => {
+    const channel = parseInt(value.slice(offset, offset + 2), 16) / 255;
+    return channel <= 0.04045
+      ? channel / 12.92
+      : ((channel + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+}
+
+function contrast(foreground, background) {
+  const lighter = Math.max(luminance(foreground), luminance(background));
+  const darker = Math.min(luminance(foreground), luminance(background));
+  return (lighter + 0.05) / (darker + 0.05);
+}
+
+function tokenHex(block, token) {
+  const match = block.match(new RegExp(`${token}:\\s*(#[0-9a-fA-F]{6})`));
+  return match ? match[1].toLowerCase() : null;
+}
+
+function extractBlock(source, startMarker) {
+  const start = source.indexOf(startMarker);
+  if (start === -1) throw new Error(`Missing CSS block: ${startMarker}`);
+  const open = source.indexOf("{", start);
+  let depth = 0;
+  for (let i = open; i < source.length; i += 1) {
+    if (source[i] === "{") depth += 1;
+    if (source[i] === "}") depth -= 1;
+    if (depth === 0) return source.slice(open, i + 1);
+  }
+  throw new Error(`Unclosed CSS block: ${startMarker}`);
+}
+
+const home = read("index.html");
+const systems = read("systems/index.html");
+const dads = read("dads/index.html");
+const about = read("about/index.html");
+const notFound = read("404.html");
+const css = read("css/styles.css");
+const themeJs = read("js/theme.js");
+const pages = [
+  ["Home", home],
+  ["Systems", systems],
+  ["Dads", dads],
+  ["About", about],
+  ["404", notFound],
+];
+
+mustExist("robots.txt", "robots.txt must exist");
+mustExist("sitemap.xml", "sitemap.xml must exist");
+mustInclude(read("robots.txt"), "Sitemap: https://christopherdlynn.com/sitemap.xml", "robots.txt must point at the sitemap");
+mustInclude(read("sitemap.xml"), "https://christopherdlynn.com/", "sitemap.xml must include the home URL");
+
+mustInclude(home, "<title>Christopher D. Lynn</title>", "Home must set a document title");
+mustInclude(
+  home,
+  'content="Personal site. Two paths: systems and dads."',
+  "Home must set a meta description",
+);
+mustInclude(home, 'rel="canonical"', "Home must include a canonical URL");
+mustInclude(home, 'property="og:title"', "Home must include og:title");
+mustInclude(home, 'property="og:description"', "Home must include og:description");
+mustInclude(home, 'property="og:image"', "Home must include og:image");
+mustInclude(home, 'property="og:type"', "Home must include og:type");
+mustInclude(home, 'property="og:url"', "Home must include og:url");
+mustInclude(home, 'name="twitter:card"', "Home must include a Twitter card");
+mustInclude(
+  home,
+  "https://christopherdlynn.com/images/christopher-lynn-portrait.jpg",
+  "Home Open Graph image must be the portrait",
+);
+
+if (metaContent(home, "property", "og:title") !== "Christopher D. Lynn") {
+  errors.push("Home og:title must match the document title");
+}
+if (
+  metaContent(home, "property", "og:description") !==
+  "Personal site. Two paths: systems and dads."
+) {
+  errors.push("Home og:description must match the meta description");
+}
+
+const portraitAltMatch = home.match(
+  /<img[^>]*class="portrait-image"[^>]*alt="([^"]+)"|<img[^>]*alt="([^"]+)"[^>]*class="portrait-image"/,
+);
+const portraitAlt = portraitAltMatch
+  ? portraitAltMatch[1] || portraitAltMatch[2]
+  : "";
+if (!portraitAlt) {
+  errors.push("Portrait must have alt text");
+} else {
+  if (portraitAlt.length < 40) {
+    errors.push("Portrait alt text must be descriptive, not a filename stub");
+  }
+  if (!/christopher d\. lynn/i.test(portraitAlt)) {
+    errors.push("Portrait alt text must name Christopher D. Lynn");
+  }
+  if (/^portrait$/i.test(portraitAlt.trim())) {
+    errors.push("Portrait alt text must describe the image");
+  }
+}
+
+mustInclude(home, 'width="675"', "Portrait must declare width to prevent layout shift");
+mustInclude(home, 'height="1024"', "Portrait must declare height to prevent layout shift");
+
+for (const [label, page] of pages) {
+  mustInclude(page, "Skip to content", `${label} must include a skip link`);
+  mustInclude(page, 'id="main"', `${label} main must be the skip-link target`);
+  mustInclude(page, 'tabindex="-1"', `${label} main must be programmatically focusable`);
+  mustInclude(page, 'class="theme-toggle"', `${label} must include the theme toggle`);
+  mustInclude(
+    page,
+    'data-for="light">Dark</span>',
+    `${label} theme toggle must keep a Dark label in-flow`,
+  );
+  mustInclude(
+    page,
+    'data-for="dark">Light</span>',
+    `${label} theme toggle must keep a Light label in-flow`,
+  );
+  mustInclude(page, 'type="button"', `${label} theme toggle must be a button`);
+  mustInclude(page, 'aria-label="Switch to dark theme"', `${label} theme toggle needs an accessible name`);
+}
+
+mustInclude(css, ":focus-visible", "Focusable elements must have :focus-visible styles");
+mustInclude(css, "var(--border-focus)", "Focus rings must use --border-focus");
+mustInclude(css, ".theme-toggle-label", "Theme toggle labels must be stacked to avoid layout shift");
+mustInclude(css, "min-width: 4.75rem", "Theme toggle must reserve a stable width");
+mustInclude(css, "overflow-x: clip", "Layout must clip horizontal overflow without using 100vw");
+mustInclude(css, "max-width: 100%", "Root layout must not use 100vw (scrollbar overflow)");
+mustInclude(css, "overflow-wrap: break-word", "Long strings must wrap instead of overflowing");
+mustInclude(css, "--path-border-width: 4px", "Path distinction must remain a 4px left border");
+mustInclude(css, ".path-systems", "Systems path class must remain");
+mustInclude(css, ".path-dads", "Dads path class must remain");
+mustInclude(css, "Libre Baskerville", "Heading type pairing must stay Libre Baskerville");
+mustInclude(css, '"Geist"', "Body type pairing must stay Geist");
+
+if (/100vw/.test(css)) {
+  errors.push("CSS must not use 100vw; it includes the scrollbar and causes overflow");
+}
+
+if (themeJs.includes("textContent")) {
+  errors.push("Theme toggle must not rewrite button text (that shifts layout)");
+}
+
+if (/color:\s*var\(--text-muted\)/.test(css)) {
+  errors.push(
+    "Do not use --text-muted for text: it fails WCAG AA on the light background",
+  );
+}
+
+const light = extractBlock(css, '[data-theme="light"]');
+const dark = extractBlock(css, '[data-theme="dark"]');
+const pairs = [
+  ["light primary", tokenHex(light, "--text-primary"), tokenHex(light, "--background")],
+  ["light secondary", tokenHex(light, "--text-secondary"), tokenHex(light, "--background")],
+  ["light secondary on surface", tokenHex(light, "--text-secondary"), tokenHex(light, "--surface")],
+  ["light links", tokenHex(light, "--accent-primary"), tokenHex(light, "--background")],
+  ["light links on surface", tokenHex(light, "--accent-primary"), tokenHex(light, "--surface")],
+  ["dark primary", tokenHex(dark, "--text-primary"), tokenHex(dark, "--background")],
+  ["dark secondary", tokenHex(dark, "--text-secondary"), tokenHex(dark, "--background")],
+  ["dark secondary on surface", tokenHex(dark, "--text-secondary"), tokenHex(dark, "--surface")],
+  ["dark links", tokenHex(dark, "--accent-primary"), tokenHex(dark, "--background")],
+  ["dark links on surface", tokenHex(dark, "--accent-primary"), tokenHex(dark, "--surface")],
+];
+
+for (const [name, foreground, background] of pairs) {
+  if (!foreground || !background) {
+    errors.push(`Missing hex for contrast pair: ${name}`);
+    continue;
+  }
+  const ratio = contrast(foreground, background);
+  if (ratio < 4.5) {
+    errors.push(
+      `${name} contrast ${ratio.toFixed(2)}:1 fails WCAG AA (needs 4.5:1)`,
+    );
+  }
+}
+
+if (errors.length) {
+  console.error("A11y / SEO checks failed:\n- " + errors.join("\n- "));
+  process.exit(1);
+}
+
+console.log(
+  "OK: home metadata and Open Graph, descriptive portrait alt, keyboard chrome, WCAG AA text pairs, no theme-toggle layout shift.",
+);
