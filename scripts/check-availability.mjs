@@ -1,0 +1,334 @@
+import { execFileSync } from "node:child_process";
+import { readFileSync, readdirSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { lookup } from "node:dns/promises";
+import tls from "node:tls";
+import {
+  CANONICAL_HOST,
+  WWW_HOST,
+  HSTS,
+  redirectIfNeeded,
+} from "./canonical-host.mjs";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const live = process.argv.includes("--live");
+const errors = [];
+
+function must(condition, message) {
+  if (!condition) errors.push(message);
+}
+
+function htmlFiles() {
+  const files = ["index.html", "404.html"];
+  for (const dir of ["about", "dads", "systems", "systems/booking"]) {
+    files.push(join(dir, "index.html"));
+  }
+  return files.map((relativePath) => ({
+    relativePath,
+    source: readFileSync(join(root, relativePath), "utf8"),
+  }));
+}
+
+const pages = htmlFiles();
+for (const { relativePath, source } of pages) {
+  must(
+    !source.includes("fonts.googleapis.com"),
+    `${relativePath} must not load Google Fonts on the critical path`,
+  );
+  must(
+    source.includes('href="https://christopherlynnsystems.com/"'),
+    `${relativePath} must include an outbound link to christopherlynnsystems.com`,
+  );
+  must(
+    source.includes('href="https://thesystemsdad.com/"'),
+    `${relativePath} must include an outbound link to thesystemsdad.com`,
+  );
+}
+
+const dads = pages.find((page) => page.relativePath === "dads/index.html").source;
+must(
+  dads.includes("https://thesystemsdad.com/field-notes"),
+  "Dads must keep the Field Notes outbound link",
+);
+must(
+  dads.includes("https://thesystemsdad.com/blog/2026-05-11-pick-up-until-you-find-it"),
+  "Dads must keep the book outbound link",
+);
+
+const fontFiles = readdirSync(join(root, "fonts"));
+for (const name of [
+  "geist-latin.woff2",
+  "geist-mono-latin-400.woff2",
+  "libre-baskerville-latin-400.woff2",
+  "libre-baskerville-latin-400-italic.woff2",
+  "libre-baskerville-latin-700.woff2",
+]) {
+  must(fontFiles.includes(name), `fonts/${name} must be present`);
+}
+
+const cases = [
+  [
+    "http://christopherdlynn.com/",
+    "https://christopherdlynn.com/",
+  ],
+  [
+    "http://christopherdlynn.com/about/",
+    "https://christopherdlynn.com/about/",
+  ],
+  [
+    "https://www.christopherdlynn.com/",
+    "https://christopherdlynn.com/",
+  ],
+  [
+    "https://www.christopherdlynn.com/dads/?utm=1",
+    "https://christopherdlynn.com/dads/?utm=1",
+  ],
+  [
+    "http://www.christopherdlynn.com/systems/booking/",
+    "https://christopherdlynn.com/systems/booking/",
+  ],
+];
+
+for (const [from, to] of cases) {
+  const response = redirectIfNeeded(new Request(from));
+  must(response, `${from} must redirect`);
+  if (!response) continue;
+  must(response.status === 301, `${from} must redirect with 301`);
+  must(
+    response.headers.get("Location") === to,
+    `${from} must redirect to ${to}, got ${response.headers.get("Location")}`,
+  );
+  must(
+    response.headers.get("Strict-Transport-Security") === HSTS,
+    `${from} redirect must set HSTS`,
+  );
+}
+
+must(
+  redirectIfNeeded(new Request("https://christopherdlynn.com/")) === null,
+  "Apex HTTPS must not redirect",
+);
+must(
+  redirectIfNeeded(new Request("https://cdl-com.example.workers.dev/")) ===
+    null,
+  "workers.dev hosts must not redirect to production",
+);
+must(
+  redirectIfNeeded(new Request("http://127.0.0.1:8080/")) === null,
+  "Local preview hosts must not redirect to production",
+);
+
+const worker = readFileSync(join(root, "worker.js"), "utf8");
+must(worker.includes("redirectIfNeeded"), "worker.js must apply host redirects");
+must(worker.includes("withHsts"), "worker.js must attach HSTS on apex responses");
+must(worker.includes("env.ASSETS.fetch"), "worker.js must serve static assets");
+
+function pythonFetch(url, followRedirects) {
+  const script = `
+import json, urllib.request, urllib.error
+url = ${JSON.stringify(url)}
+follow = ${followRedirects ? "True" : "False"}
+ua = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Mobile/15E148 Safari/604.1"
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def http_error_302(self, req, fp, code, msg, headers):
+        raise urllib.error.HTTPError(req.full_url, code, msg, headers, fp)
+    http_error_301 = http_error_302
+    http_error_303 = http_error_302
+    http_error_307 = http_error_302
+    http_error_308 = http_error_302
+opener = urllib.request.build_opener(*([] if follow else [NoRedirect()]))
+req = urllib.request.Request(url, headers={"User-Agent": ua, "Accept": "text/html"})
+try:
+    with opener.open(req, timeout=15) as resp:
+        print(json.dumps({
+            "status": resp.status,
+            "final": resp.geturl(),
+            "location": resp.headers.get("Location"),
+        }))
+except urllib.error.HTTPError as e:
+    print(json.dumps({
+        "status": e.code,
+        "final": getattr(e, "url", url),
+        "location": e.headers.get("Location") if e.headers else None,
+    }))
+`;
+  const out = execFileSync("python3", ["-c", script], { encoding: "utf8" });
+  return JSON.parse(out.trim().split("\n").at(-1));
+}
+
+function fetchOnce(url) {
+  return pythonFetch(url, false);
+}
+
+function follow(url) {
+  return pythonFetch(url, true);
+}
+
+function certFor(host) {
+  return new Promise((resolve, reject) => {
+    const socket = tls.connect(
+      { host, port: 443, servername: host, timeout: 12000 },
+      () => {
+        const cert = socket.getPeerCertificate();
+        socket.end();
+        resolve({
+          valid: socket.authorized !== false && Boolean(cert?.valid_to),
+          validTo: cert?.valid_to || null,
+          subjectaltname: cert?.subjectaltname || "",
+        });
+      },
+    );
+    socket.on("error", reject);
+    socket.on("timeout", () => {
+      socket.destroy(new Error(`TLS timeout ${host}`));
+    });
+  });
+}
+
+async function resolveHost(host) {
+  const records = { a: [], aaaa: [], error: null };
+  try {
+    records.a = await lookup(host, { all: true, family: 4 }).then((rows) =>
+      rows.map((row) => row.address),
+    );
+  } catch (error) {
+    records.error = error.code || error.message;
+  }
+  try {
+    records.aaaa = await lookup(host, { all: true, family: 6 }).then((rows) =>
+      rows.map((row) => row.address),
+    );
+  } catch {
+    // AAAA is optional when A exists.
+  }
+  return records;
+}
+
+const SISTER_DOMAINS = [
+  {
+    apex: "christopherdlynn.com",
+    www: "www.christopherdlynn.com",
+    required: true,
+  },
+  {
+    apex: "christopherlynnsystems.com",
+    www: "www.christopherlynnsystems.com",
+    required: true,
+  },
+  {
+    apex: "thesystemsdad.com",
+    www: "www.thesystemsdad.com",
+    required: true,
+  },
+];
+
+const OUTBOUND = [
+  "https://christopherdlynn.com/",
+  "https://christopherdlynn.com/systems/",
+  "https://christopherdlynn.com/dads/",
+  "https://christopherlynnsystems.com/",
+  "https://thesystemsdad.com/",
+  "https://thesystemsdad.com/field-notes",
+  "https://thesystemsdad.com/blog/2026-05-11-pick-up-until-you-find-it",
+];
+
+async function runLive() {
+  for (const domain of SISTER_DOMAINS) {
+    const apexDns = await resolveHost(domain.apex);
+    must(
+      apexDns.a.length > 0,
+      `${domain.apex} must have A records (got ${apexDns.error || "none"})`,
+    );
+
+    const wwwDns = await resolveHost(domain.www);
+    must(
+      wwwDns.a.length > 0 || wwwDns.aaaa.length > 0,
+      `${domain.www} must resolve (A/AAAA). Missing www is a live-call lookup failure.`,
+    );
+
+    try {
+      const cert = await certFor(domain.apex);
+      must(cert.valid, `${domain.apex} TLS certificate must be valid`);
+      must(
+        cert.subjectaltname.toLowerCase().includes(domain.apex),
+        `${domain.apex} certificate must include the apex name`,
+      );
+    } catch (error) {
+      errors.push(`${domain.apex} TLS failed: ${error.message}`);
+    }
+
+    if (wwwDns.a.length || wwwDns.aaaa.length) {
+      try {
+        const cert = await certFor(domain.www);
+        must(cert.valid, `${domain.www} TLS certificate must be valid`);
+      } catch (error) {
+        errors.push(`${domain.www} TLS failed: ${error.message}`);
+      }
+
+      try {
+        const www = fetchOnce(`https://${domain.www}/`);
+        const expected = `https://${domain.apex}/`;
+        const redirected =
+          (www.status === 301 || www.status === 302 || www.status === 308) &&
+          www.location &&
+          new URL(www.location, `https://${domain.www}/`).origin ===
+            `https://${domain.apex}`;
+        must(
+          redirected,
+          `${domain.www} must redirect to ${expected} (status ${www.status}, location ${www.location})`,
+        );
+      } catch (error) {
+        errors.push(`${domain.www} HTTPS probe failed: ${error.message}`);
+      }
+    }
+
+    try {
+      const http = fetchOnce(`http://${domain.apex}/`);
+      const toHttps =
+        http.status >= 300 &&
+        http.status < 400 &&
+        http.location &&
+        http.location.startsWith("https://");
+      must(
+        toHttps || http.status === 200,
+        `${domain.apex} HTTP must redirect to HTTPS or serve (status ${http.status})`,
+      );
+      if (domain.apex === CANONICAL_HOST) {
+        must(
+          toHttps,
+          `http://${CANONICAL_HOST}/ must 301/302 to HTTPS (status ${http.status}, location ${http.location})`,
+        );
+      }
+    } catch (error) {
+      errors.push(`http://${domain.apex}/ probe failed: ${error.message}`);
+    }
+  }
+
+  for (const url of OUTBOUND) {
+    try {
+      const res = follow(url);
+      must(
+        res.status === 200,
+        `${url} must resolve with 200 OK (got ${res.status})`,
+      );
+    } catch (error) {
+      errors.push(`${url} outbound probe failed: ${error.message}`);
+    }
+  }
+}
+
+if (live) {
+  await runLive();
+}
+
+if (errors.length) {
+  console.error("Availability checks failed:\n- " + errors.join("\n- "));
+  process.exit(1);
+}
+
+console.log(
+  live
+    ? `OK: ${CANONICAL_HOST} / ${WWW_HOST} redirects, DNS, TLS, and outbound sister-domain links.`
+    : "OK: www/HTTPS redirect rules, self-hosted fonts, and sister-domain outbound links.",
+);
