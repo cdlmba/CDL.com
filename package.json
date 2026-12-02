@@ -7,7 +7,6 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node scripts/check-tokens.mjs && node scripts/check-home.mjs"
     "test": "node scripts/check-tokens.mjs && node scripts/check-home.mjs && node scripts/check-pages.mjs"
   },
   "dependencies": {
