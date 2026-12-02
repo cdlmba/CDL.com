@@ -786,6 +786,23 @@ a.btn-primary:hover {
 }
 
 /* -------------------------------------------------------------------------- */
+/* How I Work / Approach list (CHR-115)                                       */
+/* -------------------------------------------------------------------------- */
+.approach-list {
+  margin-top: var(--space-lg);
+  padding-left: 1.35rem;
+  color: var(--text-secondary);
+}
+
+.approach-list li + li {
+  margin-top: var(--space-md);
+}
+
+.approach-list strong {
+  color: var(--text-primary);
+}
+
+/* -------------------------------------------------------------------------- */
 /* Placeholder copy (CHR-79)                                                  */
 /* -------------------------------------------------------------------------- */
 /*
