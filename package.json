@@ -5,11 +5,12 @@
   "scripts": {
     "dev": "python3 -m http.server 8080 --bind 127.0.0.1",
     "build": "npm test",
-    "test": "node scripts/check-tokens.mjs && node scripts/check-home.mjs && node scripts/check-pages.mjs && node scripts/check-placeholders.mjs && node scripts/check-stack.mjs && node scripts/check-a11y.mjs",
+    "test": "node scripts/check-tokens.mjs && node scripts/check-home.mjs && node scripts/check-pages.mjs && node scripts/check-placeholders.mjs && node scripts/check-stack.mjs && node scripts/check-a11y.mjs && node scripts/check-availability.mjs",
+    "test:live": "node scripts/check-availability.mjs --live",
     "preview": "wrangler preview",
     "deploy": "wrangler deploy"
   },
   "dependencies": {
-    "wrangler": "^4.135.0"
+    "wrangler": "^4.170.0"
   }
 }

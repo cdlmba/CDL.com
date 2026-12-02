@@ -41,6 +41,24 @@ if (!existsSync(join(root, "wrangler.jsonc"))) {
   if (!wrangler.includes('"previews"')) {
     errors.push("wrangler.jsonc must include a previews block for Workers Builds PR checks");
   }
+  if (!wrangler.includes('"main": "worker.js"')) {
+    errors.push("wrangler.jsonc must run worker.js for www and HTTPS redirects");
+  }
+  if (!wrangler.includes('"binding": "ASSETS"')) {
+    errors.push("wrangler.jsonc must bind static assets as ASSETS");
+  }
+  if (!wrangler.includes('"run_worker_first": true')) {
+    errors.push("wrangler.jsonc must run the Worker first so www can redirect");
+  }
+  if (!wrangler.includes('"pattern": "christopherdlynn.com"')) {
+    errors.push("wrangler.jsonc must keep the apex custom domain");
+  }
+  if (!wrangler.includes('"pattern": "www.christopherdlynn.com"')) {
+    errors.push("wrangler.jsonc must attach www.christopherdlynn.com as a custom domain");
+  }
+  if (!wrangler.includes('"custom_domain": true')) {
+    errors.push("wrangler.jsonc custom domains must be marked custom_domain");
+  }
 }
 
 if (!existsSync(join(root, ".assetsignore"))) {
@@ -52,12 +70,34 @@ if (!existsSync(join(root, ".assetsignore"))) {
       ".assetsignore must exclude node_modules so workerd is not uploaded as a Worker asset",
     );
   }
+  if (!assetsIgnore.includes("worker.js")) {
+    errors.push(".assetsignore must exclude worker.js so it is not served as a public asset");
+  }
+}
+
+if (!existsSync(join(root, "worker.js"))) {
+  errors.push("worker.js must exist to redirect www and HTTP to the apex HTTPS host");
+}
+
+if (!existsSync(join(root, "scripts/canonical-host.mjs"))) {
+  errors.push("scripts/canonical-host.mjs must own the production host redirect rules");
 }
 
 if (!existsSync(join(root, "site/wrangler.jsonc"))) {
   errors.push(
     "site/wrangler.jsonc must exist for Workers Builds whose root directory is site/",
   );
+} else {
+  const siteWrangler = readFileSync(join(root, "site/wrangler.jsonc"), "utf8");
+  if (!siteWrangler.includes('"main": "../worker.js"')) {
+    errors.push("site/wrangler.jsonc must run ../worker.js");
+  }
+  if (!siteWrangler.includes('"pattern": "www.christopherdlynn.com"')) {
+    errors.push("site/wrangler.jsonc must attach www.christopherdlynn.com");
+  }
+  if (!siteWrangler.includes('"run_worker_first": true')) {
+    errors.push("site/wrangler.jsonc must run the Worker first so www can redirect");
+  }
 }
 
 function assertBuildScript(pkg, label) {

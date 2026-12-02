@@ -33,6 +33,15 @@ mustExist("about/index.html", "/about/ must exist");
 mustExist("images/cdl-lockup-light.svg", "CDL light lockup must exist");
 mustExist("images/cdl-lockup-dark.svg", "CDL dark lockup must exist");
 mustExist("favicon.svg", "CDL favicon mark must exist");
+mustExist("fonts/geist-latin.woff2", "Self-hosted Geist woff2 must exist");
+mustExist(
+  "fonts/libre-baskerville-latin-400.woff2",
+  "Self-hosted Libre Baskerville 400 woff2 must exist",
+);
+mustExist(
+  "fonts/libre-baskerville-latin-700.woff2",
+  "Self-hosted Libre Baskerville 700 woff2 must exist",
+);
 
 for (const [page, label] of [
   [home, "Home"],
@@ -53,8 +62,26 @@ for (const [page, label] of [
   mustInclude(page, 'id="main"', `${label} main must be skip-link target`);
   mustInclude(page, "site-header", `${label} must use the shared header`);
   mustInclude(page, "site-footer", `${label} must include the footer`);
-  mustInclude(page, "Libre+Baskerville", `${label} must load Libre Baskerville`);
-  mustInclude(page, "family=Geist", `${label} must load Geist`);
+  mustInclude(
+    page,
+    'href="/fonts/geist-latin.woff2"',
+    `${label} must preload the self-hosted Geist font`,
+  );
+  mustInclude(
+    page,
+    'href="/fonts/libre-baskerville-latin-400.woff2"',
+    `${label} must preload the self-hosted Libre Baskerville font`,
+  );
+  mustInclude(
+    page,
+    'href="https://christopherlynnsystems.com/"',
+    `${label} must link to christopherlynnsystems.com`,
+  );
+  mustInclude(
+    page,
+    'href="https://thesystemsdad.com/"',
+    `${label} must link to thesystemsdad.com`,
+  );
   mustInclude(page, 'data-theme="light"', `${label} must set data-theme`);
   mustInclude(page, "theme-toggle", `${label} must include the theme toggle`);
   mustInclude(

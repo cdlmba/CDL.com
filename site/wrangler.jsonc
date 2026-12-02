@@ -1,12 +1,19 @@
 {
   "name": "cdl-com",
+  "main": "../worker.js",
   "compatibility_date": "2026-11-29",
   "workers_dev": true,
   "preview_urls": true,
+  "routes": [
+    { "pattern": "christopherdlynn.com", "custom_domain": true },
+    { "pattern": "www.christopherdlynn.com", "custom_domain": true }
+  ],
   "assets": {
     "directory": "..",
+    "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    "run_worker_first": true
   },
   "previews": {}
 }
