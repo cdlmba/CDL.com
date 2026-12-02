@@ -4,12 +4,14 @@ Guidance for AI agents working in the `christopherdlynn.com` repository.
 
 ## Site Overview
 
-Static HTML and CSS personal brand site with two primary paths:
-- `/systems` — Lead at Work (Enterprise Program Governance & AI Systems, Christopher Lynn Systems)
-- `/dads` — Win at Home (The Systems Dad Life OS, Products & Book)
-- `/about` — Bio & background
+Static HTML and CSS personal brand site with a three-item primary nav (**Work · Home · About**; the CDL wordmark links to `/`, so do not add a separate `/` nav item):
 
-No Node runtime or build step for serving; Cloudflare Worker (`wrangler.jsonc`) serves static assets.
+- `/` — Balanced authority hub: unified systems thesis, equal lane choice (`/systems/` and `/dads/`), and **The Margin Method** (written for both work and home). Do not stack CLS sales sections or `$250` pitches onto `/`.
+- `/systems/` (**Work**) — Christopher Lynn Systems (CLS, LLC): process architecture and intelligent AI for 5–20 person local businesses (Springfield / Southwest Missouri and remote nationwide). Lead with 15+ years regulated banking and enterprise delivery authority; keep CTA buttons clean (`Book a Strategy Session`, not discount copy); include `Right fit` / `Not a fit` qualification and a quiet `chris@christopherdlynn.com` email fallback; keep the `$1,000 Launch Kit` secondary.
+- `/dads/` (**Home**) — The Systems Dad (**COO for Families**): 100% free mission and community space solving the pain of not being able to shut off work at home via **The 4:50 Choice**, **Sabbath** (faith-rooted, open to any busy dad regardless of belief), and **936 Saturdays**, with a 3-minute Friday Field Notes CTA. **Never promote the book (*Pick Up Until You Find It*) on the website** — book promotion lives strictly in the newsletter.
+- `/about/` (**About**) — Personal story leading into **Integration, Not Balance** (systems + rules enable staying ambitious while remaining a dependable husband, father, and executive) plus Speaking & Workshops. Use `<h1 class="sr-only">About Christopher D. Lynn</h1>` (no visible H1 above the story) and keep CLS pricing pitches out of the story body.
+
+No Node runtime or build step for serving; Cloudflare Worker (`wrangler.jsonc`) serves static assets. Analytics runs zero-code via Cloudflare Web Analytics (Automatic Setup).
 
 ---
 
@@ -57,6 +59,8 @@ Defer to `control-tower/rules/05-ai-writing-tells.md` and `.agents/AGENTS.md` fo
 - **Focus:** `:focus-visible` uses `--border-focus`.
 - **Visual SSOT (`DESIGN.md`):** Follow `DESIGN.md` (no dual-stacked card labels/eyebrows, no pill badges or numbered `01`/`02` chips, `1–3` sentence paragraphs, `3.25rem` desktop wordmark, pine `#2f4f3e` primary buttons in both light and dark modes).
 - **Sister-domain redirects (Option A):** `thesystemsdad.com/` → `/dads/` and `christopherlynnsystems.com/` → `/systems/` (`301` at root only); deep routes on both sister domains remain `200 OK`.
+- **Header CLS & CSS cache parity:** Keep inline critical `.site-wordmark` sizing (`height: 3.25rem; max-width: min(19rem, 100%)`) and the `/css/styles.css?v=...` cache-busting query identical across all 7 HTML files (`index.html`, `systems/`, `systems/booking/`, `systems/checkup/`, `dads/`, `about/`, `404.html`).
+- **Agent discovery (`robots.txt` & `llms.txt`):** Keep root `robots.txt` and `llms.txt` updated when adding or changing pages or offers (never include book links in `llms.txt`).
 
 ---
 
@@ -68,4 +72,8 @@ Before finishing any edit, run the repo verification suite:
 npm test
 ```
 
-This runs all `scripts/check-*.mjs` checks (`check-tokens.mjs`, `check-home.mjs`, `check-pages.mjs`, `check-placeholders.mjs`, `check-stack.mjs`, `check-a11y.mjs`).
+This runs all `scripts/check-*.mjs` checks (`check-tokens.mjs`, `check-home.mjs`, `check-pages.mjs`, `check-placeholders.mjs`, `check-stack.mjs`, `check-a11y.mjs`, `check-availability.mjs`), including `llms.txt` presence.
+
+After `npm test` passes:
+- Deploy static updates with `npx wrangler deploy` (requires network access outside the sandbox on Windows).
+- Log meaningful site updates in Linear under project `ChristopherDLynn.com` (`P-CHR-9`, team `CHR`).
