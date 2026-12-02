@@ -30,7 +30,9 @@ mustExist("systems/index.html", "/systems/ must exist");
 mustExist("systems/booking/index.html", "/systems/booking/ must exist");
 mustExist("dads/index.html", "/dads/ must exist");
 mustExist("about/index.html", "/about/ must exist");
-mustExist("images/cdl-wordmark.png", "CDL wordmark image must exist");
+mustExist("images/cdl-lockup-light.svg", "CDL light lockup must exist");
+mustExist("images/cdl-lockup-dark.svg", "CDL dark lockup must exist");
+mustExist("favicon.svg", "CDL favicon mark must exist");
 
 for (const [page, label] of [
   [home, "Home"],
@@ -57,18 +59,23 @@ for (const [page, label] of [
   mustInclude(page, "theme-toggle", `${label} must include the theme toggle`);
   mustInclude(
     page,
-    'src="/images/cdl-wordmark.png"',
-    `${label} header must use the CDL wordmark image`,
+    'src="/images/cdl-lockup-light.svg"',
+    `${label} header must use the light CDL lockup`,
   );
   mustInclude(
     page,
-    'class="site-wordmark"',
-    `${label} wordmark must use the shared site-wordmark class`,
+    'src="/images/cdl-lockup-dark.svg"',
+    `${label} header must use the dark CDL lockup`,
   );
   mustInclude(
     page,
-    'alt="Christopher D. Lynn"',
-    `${label} wordmark must keep the site name as alt text`,
+    'class="site-wordmark',
+    `${label} lockup must use the shared site-wordmark class`,
+  );
+  mustInclude(
+    page,
+    'class="site-name" href="/" aria-label="Christopher D. Lynn"',
+    `${label} lockup link must keep the site name as its accessible name`,
   );
 }
 

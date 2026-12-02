@@ -106,8 +106,12 @@ if (!home.includes("Christopher D. Lynn")) {
   errors.push("Header must include the site name");
 }
 
-if (!home.includes("cdl-wordmark.png") || !home.includes('class="site-wordmark"')) {
-  errors.push("Header must use the CDL wordmark image");
+if (
+  !home.includes("cdl-lockup-light.svg") ||
+  !home.includes("cdl-lockup-dark.svg") ||
+  !home.includes('class="site-wordmark')
+) {
+  errors.push("Header must use the CDL lockup SVGs");
 }
 
 if (!home.includes("theme-toggle") || !home.includes("site-header")) {

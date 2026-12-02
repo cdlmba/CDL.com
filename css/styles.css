@@ -246,7 +246,7 @@ img {
   grid-area: name;
   min-width: 0;
   min-height: 44px;
-  display: inline-flex;
+  display: inline-grid;
   align-items: center;
   text-decoration: none;
   color: var(--text-primary);
@@ -257,16 +257,25 @@ img {
 }
 
 .site-wordmark {
+  grid-area: 1 / 1;
   display: block;
-  height: 3.75rem;
+  height: 2.5rem;
   width: auto;
-  max-width: min(12.5rem, 100%);
+  max-width: min(16.5rem, 100%);
   object-fit: contain;
   object-position: left center;
 }
 
-[data-theme="dark"] .site-wordmark {
-  filter: invert(1);
+.site-wordmark-dark {
+  visibility: hidden;
+}
+
+[data-theme="dark"] .site-wordmark-light {
+  visibility: hidden;
+}
+
+[data-theme="dark"] .site-wordmark-dark {
+  visibility: visible;
 }
 
 .site-nav {
@@ -363,7 +372,7 @@ img {
   }
 
   .site-wordmark {
-    height: 4.5rem;
+    height: 2.75rem;
   }
 }
 
