@@ -380,6 +380,11 @@ img {
   margin-inline: auto;
   padding-block: var(--space-xl);
   border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md) var(--space-lg);
 }
 
 .site-footer p {
@@ -387,6 +392,35 @@ img {
   color: var(--text-secondary);
   font-size: 0.875rem;
   max-width: none;
+}
+
+.footer-social {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.social-icon-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 4px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color 140ms ease, background-color 140ms ease;
+}
+
+.social-icon-link:hover {
+  color: var(--accent-primary);
+  background: var(--surface);
+}
+
+.social-icon-link svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  fill: currentColor;
 }
 
 .section + .section {
