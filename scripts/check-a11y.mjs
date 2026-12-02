@@ -91,6 +91,7 @@ const about = read("about/index.html");
 const notFound = read("404.html");
 const css = read("css/styles.css");
 const themeJs = read("js/theme.js");
+const navJs = read("js/nav.js");
 const pages = [
   ["Home", home],
   ["Systems", systems],
@@ -243,6 +244,12 @@ for (const [label, page] of pages) {
   );
   mustInclude(page, 'type="button"', `${label} theme toggle must be a button`);
   mustInclude(page, 'aria-label="Switch to dark theme"', `${label} theme toggle needs an accessible name`);
+  mustInclude(page, 'class="site-nav-toggle"', `${label} must include a mobile nav toggle`);
+  mustInclude(page, 'aria-controls="primary-nav"', `${label} nav toggle must control the primary nav`);
+  mustInclude(page, 'aria-expanded="false"', `${label} nav toggle must expose expanded state`);
+  mustInclude(page, 'aria-label="Open menu"', `${label} nav toggle needs an accessible name`);
+  mustInclude(page, 'id="primary-nav"', `${label} primary nav must have an id for aria-controls`);
+  mustInclude(page, 'src="/js/nav.js"', `${label} must load the nav script`);
 }
 
 mustInclude(
@@ -290,6 +297,19 @@ if (
 ) {
   errors.push("Theme toggle must keep a stable 44×44px tap target");
 }
+mustInclude(css, ".site-nav-toggle-icon", "Menu toggle icons must be stacked to avoid layout shift");
+const navToggleA11yBlock = extractBlock(css, ".site-nav-toggle");
+if (
+  !navToggleA11yBlock.includes("min-width: 44px") ||
+  !navToggleA11yBlock.includes("min-height: 44px")
+) {
+  errors.push("Menu toggle must keep a stable 44×44px tap target");
+}
+mustInclude(navJs, "Escape", "Mobile nav must close on Escape");
+mustInclude(navJs, 'aria-expanded', "Mobile nav must announce open state to assistive tech");
+mustInclude(navJs, "Close menu", "Open menu button label must update when expanded");
+mustInclude(navJs, "focus()", "Escape must return focus to the menu button");
+mustExist("js/nav.js", "js/nav.js must exist");
 mustInclude(css, "overflow-x: clip", "Layout must clip horizontal overflow without using 100vw");
 mustInclude(css, "max-width: 100%", "Root layout must not use 100vw (scrollbar overflow)");
 mustInclude(css, "overflow-wrap: break-word", "Long strings must wrap instead of overflowing");

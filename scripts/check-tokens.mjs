@@ -6,6 +6,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const css = readFileSync(join(root, "css/styles.css"), "utf8");
 const home = readFileSync(join(root, "index.html"), "utf8");
 const themeJs = readFileSync(join(root, "js/theme.js"), "utf8");
+const navJs = readFileSync(join(root, "js/nav.js"), "utf8");
 
 const requiredTokens = [
   "--background",
@@ -161,8 +162,38 @@ if (
   errors.push("Theme toggle label must be vertically centered in the control");
 }
 
-if (!css.includes("grid-template-areas") || !css.includes('"nav nav"')) {
-  errors.push("Mobile nav must wrap in-flow instead of overlaying content");
+if (!home.includes("site-nav-toggle") || !home.includes('aria-controls="primary-nav"')) {
+  errors.push("Mobile nav must collapse behind a labeled toggle button");
+}
+
+if (!css.includes("max-width: 799px") || !css.includes("min-width: 800px")) {
+  errors.push("Hamburger must apply at ≤799px and desktop inline nav at ≥800px");
+}
+
+const navToggleBlock = extractBlock(css, ".site-nav-toggle");
+if (
+  !navToggleBlock.includes("min-height: 44px") ||
+  !navToggleBlock.includes("min-width: 44px")
+) {
+  errors.push("Menu toggle must keep a stable 44×44px tap target");
+}
+
+if (!css.includes('"name toggle menu"') || !css.includes('"nav nav nav"')) {
+  errors.push(
+    "Open mobile nav must expand in-flow under the lockup instead of overlaying it",
+  );
+}
+
+if (!navJs.includes("Escape") || !navJs.includes("aria-expanded")) {
+  errors.push("Mobile nav must announce open state and close on Escape");
+}
+
+if (!navJs.includes("navToggle.focus()")) {
+  errors.push("Escape must return focus to the menu button");
+}
+
+if (/\bconst toggle\b/.test(navJs) || /\blet toggle\b/.test(navJs)) {
+  errors.push("nav.js must not reuse the top-level toggle binding from theme.js");
 }
 
 if (!themeJs.includes("localStorage.setItem(THEME_STORAGE_KEY")) {
