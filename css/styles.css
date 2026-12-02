@@ -751,6 +751,14 @@ a.btn-primary:hover {
     grid-template-columns: 1fr;
     gap: var(--space-lg);
   }
+
+  .hero-layout .portrait {
+    width: min(9rem, 100%);
+  }
+}
+
+.hero .btn {
+  margin-top: var(--space-lg);
 }
 
 .portrait {
@@ -1016,8 +1024,28 @@ a.btn-primary:hover {
   color: var(--text-secondary);
 }
 
-.callout .btn {
-  margin-top: var(--space-md);
+.booking-embed {
+  margin-top: var(--space-lg);
+  background: #fffdf8;
+  color: #1b1a17;
+  border: 1px solid var(--border);
+  border-left: var(--path-border-width) solid var(--accent-primary);
+  border-radius: 4px;
+  padding: var(--space-lg);
+}
+
+.booking-caption {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: #5a564c;
+  margin-bottom: var(--space-md);
+}
+
+.booking-frame {
+  display: block;
+  border: 0;
+  border-radius: 4px;
+  background: #ffffff;
 }
 
 /* -------------------------------------------------------------------------- */
