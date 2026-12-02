@@ -23,9 +23,11 @@ const home = read("index.html");
 const systems = read("systems/index.html");
 const dads = read("dads/index.html");
 const about = read("about/index.html");
+const booking = read("systems/booking/index.html");
 
 mustExist("index.html", "index.html must exist at the repository root");
 mustExist("systems/index.html", "/systems/ must exist");
+mustExist("systems/booking/index.html", "/systems/booking/ must exist");
 mustExist("dads/index.html", "/dads/ must exist");
 mustExist("about/index.html", "/about/ must exist");
 mustExist("images/cdl-wordmark.png", "CDL wordmark image must exist");
@@ -33,6 +35,7 @@ mustExist("images/cdl-wordmark.png", "CDL wordmark image must exist");
 for (const [page, label] of [
   [home, "Home"],
   [systems, "Systems"],
+  [booking, "Booking"],
   [dads, "Dads"],
   [about, "About"],
 ]) {
@@ -144,11 +147,44 @@ mustInclude(home, "path-card", "Home path cards must use the shared path-card cl
 mustInclude(home, "path-systems", "Home must include the Systems path card");
 mustInclude(home, "path-dads", "Home must include the Dads path card");
 
+mustInclude(css, ".btn-primary", "Primary button styles must live in the shared stylesheet");
+mustInclude(
+  systems,
+  'class="btn btn-primary" href="/systems/booking/"',
+  "Systems Strategy Session CTAs must be primary buttons",
+);
+if (systems.includes("path-cta")) {
+  errors.push("Systems Strategy Session CTAs must be buttons, not underlined path-cta text");
+}
+if (
+  booking.includes('http-equiv="refresh"') ||
+  booking.includes("location.replace")
+) {
+  errors.push("Booking page must stay on-site instead of redirecting to Google Calendar");
+}
+mustInclude(
+  booking,
+  "calendar.google.com/calendar/appointments",
+  "Booking page must embed the Google Calendar appointment schedule",
+);
+mustInclude(booking, "gv=true", "Booking embed must use the Google Calendar inline widget");
+mustInclude(booking, 'class="booking-frame"', "Booking calendar must use the shared embed frame");
+mustInclude(
+  booking,
+  "<title>Book a Strategy Session · Christopher Lynn Systems</title>",
+  "Booking page must set a document title",
+);
+mustInclude(
+  read("sitemap.xml"),
+  "https://christopherdlynn.com/systems/booking/",
+  "sitemap.xml must include the booking URL",
+);
+
 if (errors.length) {
   console.error("Page checks failed:\n- " + errors.join("\n- "));
   process.exit(1);
 }
 
 console.log(
-  "OK: /systems, /dads, and /about pages, metadata, and nav links are in place.",
+  "OK: /systems, /systems/booking, /dads, and /about pages, metadata, and nav links are in place.",
 );

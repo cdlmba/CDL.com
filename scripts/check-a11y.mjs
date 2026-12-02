@@ -85,6 +85,7 @@ function extractBlock(source, startMarker) {
 
 const home = read("index.html");
 const systems = read("systems/index.html");
+const booking = read("systems/booking/index.html");
 const dads = read("dads/index.html");
 const about = read("about/index.html");
 const notFound = read("404.html");
@@ -93,6 +94,7 @@ const themeJs = read("js/theme.js");
 const pages = [
   ["Home", home],
   ["Systems", systems],
+  ["Booking", booking],
   ["Dads", dads],
   ["About", about],
   ["404", notFound],
@@ -102,6 +104,11 @@ mustExist("robots.txt", "robots.txt must exist");
 mustExist("sitemap.xml", "sitemap.xml must exist");
 mustInclude(read("robots.txt"), "Sitemap: https://christopherdlynn.com/sitemap.xml", "robots.txt must point at the sitemap");
 mustInclude(read("sitemap.xml"), "https://christopherdlynn.com/", "sitemap.xml must include the home URL");
+mustInclude(
+  read("sitemap.xml"),
+  "https://christopherdlynn.com/systems/booking/",
+  "sitemap.xml must include the booking URL",
+);
 
 mustInclude(home, "<title>Christopher D. Lynn</title>", "Home must set a document title");
 mustInclude(
@@ -290,11 +297,13 @@ const pairs = [
   ["light secondary on surface", tokenHex(light, "--text-secondary"), tokenHex(light, "--surface")],
   ["light links", tokenHex(light, "--accent-primary"), tokenHex(light, "--background")],
   ["light links on surface", tokenHex(light, "--accent-primary"), tokenHex(light, "--surface")],
+  ["light primary button", tokenHex(light, "--on-accent"), tokenHex(light, "--accent-primary")],
   ["dark primary", tokenHex(dark, "--text-primary"), tokenHex(dark, "--background")],
   ["dark secondary", tokenHex(dark, "--text-secondary"), tokenHex(dark, "--background")],
   ["dark secondary on surface", tokenHex(dark, "--text-secondary"), tokenHex(dark, "--surface")],
   ["dark links", tokenHex(dark, "--accent-primary"), tokenHex(dark, "--background")],
   ["dark links on surface", tokenHex(dark, "--accent-primary"), tokenHex(dark, "--surface")],
+  ["dark primary button", tokenHex(dark, "--on-accent"), tokenHex(dark, "--accent-primary")],
 ];
 
 for (const [name, foreground, background] of pairs) {
