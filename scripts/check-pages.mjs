@@ -130,7 +130,7 @@ mustInclude(
 );
 mustInclude(
   dads,
-  'href="https://christopherlynn.substack.com/"',
+  'href="https://thesystemsdad.substack.com"',
   "Dads must link Substack for the weekly letter",
 );
 mustInclude(
