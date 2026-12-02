@@ -84,7 +84,7 @@ mustInclude(read("sitemap.xml"), "https://christopherdlynn.com/", "sitemap.xml m
 mustInclude(home, "<title>Christopher D. Lynn</title>", "Home must set a document title");
 mustInclude(
   home,
-  'content="Personal site. Two paths: systems and dads."',
+  'content="Christopher D. Lynn builds simple systems for work and home: team handoffs at /systems, and The Systems Dad at /dads."',
   "Home must set a meta description",
 );
 mustInclude(home, 'rel="canonical"', "Home must include a canonical URL");
@@ -105,7 +105,7 @@ if (metaContent(home, "property", "og:title") !== "Christopher D. Lynn") {
 }
 if (
   metaContent(home, "property", "og:description") !==
-  "Personal site. Two paths: systems and dads."
+  metaContent(home, "name", "description")
 ) {
   errors.push("Home og:description must match the meta description");
 }

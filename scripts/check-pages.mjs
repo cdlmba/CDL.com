@@ -72,7 +72,7 @@ for (const [page, label] of [
 mustInclude(home, "<title>Christopher D. Lynn</title>", "Home must set a document title");
 mustInclude(
   home,
-  "Personal site. Two paths: systems and dads.",
+  "Christopher D. Lynn builds simple systems for work and home:",
   "Home must set a default description",
 );
 
@@ -83,7 +83,7 @@ mustInclude(systems, "data-content-key=", "Systems placeholders must have conten
 mustInclude(systems, "<h2>", "Systems must include at least one content section");
 mustInclude(
   systems,
-  "how work is designed, run, and kept honest.",
+  "Christopher Lynn Systems helps 15-to-50 person teams clean up broken handoffs and end Friday calls on time.",
   "Systems must set a meta description",
 );
 
@@ -94,7 +94,7 @@ mustInclude(dads, "data-content-key=", "Dads placeholders must have content keys
 mustInclude(dads, "<h2>", "Dads must include at least one content section");
 mustInclude(
   dads,
-  "Notes on fatherhood, household, and showing up at home.",
+  "The Systems Dad: simple household kits, weekly Field Notes, and Pick Up Until You Find It",
   "Dads must set a meta description",
 );
 
