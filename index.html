@@ -86,6 +86,7 @@
     <link rel="stylesheet" href="/css/styles.css" />
     <script>
       (function () {
+        document.documentElement.classList.add("js");
         try {
           var t = localStorage.getItem("cdl-theme");
           if (t === "light" || t === "dark") {
@@ -126,7 +127,7 @@
             decoding="async"
           />
         </a>
-        <nav class="site-nav" aria-label="Primary">
+        <nav class="site-nav" id="primary-nav" aria-label="Primary">
           <ul>
             <li>
               <a class="site-nav-link is-active" href="/" aria-current="page"
@@ -181,6 +182,46 @@
               <path
                 d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
               />
+            </svg>
+          </span>
+        </button>
+        <button
+          type="button"
+          class="site-nav-toggle"
+          aria-controls="primary-nav"
+          aria-expanded="false"
+          aria-label="Open menu"
+        >
+          <span
+            class="site-nav-toggle-icon"
+            data-icon="open"
+            aria-hidden="true"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </span>
+          <span
+            class="site-nav-toggle-icon"
+            data-icon="close"
+            aria-hidden="true"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M6 6l12 12M18 6l-12 12" />
             </svg>
           </span>
         </button>
@@ -319,5 +360,6 @@
       </footer>
     </div>
     <script src="/js/theme.js"></script>
+    <script src="/js/nav.js"></script>
   </body>
 </html>

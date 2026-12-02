@@ -84,6 +84,9 @@ for (const [page, label] of [
   );
   mustInclude(page, 'data-theme="light"', `${label} must set data-theme`);
   mustInclude(page, "theme-toggle", `${label} must include the theme toggle`);
+  mustInclude(page, "site-nav-toggle", `${label} must include the mobile nav toggle`);
+  mustInclude(page, 'id="primary-nav"', `${label} primary nav must be targetable by the toggle`);
+  mustInclude(page, 'src="/js/nav.js"', `${label} must load the nav script`);
   mustInclude(
     page,
     'src="/images/cdl-lockup-light.svg"',
