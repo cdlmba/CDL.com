@@ -319,9 +319,9 @@ img {
 .site-wordmark {
   grid-area: 1 / 1;
   display: block;
-  height: 2.5rem;
+  height: 3.25rem;
   width: auto;
-  max-width: min(16.5rem, 100%);
+  max-width: min(19rem, 100%);
   object-fit: contain;
   object-position: left center;
 }
@@ -682,6 +682,14 @@ a.path-card:hover .path-cta {
   color: var(--on-accent);
 }
 
+[data-theme="dark"] .btn-primary,
+[data-theme="dark"] a.btn-primary,
+[data-theme="dark"] a.btn-primary:hover,
+[data-theme="dark"] a.btn-primary:focus-visible {
+  background: #2f4f3e;
+  color: #f6f3ec;
+}
+
 a.btn-primary,
 a.btn-primary:hover,
 a.btn-primary:focus-visible {
@@ -914,6 +922,12 @@ a.btn-primary:hover {
   grid-template-columns: 1fr;
   gap: var(--space-lg);
   margin-top: var(--space-lg);
+}
+
+@media (min-width: 768px) {
+  .about-choice-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .about-choice {
