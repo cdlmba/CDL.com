@@ -111,7 +111,7 @@ mustInclude(systems, 'class="path-card path-systems"', "Systems must use path-sy
 mustInclude(systems, "<h2>", "Systems must include at least one content section");
 mustInclude(
   systems,
-  "I set up the systems a small business runs on, from how customers find you to how work gets done.",
+  "Process architecture and intelligent AI for 5–20 person local businesses.",
   "Systems must set a meta description",
 );
 
@@ -120,7 +120,7 @@ mustInclude(dads, 'class="path-card path-dads"', "Dads must use path-dads");
 mustInclude(dads, "<h2>", "Dads must include at least one content section");
 mustInclude(
   dads,
-  "The Systems Dad: free household rhythms, weekly Field Notes, and Pick Up Until You Find It",
+  "The Systems Dad (COO for Families): free household rhythms built around The 4:50 Choice, Sabbath, and 936 Saturdays",
   "Dads must set a meta description",
 );
 mustInclude(
