@@ -102,6 +102,7 @@ const pages = [
 ];
 
 mustExist("robots.txt", "robots.txt must exist");
+mustExist("llms.txt", "llms.txt must exist");
 mustExist("sitemap.xml", "sitemap.xml must exist");
 mustInclude(read("robots.txt"), "Sitemap: https://christopherdlynn.com/sitemap.xml", "robots.txt must point at the sitemap");
 mustInclude(read("sitemap.xml"), "https://christopherdlynn.com/", "sitemap.xml must include the home URL");

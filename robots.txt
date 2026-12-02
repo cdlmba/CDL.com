@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://christopherdlynn.com/sitemap.xml
+# LLMs: https://christopherdlynn.com/llms.txt
