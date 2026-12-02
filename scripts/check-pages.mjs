@@ -78,8 +78,6 @@ mustInclude(
 
 mustInclude(systems, "<title>Systems · Christopher D. Lynn</title>", "Systems must set a title");
 mustInclude(systems, 'class="path-card path-systems"', "Systems must use path-systems");
-mustInclude(systems, 'data-placeholder="true"', "Systems must mark placeholder copy");
-mustInclude(systems, "data-content-key=", "Systems placeholders must have content keys");
 mustInclude(systems, "<h2>", "Systems must include at least one content section");
 mustInclude(
   systems,
@@ -89,8 +87,6 @@ mustInclude(
 
 mustInclude(dads, "<title>Dads · Christopher D. Lynn</title>", "Dads must set a title");
 mustInclude(dads, 'class="path-card path-dads"', "Dads must use path-dads");
-mustInclude(dads, 'data-placeholder="true"', "Dads must mark placeholder copy");
-mustInclude(dads, "data-content-key=", "Dads placeholders must have content keys");
 mustInclude(dads, "<h2>", "Dads must include at least one content section");
 mustInclude(
   dads,
@@ -100,8 +96,6 @@ mustInclude(
 
 mustInclude(about, "<title>About · Christopher D. Lynn</title>", "About must set a title");
 mustInclude(about, "<h1>About</h1>", "About page must have a title");
-mustInclude(about, 'data-placeholder="true"', "About must mark placeholder copy");
-mustInclude(about, "data-content-key=", "About placeholders must have content keys");
 mustInclude(about, "<h2>", "About must include at least one content section");
 if (about.includes("path-card")) {
   errors.push("About must not use a path-card treatment");
