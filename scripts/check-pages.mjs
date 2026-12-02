@@ -141,8 +141,8 @@ if (/buy\.stripe\.com|stan\.store/i.test(dads)) {
 mustInclude(about, "<title>About · Christopher D. Lynn</title>", "About must set a title");
 mustInclude(
   about,
-  "<h1>Why I Stopped Running Life Out of My Head.</h1>",
-  "About page must have a title",
+  '<h1 class="sr-only">About Christopher D. Lynn</h1>',
+  "About page must have an accessible h1",
 );
 mustInclude(about, "<h2>", "About must include at least one content section");
 if (about.includes("path-card")) {
