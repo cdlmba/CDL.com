@@ -1,20 +1,36 @@
 import { redirectIfNeeded, withHsts } from "./scripts/canonical-host.mjs";
 
-function withCacheControl(request, response) {
-  const { pathname } = new URL(request.url);
-  let cacheControl = null;
-
+function cacheControlFor(pathname, contentType) {
   if (pathname.startsWith("/fonts/")) {
-    cacheControl = "public, max-age=31536000, immutable";
-  } else if (
+    return "public, max-age=31536000, immutable";
+  }
+  if (
     pathname.startsWith("/css/") ||
     pathname.startsWith("/js/") ||
     pathname.startsWith("/images/")
   ) {
-    cacheControl = "public, max-age=604800, stale-while-revalidate=2592000";
-  } else if (response.headers.get("content-type")?.includes("text/html")) {
-    cacheControl = "public, max-age=300, stale-while-revalidate=86400";
+    return "public, max-age=604800, s-maxage=2592000, stale-while-revalidate=2592000";
   }
+  if (pathname.startsWith("/downloads/") || contentType.includes("application/pdf")) {
+    return "public, max-age=86400, s-maxage=604800, stale-while-revalidate=2592000";
+  }
+  if (
+    contentType.includes("text/plain") ||
+    contentType.includes("application/xml") ||
+    contentType.includes("text/xml")
+  ) {
+    return "public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400";
+  }
+  if (contentType.includes("text/html")) {
+    return "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400";
+  }
+  return null;
+}
+
+function withCacheControl(request, response) {
+  const { pathname } = new URL(request.url);
+  const contentType = response.headers.get("content-type") || "";
+  const cacheControl = cacheControlFor(pathname, contentType);
 
   if (!cacheControl) return response;
   const headers = new Headers(response.headers);
@@ -42,14 +58,54 @@ function withSecurityHeaders(response) {
   });
 }
 
+function buildCacheKey(request) {
+  const url = new URL(request.url);
+  const keepQuery =
+    url.pathname.startsWith("/css/") || url.pathname.startsWith("/js/");
+  const normalized = keepQuery ? url.origin + url.pathname + url.search : url.origin + url.pathname;
+  return new Request(normalized, { method: "GET" });
+}
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const redirected = redirectIfNeeded(request);
     if (redirected) return redirected;
+
+    const isCacheableMethod =
+      request.method === "GET" || request.method === "HEAD";
+    const cache = isCacheableMethod ? caches.default : null;
+    const cacheKey = cache ? buildCacheKey(request) : null;
+
+    if (cache && cacheKey) {
+      const cached = await cache.match(cacheKey);
+      if (cached) {
+        if (request.method === "HEAD") {
+          return new Response(null, {
+            status: cached.status,
+            statusText: cached.statusText,
+            headers: cached.headers,
+          });
+        }
+        return cached;
+      }
+    }
+
     const assetResponse = await env.ASSETS.fetch(request);
-    return withHsts(
+    const response = withHsts(
       request,
       withSecurityHeaders(withCacheControl(request, assetResponse)),
     );
+
+    if (
+      cache &&
+      cacheKey &&
+      request.method === "GET" &&
+      response.status === 200 &&
+      response.headers.has("Cache-Control")
+    ) {
+      ctx.waitUntil(cache.put(cacheKey, response.clone()));
+    }
+
+    return response;
   },
 };
