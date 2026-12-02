@@ -114,7 +114,7 @@ mustInclude(
 mustInclude(home, "<title>Christopher D. Lynn</title>", "Home must set a document title");
 mustInclude(
   home,
-  'content="Build better systems. Reclaim your time. Christopher Lynn Systems for local businesses (5–20 people) and The Systems Dad for home."',
+  'content="Build better systems. Reclaim your time. Process and intelligent AI for 5–20 person local businesses, and COO for Families at home."',
   "Home must set a meta description",
 );
 mustInclude(home, 'rel="canonical"', "Home must include a canonical URL");
