@@ -24,11 +24,30 @@ function withCacheControl(request, response) {
   });
 }
 
+function withSecurityHeaders(response) {
+  const headers = new Headers(response.headers);
+  headers.set("X-Content-Type-Options", "nosniff");
+  headers.set("X-Frame-Options", "SAMEORIGIN");
+  headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+  headers.set(
+    "Content-Security-Policy-Report-Only",
+    "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; frame-src 'self' https://cal.com https://*.cal.com https://calendly.com https://*.calendly.com; object-src 'none'; base-uri 'self'; frame-ancestors 'self'",
+  );
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
+}
+
 export default {
   async fetch(request, env) {
     const redirected = redirectIfNeeded(request);
     if (redirected) return redirected;
     const assetResponse = await env.ASSETS.fetch(request);
-    return withHsts(request, withCacheControl(request, assetResponse));
+    return withHsts(
+      request,
+      withSecurityHeaders(withCacheControl(request, assetResponse)),
+    );
   },
 };
