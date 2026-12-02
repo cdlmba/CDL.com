@@ -40,7 +40,7 @@ for (const { relativePath, source } of pages) {
 
 const dads = pages.find((page) => page.relativePath === "dads/index.html").source;
 must(
-  dads.includes("https://thesystemsdad.com/field-notes"),
+  dads.includes("https://thesystemsdad.substack.com"),
   "Dads must keep the Field Notes outbound link",
 );
 must(

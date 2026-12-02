@@ -120,13 +120,8 @@ mustInclude(dads, 'class="path-card path-dads"', "Dads must use path-dads");
 mustInclude(dads, "<h2>", "Dads must include at least one content section");
 mustInclude(
   dads,
-  "The Systems Dad: simple household kits, weekly Field Notes, and Pick Up Until You Find It",
+  "The Systems Dad: free household rhythms, weekly Field Notes, and Pick Up Until You Find It",
   "Dads must set a meta description",
-);
-mustInclude(
-  dads,
-  'href="https://thesystemsdad.com/field-notes"',
-  "Dads must link Field Notes to thesystemsdad.com/field-notes",
 );
 mustInclude(
   dads,
@@ -138,21 +133,12 @@ mustInclude(
   'href="https://thesystemsdad.com/blog/2026-05-11-pick-up-until-you-find-it"',
   "Dads must link Pick Up Until You Find It",
 );
-mustInclude(
-  dads,
-  "for sale on this page",
-  "Dads must keep the no-sale claim scoped to this page",
-);
-mustInclude(
-  dads,
-  "no kits, no checkout",
-  "Dads must name what is not sold on this page",
-);
-mustInclude(
-  dads,
-  "This page does not",
-  "Dads must say the book is not sold on this page",
-);
+if (!/Everything\s+here is free/.test(dads)) {
+  errors.push("Dads must lead with the free gift posture");
+}
+if (/\bkits?\b/i.test(dads)) {
+  errors.push("Dads must not mention kits");
+}
 if (/buy\.stripe\.com|stan\.store/i.test(dads)) {
   errors.push("Dads must not add a checkout link next to the no-sale claim");
 }
