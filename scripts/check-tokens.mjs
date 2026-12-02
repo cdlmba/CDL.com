@@ -5,6 +5,16 @@ import { fileURLToPath } from "node:url";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const css = readFileSync(join(root, "app/globals.css"), "utf8");
 const layout = readFileSync(join(root, "app/layout.tsx"), "utf8");
+const shell = readFileSync(join(root, "app/components/SiteShell.tsx"), "utf8");
+const header = readFileSync(
+  join(root, "app/components/SiteHeader.tsx"),
+  "utf8",
+);
+const themeToggle = readFileSync(
+  join(root, "app/components/ThemeToggle.tsx"),
+  "utf8",
+);
+const theme = readFileSync(join(root, "lib/theme.ts"), "utf8");
 
 const requiredTokens = [
   "--background",
@@ -89,11 +99,55 @@ if (!layout.includes('data-theme="light"')) {
   errors.push('Root layout must set data-theme');
 }
 
+if (!shell.includes("<footer") || !shell.includes("site-footer")) {
+  errors.push("SiteShell must render a footer");
+}
+
+if (!shell.includes("Skip to content") || !css.includes(".skip-link")) {
+  errors.push("Skip link must be present and styled");
+}
+
+if (!header.includes('"/systems"') || !header.includes('"/dads"')) {
+  errors.push("Header must link to Systems and Dads");
+}
+
+if (!header.includes("Christopher D. Lynn")) {
+  errors.push("Header must include the site name");
+}
+
+if (!header.includes("ThemeToggle")) {
+  errors.push("Dark mode toggle must live in the header");
+}
+
+if (!header.includes('aria-current={active ? "page" : undefined}')) {
+  errors.push("Active page state must set aria-current");
+}
+
+if (!css.includes(".site-nav-link.is-active")) {
+  errors.push("Active nav links need a subtle style");
+}
+
+if (!css.includes("grid-template-areas") || !css.includes('"nav nav"')) {
+  errors.push("Mobile nav must wrap in-flow instead of overlaying content");
+}
+
+if (!themeToggle.includes("localStorage.setItem(THEME_STORAGE_KEY")) {
+  errors.push("Theme toggle must persist to localStorage");
+}
+
+if (!theme.includes("THEME_STORAGE_KEY") || !theme.includes("data-theme")) {
+  errors.push("Theme init must set data-theme from storage");
+}
+
+if (!css.includes('html[data-theme="dark"] body')) {
+  errors.push("Body theme rules must outrank the default 404 stylesheet");
+}
+
 if (errors.length) {
   console.error("Token / layout checks failed:\n- " + errors.join("\n- "));
   process.exit(1);
 }
 
 console.log(
-  `OK: ${requiredTokens.length} tokens in light and dark, fonts wired, focus uses --border-focus.`,
+  `OK: ${requiredTokens.length} tokens in light and dark, fonts wired, focus uses --border-focus, header/footer/theme persist.`,
 );

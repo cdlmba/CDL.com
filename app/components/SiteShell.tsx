@@ -1,17 +1,25 @@
 import type { ReactNode } from "react";
-import Link from "next/link";
-import { ThemeToggle } from "@/app/components/ThemeToggle";
+import { Suspense } from "react";
+import {
+  SiteHeader,
+  SiteHeaderFallback,
+} from "@/app/components/SiteHeader";
 
 export function SiteShell({ children }: { children: ReactNode }) {
   return (
     <div className="site">
-      <div className="site-bar">
-        <Link className="site-name" href="/">
-          Christopher D. Lynn
-        </Link>
-        <ThemeToggle />
-      </div>
-      <main className="site-main">{children}</main>
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
+      <Suspense fallback={<SiteHeaderFallback />}>
+        <SiteHeader />
+      </Suspense>
+      <main id="main" className="site-main">
+        {children}
+      </main>
+      <footer className="site-footer">
+        <p>© 2026 Christopher D. Lynn</p>
+      </footer>
     </div>
   );
 }
