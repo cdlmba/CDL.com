@@ -1,5 +1,42 @@
+# Default crawler policy
 User-agent: *
 Allow: /
 
+# AI search and answer crawlers (explicitly allowed for citations and live answers)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# AI training crawlers (explicitly declared separately from search/answer crawlers)
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: CCBot
+Disallow: /
+
 Sitemap: https://christopherdlynn.com/sitemap.xml
 # LLMs: https://christopherdlynn.com/llms.txt
+# Full LLMs context: https://christopherdlynn.com/llms-full.txt
