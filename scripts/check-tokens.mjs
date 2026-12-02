@@ -122,6 +122,33 @@ if (!css.includes(".site-nav-link.is-active") || !home.includes("is-active")) {
   errors.push("Active nav links need a subtle style");
 }
 
+const navLinkBlock = extractBlock(css, ".site-nav-link");
+if (
+  !navLinkBlock.includes("min-height: 44px") ||
+  !navLinkBlock.includes("min-width: 44px") ||
+  !navLinkBlock.includes("padding-inline")
+) {
+  errors.push(
+    "Nav links must pad to a 44×44px minimum tap target without relying on label width",
+  );
+}
+
+const activeNavBlock = extractBlock(css, ".site-nav-link.is-active");
+if (
+  !activeNavBlock.includes("underline") ||
+  !activeNavBlock.includes("var(--text-primary)")
+) {
+  errors.push("Active nav links must keep the underline treatment, not a new color");
+}
+
+const toggleBlock = extractBlock(css, ".theme-toggle");
+if (
+  !toggleBlock.includes("align-items: center") ||
+  !toggleBlock.includes("display: inline-grid")
+) {
+  errors.push("Theme toggle label must be vertically centered in the control");
+}
+
 if (!css.includes("grid-template-areas") || !css.includes('"nav nav"')) {
   errors.push("Mobile nav must wrap in-flow instead of overlaying content");
 }
