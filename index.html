@@ -119,9 +119,9 @@
       .section+.section{margin-top:var(--section-gap)}.text-block{width:100%;max-width:var(--content-max)}
       .portrait{width:min(15rem,100%);aspect-ratio:1;margin:0;border-radius:50%;overflow:hidden;border:4px solid var(--surface-elevated);background:var(--background)}
       .portrait-image{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:center 14%;border-radius:50%;transform:scale(1.04)}
-      .hero-top{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:var(--space-lg) var(--space-xl);margin-bottom:var(--space-lg)}
-      .hero-top h1 span{display:block}
-      @media(max-width:767px){.hero-top{grid-template-columns:1fr;gap:var(--space-lg)}}
+      .hero-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:start;gap:var(--space-lg) var(--space-xl)}
+      .hero-layout h1 span{display:block}
+      @media(max-width:767px){.hero-layout{grid-template-columns:1fr;gap:var(--space-lg)}}
       .path-card{display:flex;flex-direction:column;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-left-width:var(--path-border-width);padding:var(--space-lg)}
       .path-systems{border-left-color:var(--accent-primary)}.path-dads{border-left-color:var(--accent-secondary)}
     </style>
@@ -277,7 +277,7 @@
       </header>
       <main id="main" class="site-main" tabindex="-1">
         <section class="section hero text-block" aria-labelledby="hero-heading">
-          <div class="hero-top">
+          <div class="hero-layout">
             <figure class="portrait">
               <img
                 class="portrait-image"
@@ -289,22 +289,22 @@
                 fetchpriority="high"
               />
             </figure>
-            <h1 id="hero-heading">
-              <span>Build better systems.</span>
-              <span>Reclaim your time.</span>
-            </h1>
-          </div>
-          <div>
-            <p class="lead">
-              When work lives in text threads, side emails, and your own head,
-              the day never actually ends. You spend your hours chasing updates
-              and your evenings half-listening at the dinner table.
-            </p>
-            <p>
-              Shut the laptop at 4:50. Walk in the door at 5:15. I build simple
-              written systems for local businesses and busy households so work
-              finishes on time and stays at work.
-            </p>
+            <div>
+              <h1 id="hero-heading">
+                <span>Build better systems.</span>
+                <span>Reclaim your time.</span>
+              </h1>
+              <p class="lead">
+                When work lives in text threads, side emails, and your own head,
+                the day never actually ends. You spend your hours chasing
+                updates and your evenings half-listening at the dinner table.
+              </p>
+              <p>
+                Shut the laptop at 4:50. Walk in the door at 5:15. I build simple
+                written systems for local businesses and busy households so work
+                finishes on time and stays at work.
+              </p>
+            </div>
           </div>
         </section>
 
