@@ -181,10 +181,9 @@ if (
 }
 mustInclude(
   booking,
-  "calendar.google.com/calendar/appointments",
-  "Booking page must embed the Google Calendar appointment schedule",
+  "https://tidycal.com/christopherdlynn/strategy-session-250",
+  "Booking page must embed the TidyCal Strategy Session schedule",
 );
-mustInclude(booking, "gv=true", "Booking embed must use the Google Calendar inline widget");
 mustInclude(booking, 'class="booking-frame"', "Booking calendar must use the shared embed frame");
 mustInclude(
   booking,
