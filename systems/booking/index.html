@@ -1,36 +1,225 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      http-equiv="refresh"
-      content="0; url=https://calendar.app.google/uchF87YfWK6pggZx9"
-    />
-    <meta name="robots" content="noindex" />
     <title>Book a Strategy Session · Christopher Lynn Systems</title>
+    <meta
+      name="description"
+      content="Book a $250 Strategy Session with Christopher Lynn Systems. Pick a time on the calendar."
+    />
+    <link
+      rel="canonical"
+      href="https://christopherdlynn.com/systems/booking/"
+    />
+    <meta
+      name="theme-color"
+      content="#f6f3ec"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#121411"
+      media="(prefers-color-scheme: dark)"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="Christopher D. Lynn" />
+    <meta
+      property="og:url"
+      content="https://christopherdlynn.com/systems/booking/"
+    />
+    <meta
+      property="og:title"
+      content="Book a Strategy Session · Christopher Lynn Systems"
+    />
+    <meta
+      property="og:description"
+      content="Book a $250 Strategy Session with Christopher Lynn Systems. Pick a time on the calendar."
+    />
+    <meta
+      property="og:image"
+      content="https://christopherdlynn.com/images/christopher-lynn-portrait.jpg"
+    />
+    <meta
+      property="og:image:alt"
+      content="Head-and-shoulders portrait of Christopher D. Lynn, smiling, with a grey beard, glasses, a dark jacket, and a blue collared shirt"
+    />
+    <meta name="twitter:card" content="summary" />
+    <meta
+      name="twitter:title"
+      content="Book a Strategy Session · Christopher Lynn Systems"
+    />
+    <meta
+      name="twitter:description"
+      content="Book a $250 Strategy Session with Christopher Lynn Systems. Pick a time on the calendar."
+    />
+    <meta
+      name="twitter:image"
+      content="https://christopherdlynn.com/images/christopher-lynn-portrait.jpg"
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap"
+    />
+    <link rel="stylesheet" href="/css/styles.css" />
     <script>
-      window.location.replace(
-        "https://calendar.app.google/uchF87YfWK6pggZx9" +
-          window.location.search,
-      );
+      (function () {
+        try {
+          var t = localStorage.getItem("cdl-theme");
+          if (t === "light" || t === "dark") {
+            document.documentElement.setAttribute("data-theme", t);
+            return;
+          }
+          document.documentElement.setAttribute(
+            "data-theme",
+            window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light",
+          );
+        } catch (e) {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+      })();
     </script>
   </head>
   <body>
-    <p>
-      Redirecting to Christopher Lynn’s booking calendar. If you aren’t
-      redirected automatically,
-      <a
-        href="https://calendar.app.google/uchF87YfWK6pggZx9"
-        id="manualBookingLink"
-        >book your Strategy Session here</a
-      >.
-    </p>
+    <div class="site">
+      <a class="skip-link" href="#main">Skip to content</a>
+      <header class="site-header">
+        <a class="site-name" href="/">
+          <img
+            class="site-wordmark"
+            src="/images/cdl-wordmark.png"
+            alt="Christopher D. Lynn"
+            width="730"
+            height="327"
+            decoding="async"
+          />
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <ul>
+            <li><a class="site-nav-link" href="/">Home</a></li>
+            <li>
+              <a
+                class="site-nav-link is-active"
+                href="/systems/"
+                aria-current="page"
+                >Systems</a
+              >
+            </li>
+            <li><a class="site-nav-link" href="/dads/">Dads</a></li>
+            <li><a class="site-nav-link" href="/about/">About</a></li>
+          </ul>
+        </nav>
+        <button
+          type="button"
+          class="theme-toggle"
+          aria-pressed="false"
+          aria-label="Switch to dark theme"
+        >
+          <span
+            class="theme-toggle-icon"
+            data-for="light"
+            data-icon="moon"
+            aria-hidden="true"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+          </span>
+          <span
+            class="theme-toggle-icon"
+            data-for="dark"
+            data-icon="sun"
+            aria-hidden="true"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+              />
+            </svg>
+          </span>
+        </button>
+      </header>
+      <main id="main" class="site-main" tabindex="-1">
+        <section class="section text-block">
+          <div class="path-card path-systems">
+            <h1>Book a Strategy Session</h1>
+            <p class="lead">
+              Pick a time. The session is $250 at the founding rate, credited
+              toward your next purchase.
+            </p>
+          </div>
+          <div class="booking-embed">
+            <iframe
+              id="booking-frame"
+              class="booking-frame"
+              title="Strategy Session appointment calendar"
+              src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2Z62zc_HiV2nZFTxSE5ltMaLnlev1lo3yflfmG1SeNgd_ec-CLwBxQ3RTYew5_iq-i7EOF3gDX?gv=true"
+              width="100%"
+              height="608"
+              loading="eager"
+            ></iframe>
+          </div>
+          <p class="booking-fallback">
+            If the calendar does not load,
+            <a
+              id="booking-fallback"
+              href="https://calendar.app.google/uchF87YfWK6pggZx9"
+              rel="noopener noreferrer"
+              >open it on Google Calendar</a
+            >.
+          </p>
+        </section>
+      </main>
+      <footer class="site-footer">
+        <p>
+          © 2026 Christopher Lynn Systems ·
+          <a href="/systems/">Systems</a> ·
+          <a href="/systems/booking/">Strategy Session ($250)</a> ·
+          <a href="/about/">About</a>
+        </p>
+      </footer>
+    </div>
     <script>
-      if (window.location.search) {
-        var link = document.getElementById("manualBookingLink");
-        if (link) link.href = link.href + window.location.search;
-      }
+      (function () {
+        if (!window.location.search) return;
+        var params = window.location.search;
+        var frame = document.getElementById("booking-frame");
+        if (frame) {
+          var joiner = frame.src.indexOf("?") === -1 ? "?" : "&";
+          var extra = params.replace(/^\?/, "");
+          extra = extra
+            .split("&")
+            .filter(function (part) {
+              return part && part.split("=")[0] !== "gv";
+            })
+            .join("&");
+          if (extra) frame.src = frame.src + joiner + extra;
+        }
+        var fallback = document.getElementById("booking-fallback");
+        if (fallback) fallback.href = fallback.href.split("?")[0] + params;
+      })();
     </script>
+    <script src="/js/theme.js"></script>
   </body>
 </html>
