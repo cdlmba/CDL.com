@@ -3,15 +3,9 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const css = readFileSync(join(root, "app/globals.css"), "utf8");
-const layout = readFileSync(join(root, "app/layout.tsx"), "utf8");
-const shell = readFileSync(join(root, "app/components/SiteShell.tsx"), "utf8");
-const siteNav = readFileSync(join(root, "app/components/SiteNav.tsx"), "utf8");
-const themeToggle = readFileSync(
-  join(root, "app/components/ThemeToggle.tsx"),
-  "utf8",
-);
-const theme = readFileSync(join(root, "lib/theme.ts"), "utf8");
+const css = readFileSync(join(root, "site/css/styles.css"), "utf8");
+const home = readFileSync(join(root, "site/index.html"), "utf8");
+const themeJs = readFileSync(join(root, "site/js/theme.js"), "utf8");
 
 const requiredTokens = [
   "--background",
@@ -84,43 +78,43 @@ if (!css.includes("--section-gap: 5rem")) {
   errors.push("Desktop section gap must be at least 5rem (80px)");
 }
 
-if (!layout.includes("Libre_Baskerville")) {
-  errors.push("layout.tsx must load Libre Baskerville");
+if (!css.includes("--font-heading") || !home.includes("Libre+Baskerville")) {
+  errors.push("Libre Baskerville must be loaded for headings");
 }
 
-if (!layout.includes("Geist(")) {
-  errors.push("layout.tsx must load Geist");
+if (!css.includes("--font-body") || !home.includes("family=Geist")) {
+  errors.push("Geist must be loaded for body text");
 }
 
-if (!layout.includes('data-theme="light"')) {
-  errors.push('Root layout must set data-theme');
+if (!home.includes('data-theme="light"')) {
+  errors.push("Root document must set data-theme");
 }
 
-if (!shell.includes("<footer") || !shell.includes("site-footer")) {
-  errors.push("SiteShell must render a footer");
+if (!home.includes("<footer") || !home.includes("site-footer")) {
+  errors.push("Pages must render a footer");
 }
 
-if (!shell.includes("Skip to content") || !css.includes(".skip-link")) {
+if (!home.includes("Skip to content") || !css.includes(".skip-link")) {
   errors.push("Skip link must be present and styled");
 }
 
-if (!siteNav.includes("primaryNav")) {
-  errors.push("Header nav must render primaryNav");
+if (!home.includes("site-nav") || !home.includes("/systems/")) {
+  errors.push("Header nav must include the primary paths");
 }
 
-if (!shell.includes("Christopher D. Lynn")) {
+if (!home.includes("Christopher D. Lynn")) {
   errors.push("Header must include the site name");
 }
 
-if (!shell.includes("ThemeToggle")) {
+if (!home.includes("theme-toggle") || !home.includes("site-header")) {
   errors.push("Dark mode toggle must live in the header");
 }
 
-if (!siteNav.includes('aria-current={active ? "page" : undefined}')) {
+if (!home.includes('aria-current="page"')) {
   errors.push("Active page state must set aria-current");
 }
 
-if (!css.includes(".site-nav-link.is-active")) {
+if (!css.includes(".site-nav-link.is-active") || !home.includes("is-active")) {
   errors.push("Active nav links need a subtle style");
 }
 
@@ -128,11 +122,11 @@ if (!css.includes("grid-template-areas") || !css.includes('"nav nav"')) {
   errors.push("Mobile nav must wrap in-flow instead of overlaying content");
 }
 
-if (!themeToggle.includes("localStorage.setItem(THEME_STORAGE_KEY")) {
+if (!themeJs.includes("localStorage.setItem(THEME_STORAGE_KEY")) {
   errors.push("Theme toggle must persist to localStorage");
 }
 
-if (!theme.includes("THEME_STORAGE_KEY") || !theme.includes("data-theme")) {
+if (!home.includes("cdl-theme") || !home.includes("data-theme")) {
   errors.push("Theme init must set data-theme from storage");
 }
 

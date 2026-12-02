@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -14,61 +14,93 @@ function mustInclude(source, needle, message) {
   if (!source.includes(needle)) errors.push(message);
 }
 
-const nav = read("lib/nav.ts");
-const pages = read("lib/pages.ts");
-const layout = read("app/layout.tsx");
-const shell = read("app/components/SiteShell.tsx");
-const siteNav = read("app/components/SiteNav.tsx");
-const contentPage = read("app/components/ContentPage.tsx");
-const css = read("app/globals.css");
-const home = read("app/page.tsx");
+function mustExist(relativePath, message) {
+  if (!existsSync(join(root, relativePath))) errors.push(message);
+}
 
-const routes = [
-  ["app/systems/page.tsx", "pages.systems", "Systems"],
-  ["app/dads/page.tsx", "pages.dads", "Dads"],
-  ["app/about/page.tsx", "pages.about", "About"],
-];
+const css = read("site/css/styles.css");
+const home = read("site/index.html");
+const systems = read("site/systems/index.html");
+const dads = read("site/dads/index.html");
+const about = read("site/about/index.html");
 
-mustInclude(nav, 'href: "/"', "lib/nav.ts must include Home");
-mustInclude(nav, 'href: "/systems"', "lib/nav.ts must include /systems");
-mustInclude(nav, 'href: "/dads"', "lib/nav.ts must include /dads");
-mustInclude(nav, 'href: "/about"', "lib/nav.ts must include /about");
+mustExist("site/systems/index.html", "/systems/ must exist");
+mustExist("site/dads/index.html", "/dads/ must exist");
+mustExist("site/about/index.html", "/about/ must exist");
 
-mustInclude(layout, "template:", "Root layout must set a title template");
-mustInclude(layout, "description:", "Root layout must set a default description");
+for (const [page, label] of [
+  [home, "Home"],
+  [systems, "Systems"],
+  [dads, "Dads"],
+  [about, "About"],
+]) {
+  mustInclude(page, 'href="/"', `${label} nav must include Home`);
+  mustInclude(page, 'href="/systems/"', `${label} nav must include /systems/`);
+  mustInclude(page, 'href="/dads/"', `${label} nav must include /dads/`);
+  mustInclude(page, 'href="/about/"', `${label} nav must include /about/`);
+  mustInclude(page, 'class="site-nav"', `${label} must render primary nav`);
+  mustInclude(page, "site-nav-link", `${label} nav links must use site-nav-link`);
+  mustInclude(page, "is-active", `${label} must mark the current page`);
+  mustInclude(page, 'aria-current="page"', `${label} must set aria-current`);
+  mustInclude(page, "Skip to content", `${label} must include a skip link`);
+  mustInclude(page, 'id="main"', `${label} main must be skip-link target`);
+  mustInclude(page, "site-header", `${label} must use the shared header`);
+  mustInclude(page, "site-footer", `${label} must include the footer`);
+  mustInclude(page, "Libre+Baskerville", `${label} must load Libre Baskerville`);
+  mustInclude(page, "family=Geist", `${label} must load Geist`);
+  mustInclude(page, 'data-theme="light"', `${label} must set data-theme`);
+  mustInclude(page, "theme-toggle", `${label} must include the theme toggle`);
+}
 
-mustInclude(shell, "SiteNav", "SiteShell must render SiteNav");
-mustInclude(siteNav, "primaryNav", "SiteNav must render primaryNav");
+mustInclude(home, "<title>Christopher D. Lynn</title>", "Home must set a document title");
+mustInclude(
+  home,
+  "Personal site. Two paths: systems and dads.",
+  "Home must set a default description",
+);
 
-mustInclude(contentPage, "path-card", "Path pages must use path-card");
-mustInclude(contentPage, "path-${page.path}", "Path pages must apply path-* class");
+mustInclude(systems, "<title>Systems · Christopher D. Lynn</title>", "Systems must set a title");
+mustInclude(systems, 'class="path-card path-systems"', "Systems must use path-systems");
+mustInclude(systems, "Placeholder", "Systems must include placeholder copy");
+mustInclude(systems, "<h2>", "Systems must include at least one content section");
+mustInclude(
+  systems,
+  "how work is designed, run, and kept honest.",
+  "Systems must set a meta description",
+);
 
-mustInclude(pages, 'path: "systems"', "Systems page must use the systems path");
-mustInclude(pages, 'path: "dads"', "Dads page must use the dads path");
-mustInclude(pages, 'title: "About"', "About page must have a title");
-mustInclude(pages, "description:", "Pages must set meta descriptions");
-mustInclude(pages, "Placeholder", "Path pages must include placeholder copy");
-mustInclude(pages, "heading:", "Path pages must include at least one content section");
+mustInclude(dads, "<title>Dads · Christopher D. Lynn</title>", "Dads must set a title");
+mustInclude(dads, 'class="path-card path-dads"', "Dads must use path-dads");
+mustInclude(dads, "Placeholder", "Dads must include placeholder copy");
+mustInclude(dads, "<h2>", "Dads must include at least one content section");
+mustInclude(
+  dads,
+  "Notes on fatherhood, household, and showing up at home.",
+  "Dads must set a meta description",
+);
+
+mustInclude(about, "<title>About · Christopher D. Lynn</title>", "About must set a title");
+mustInclude(about, "<h1>About</h1>", "About page must have a title");
+mustInclude(about, "Placeholder", "About must include placeholder copy");
+mustInclude(about, "<h2>", "About must include at least one content section");
+if (about.includes("path-card")) {
+  errors.push("About must not use a path-card treatment");
+}
 
 mustInclude(css, ".site-nav", "Nav styles must live in the shared stylesheet");
 mustInclude(css, "var(--text-secondary)", "Nav must use design tokens");
 mustInclude(css, ".path-systems", "Systems path token class must exist");
 mustInclude(css, ".path-dads", "Dads path token class must exist");
 
-mustInclude(home, "path.href", "Home must link through the path hrefs");
 mustInclude(home, "path-card", "Home path cards must use the shared path-card class");
-
-for (const [file, pageExport] of routes) {
-  const source = read(file);
-  mustInclude(source, "export const metadata", `${file} must export metadata`);
-  mustInclude(source, "pageMetadata", `${file} must set metadata from page content`);
-  mustInclude(source, pageExport, `${file} must use ${pageExport}`);
-  mustInclude(source, "ContentPage", `${file} must use the shared ContentPage`);
-}
+mustInclude(home, "path-systems", "Home must include the Systems path card");
+mustInclude(home, "path-dads", "Home must include the Dads path card");
 
 if (errors.length) {
   console.error("Page checks failed:\n- " + errors.join("\n- "));
   process.exit(1);
 }
 
-console.log("OK: /systems, /dads, and /about pages, metadata, and nav links are in place.");
+console.log(
+  "OK: /systems, /dads, and /about pages, metadata, and nav links are in place.",
+);
