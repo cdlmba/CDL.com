@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Systems · Christopher D. Lynn</title>
+    <meta
+      name="description"
+      content="Notes on the operating layer — how work is designed, run, and kept honest."
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap"
+    />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("cdl-theme");
+          if (t === "light" || t === "dark") {
+            document.documentElement.setAttribute("data-theme", t);
+            return;
+          }
+          document.documentElement.setAttribute(
+            "data-theme",
+            window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light",
+          );
+        } catch (e) {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div class="site">
+      <a class="skip-link" href="#main">Skip to content</a>
+      <header class="site-header">
+        <a class="site-name" href="/">Christopher D. Lynn</a>
+        <nav class="site-nav" aria-label="Primary">
+          <ul>
+            <li><a class="site-nav-link" href="/">Home</a></li>
+            <li>
+              <a
+                class="site-nav-link is-active"
+                href="/systems/"
+                aria-current="page"
+                >Systems</a
+              >
+            </li>
+            <li><a class="site-nav-link" href="/dads/">Dads</a></li>
+            <li><a class="site-nav-link" href="/about/">About</a></li>
+          </ul>
+        </nav>
+        <button
+          type="button"
+          class="theme-toggle"
+          aria-pressed="false"
+          aria-label="Switch to dark theme"
+        >
+          Dark
+        </button>
+      </header>
+      <main id="main" class="site-main">
+        <section class="section text-block">
+          <div class="path-card path-systems">
+            <h1>Systems</h1>
+            <p class="lead" data-placeholder="true">
+              Placeholder. This path is for the systems that hold work together:
+              design, cadence, and the tools that keep a practice honest.
+            </p>
+          </div>
+        </section>
+        <section class="section text-block">
+          <h2>What this path holds</h2>
+          <p data-placeholder="true">
+            Placeholder copy. Essays, notes, and working models for building
+            systems that last. Replace this section when the first Systems piece
+            is ready.
+          </p>
+        </section>
+      </main>
+      <footer class="site-footer">
+        <p>© 2026 Christopher D. Lynn</p>
+      </footer>
+    </div>
+    <script src="/js/theme.js"></script>
+  </body>
+</html>

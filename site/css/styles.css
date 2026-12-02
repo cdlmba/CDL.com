@@ -8,6 +8,10 @@
  */
 
 :root {
+  --font-heading: "Libre Baskerville", Georgia, "Times New Roman", serif;
+  --font-body: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "Cascadia Code", Menlo, Consolas,
+    monospace;
   --content-max: 45rem; /* 720px at 16px root — primary text blocks */
   --page-gutter: 1.25rem;
   --section-gap: 5rem; /* 80px desktop, generous; minimum 64px */
@@ -87,6 +91,7 @@
 html {
   height: 100%;
   -webkit-text-size-adjust: 100%;
+  scrollbar-gutter: stable;
 }
 
 html,

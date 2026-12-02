@@ -2,27 +2,44 @@
 
 Personal brand site for [christopherdlynn.com](https://christopherdlynn.com).
 
-Next.js (App Router) + TypeScript. Two paths: `/systems` and `/dads`.
+Static HTML and CSS. Two paths: `/systems` and `/dads`. Served as a folder — no Node runtime, no build step.
 
 ## Run locally
 
 ```bash
-npm install
-npm run dev
+python3 -m http.server 8080 --directory site --bind 127.0.0.1
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Or `npm run dev`. Open [http://127.0.0.1:8080](http://127.0.0.1:8080).
 
 ```bash
-npm test         # token and type-pairing checks
-npm run lint
-npm run build    # production build
+npm test         # token, page, and stack checks (Node only; no install)
 ```
+
+## Deploy with Tailscale
+
+The `site/` directory is the whole deployment. From the repo root, on a machine already on your tailnet:
+
+```bash
+# Tailnet only (HTTPS on your machine.ts.net)
+sudo tailscale serve ./site
+
+# Public internet (same URL, Funnel)
+sudo tailscale funnel ./site
+```
+
+Add `--bg` to keep the share running after the command exits:
+
+```bash
+sudo tailscale funnel --bg ./site
+```
+
+`tailscale serve status` / `tailscale funnel status` shows the hostname. Funnel requires MagicDNS, HTTPS certs, and a funnel node attribute in the tailnet policy. Custom domain wiring for christopherdlynn.com is tracked in Linear CHR-80.
 
 ## Locked design
 
 - **Type:** Libre Baskerville on headings; Geist on body and UI
-- **Theme:** `html[data-theme="light"|"dark"]` swaps the CSS custom properties in `app/globals.css`
+- **Theme:** `html[data-theme="light"|"dark"]` swaps the CSS custom properties in `site/css/styles.css`
 - **Layout:** primary text blocks max 720px; section gap 80px on desktop
 - **Focus:** `:focus-visible` uses `--border-focus`
 - **Paths:** 4px left border — Systems `--accent-primary` (pine), Dads `--accent-secondary` (brass)
