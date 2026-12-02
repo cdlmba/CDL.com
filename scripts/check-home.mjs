@@ -62,6 +62,17 @@ if (!css.includes("@media (max-width: 767px)")) {
   errors.push("Path sections must stack on viewports under 768px");
 }
 
+if (
+  !css.includes(".portrait") ||
+  !css.includes("border-radius: 50%") ||
+  !css.includes("object-fit: cover") ||
+  !css.includes("overflow: hidden")
+) {
+  errors.push(
+    "Portrait must sit in a circular frame (cover crop, overflow hidden, no leftover pixels)",
+  );
+}
+
 if (errors.length) {
   console.error("Home page checks failed:\n- " + errors.join("\n- "));
   process.exit(1);
