@@ -548,6 +548,87 @@ a.path-card:hover .path-cta {
 }
 
 /* -------------------------------------------------------------------------- */
+/* About page readability, pull quote, and closing choices (CHR-107)          */
+/* -------------------------------------------------------------------------- */
+.about-story p {
+  color: var(--text-primary);
+}
+
+.about-story p + p {
+  margin-top: 1.25rem;
+}
+
+.about-story .lead {
+  font-size: 1.25rem;
+  line-height: 1.6;
+}
+
+.about-portrait {
+  margin-bottom: var(--space-xl);
+}
+
+.about-portrait .portrait {
+  width: min(11rem, 100%);
+}
+
+.pull-quote {
+  margin-block: var(--space-xl);
+  padding: var(--space-md) var(--space-lg);
+  border-left: var(--path-border-width) solid var(--accent-secondary);
+  background: var(--surface);
+  font-family: var(--font-heading), Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: clamp(1.15rem, 2vw, 1.35rem);
+  line-height: 1.55;
+  color: var(--text-primary);
+}
+
+.about-choice-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+  margin-top: var(--space-lg);
+}
+
+.about-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left-width: var(--path-border-width);
+  padding: var(--space-lg);
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.about-choice:hover {
+  background: var(--surface-elevated);
+}
+
+.about-choice-systems {
+  border-left-color: var(--accent-primary);
+}
+
+.about-choice-dads {
+  border-left-color: var(--accent-secondary);
+}
+
+.about-choice h3 {
+  font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+  margin-bottom: var(--space-sm);
+}
+
+.about-choice p {
+  color: var(--text-secondary);
+}
+
+.about-choice:hover .path-cta {
+  color: var(--text-primary);
+}
+
+/* -------------------------------------------------------------------------- */
 /* Placeholder copy (CHR-79)                                                  */
 /* -------------------------------------------------------------------------- */
 /*
