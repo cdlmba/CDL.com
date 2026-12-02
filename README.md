@@ -2,7 +2,7 @@
 
 Personal brand site for [christopherdlynn.com](https://christopherdlynn.com).
 
-Static HTML and CSS. Two paths: `/systems` and `/dads`. Served as a folder — no Node runtime, no build step.
+Static HTML and CSS. Two paths: `/systems` and `/dads`. Served as a folder — no Node runtime, no compile step.
 
 ## Run locally
 
@@ -14,6 +14,7 @@ Or `npm run dev`. Open [http://127.0.0.1:8080](http://127.0.0.1:8080).
 
 ```bash
 npm test         # token, page, and stack checks (Node only; no install)
+npm run build    # same checks; the script Cloudflare Workers Builds runs
 ```
 
 ## Deploy with Tailscale

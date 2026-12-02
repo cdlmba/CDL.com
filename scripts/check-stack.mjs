@@ -60,6 +60,14 @@ if (!existsSync(join(root, "site/wrangler.jsonc"))) {
   );
 }
 
+function assertBuildScript(pkg, label) {
+  if (!pkg.scripts?.build) {
+    errors.push(
+      `${label} must define a build script so Workers Builds npm run build succeeds`,
+    );
+  }
+}
+
 function assertWranglerPin(pkg, label) {
   const deps = { ...pkg.dependencies, ...pkg.devDependencies };
   for (const name of ["next", "react", "react-dom"]) {
@@ -80,20 +88,20 @@ function assertWranglerPin(pkg, label) {
   }
 }
 
-assertWranglerPin(
-  JSON.parse(readFileSync(join(root, "package.json"), "utf8")),
-  "package.json",
-);
+{
+  const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
+  assertWranglerPin(pkg, "package.json");
+  assertBuildScript(pkg, "package.json");
+}
 
 if (!existsSync(join(root, "site/package.json"))) {
   errors.push(
     "site/package.json must pin wrangler for Workers Builds whose root directory is site/",
   );
 } else {
-  assertWranglerPin(
-    JSON.parse(readFileSync(join(root, "site/package.json"), "utf8")),
-    "site/package.json",
-  );
+  const sitePkg = JSON.parse(readFileSync(join(root, "site/package.json"), "utf8"));
+  assertWranglerPin(sitePkg, "site/package.json");
+  assertBuildScript(sitePkg, "site/package.json");
 }
 
 const readme = readFileSync(join(root, "README.md"), "utf8");
