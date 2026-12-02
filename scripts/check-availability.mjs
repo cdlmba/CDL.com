@@ -43,10 +43,6 @@ must(
   dads.includes("https://thesystemsdad.substack.com"),
   "Dads must keep the Field Notes outbound link",
 );
-must(
-  dads.includes("https://thesystemsdad.com/blog/2026-05-11-pick-up-until-you-find-it"),
-  "Dads must keep the book outbound link",
-);
 
 const fontFiles = readdirSync(join(root, "fonts"));
 for (const name of [

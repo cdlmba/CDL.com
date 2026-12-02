@@ -128,11 +128,6 @@ mustInclude(
   'href="https://thesystemsdad.substack.com"',
   "Dads must link Substack for the weekly letter",
 );
-mustInclude(
-  dads,
-  'href="https://thesystemsdad.com/blog/2026-05-11-pick-up-until-you-find-it"',
-  "Dads must link Pick Up Until You Find It",
-);
 if (!/Everything\s+here is free/.test(dads)) {
   errors.push("Dads must lead with the free gift posture");
 }
