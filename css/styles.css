@@ -1196,6 +1196,28 @@ a.btn-primary:hover {
   margin-bottom: var(--space-xs);
 }
 
+.icon-tile {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--accent-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-sm);
+}
+
+.icon-tile svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .method-step h3 {
   font-size: clamp(1.15rem, 2vw, 1.35rem);
   margin-bottom: var(--space-xs);
