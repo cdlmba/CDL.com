@@ -22,7 +22,7 @@ function must(condition, message) {
 function htmlFiles() {
   const files = ["index.html", "404.html"];
   for (const dir of ["about", "dads", "systems", "systems/booking"]) {
-    files.push(join(dir, "index.html"));
+    files.push(`${dir}/index.html`);
   }
   return files.map((relativePath) => ({
     relativePath,
