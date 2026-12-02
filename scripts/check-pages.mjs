@@ -28,6 +28,7 @@ mustExist("index.html", "index.html must exist at the repository root");
 mustExist("systems/index.html", "/systems/ must exist");
 mustExist("dads/index.html", "/dads/ must exist");
 mustExist("about/index.html", "/about/ must exist");
+mustExist("images/cdl-wordmark.png", "CDL wordmark image must exist");
 
 for (const [page, label] of [
   [home, "Home"],
@@ -51,6 +52,21 @@ for (const [page, label] of [
   mustInclude(page, "family=Geist", `${label} must load Geist`);
   mustInclude(page, 'data-theme="light"', `${label} must set data-theme`);
   mustInclude(page, "theme-toggle", `${label} must include the theme toggle`);
+  mustInclude(
+    page,
+    'src="/images/cdl-wordmark.png"',
+    `${label} header must use the CDL wordmark image`,
+  );
+  mustInclude(
+    page,
+    'class="site-wordmark"',
+    `${label} wordmark must use the shared site-wordmark class`,
+  );
+  mustInclude(
+    page,
+    'alt="Christopher D. Lynn"',
+    `${label} wordmark must keep the site name as alt text`,
+  );
 }
 
 mustInclude(home, "<title>Christopher D. Lynn</title>", "Home must set a document title");
@@ -89,6 +105,7 @@ if (about.includes("path-card")) {
 }
 
 mustInclude(css, ".site-nav", "Nav styles must live in the shared stylesheet");
+mustInclude(css, ".site-wordmark", "Wordmark styles must live in the shared stylesheet");
 mustInclude(css, "var(--text-secondary)", "Nav must use design tokens");
 mustInclude(css, ".path-systems", "Systems path token class must exist");
 mustInclude(css, ".path-dads", "Dads path token class must exist");

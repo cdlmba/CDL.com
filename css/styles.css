@@ -246,18 +246,29 @@ img {
 
 .site-name {
   grid-area: name;
-  font-family: var(--font-heading), Georgia, "Times New Roman", serif;
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  text-decoration: none;
+  min-width: 0;
   min-height: 44px;
   display: inline-flex;
   align-items: center;
+  text-decoration: none;
+  color: var(--text-primary);
 }
 
 .site-name:hover {
-  color: var(--accent-primary);
+  opacity: 0.82;
+}
+
+.site-wordmark {
+  display: block;
+  height: 3.75rem;
+  width: auto;
+  max-width: min(12.5rem, 100%);
+  object-fit: contain;
+  object-position: left center;
+}
+
+[data-theme="dark"] .site-wordmark {
+  filter: invert(1);
 }
 
 .site-nav {
@@ -337,6 +348,10 @@ img {
 
   .site-nav ul {
     justify-content: flex-end;
+  }
+
+  .site-wordmark {
+    height: 4.5rem;
   }
 }
 

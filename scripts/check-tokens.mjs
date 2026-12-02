@@ -106,6 +106,10 @@ if (!home.includes("Christopher D. Lynn")) {
   errors.push("Header must include the site name");
 }
 
+if (!home.includes("cdl-wordmark.png") || !home.includes('class="site-wordmark"')) {
+  errors.push("Header must use the CDL wordmark image");
+}
+
 if (!home.includes("theme-toggle") || !home.includes("site-header")) {
   errors.push("Dark mode toggle must live in the header");
 }
