@@ -166,6 +166,7 @@ New work follows these invariants from `control-tower/infrastructure/design-syst
 `ChristopherDLynn.com` routes between two distinct operating brands without commingling them:
 
 - **Keep paths quarantined:** `/systems` (pine `--accent-primary`) routes to `ChristopherLynnSystems.com` (B2B process architecture and AI acceleration); `/dads` (brass `--accent-secondary`) routes to `TheSystemsDad.com` (mission, book, and executive dad frameworks).
+- **TSD-to-`/dads/` Redirect Scope (Option A):** `thesystemsdad.com/` (root) and `www.thesystemsdad.com/` 301-redirect to `https://christopherdlynn.com/dads/`, while deep TSD routes (`/field-notes`, `/blog/*`, `/automation-blueprints`, `/carryover-audit`, `/intro-brief`, `/referral-brief`) remain `200 OK` on `thesystemsdad.com`. `/dads/` remains mission-only with nothing for sale.
 - **No cross-brand chrome or copy leakage:** Do not blend B2B pitch copy into dad/mission content, and do not bring TSD porch/family framing into `/systems` consulting blocks.
 
 ## Coffee Test
