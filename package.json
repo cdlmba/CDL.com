@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node scripts/check-tokens.mjs"
+    "test": "node scripts/check-tokens.mjs && node scripts/check-home.mjs"
   },
   "dependencies": {
     "next": "16.4.6",
