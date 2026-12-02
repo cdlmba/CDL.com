@@ -43,6 +43,8 @@ Defer to `control-tower/rules/05-ai-writing-tells.md` and `.agents/AGENTS.md` fo
 - **No fabricated stories:** Never invent personal anecdotes, client quotes, or statistics. If a proof point is missing, insert `[INSERT EXAMPLE: brief description of what's needed]` or `[NEEDED FROM AUTHOR]`.
 - **Short paragraphs:** Keep web and email prose to **1–3 sentences max** per paragraph.
 - **Declarative over hedging:** Write with direct commitment ("The system works," not "may help you achieve").
+- **Preserve author-supplied examples:** When running AI-tell audits (`05-ai-writing-tells.md`), keep user-authored stories and analogies intact (e.g., the Mountain Dew / 37-page brief example); only strip unprompted AI tells (negative parallelisms, rule-of-three triads, em-dashes, consultant buzzwords).
+- **Audience-matched proof:** Write proof for nontechnical owners of 5–20 person local businesses (jobs not falling through texts, hours reclaimed), not developer changelogs (`Linear`, `Cursor`, or monospace `Outcome:` rows).
 
 ---
 
@@ -53,6 +55,8 @@ Defer to `control-tower/rules/05-ai-writing-tells.md` and `.agents/AGENTS.md` fo
 - **Layout:** Primary text blocks max `720px`; section gap `80px` on desktop.
 - **Path accents:** `4px` left border — `/systems` uses `--accent-primary` (pine), `/dads` uses `--accent-secondary` (brass).
 - **Focus:** `:focus-visible` uses `--border-focus`.
+- **Visual SSOT (`DESIGN.md`):** Follow `DESIGN.md` (no dual-stacked card labels/eyebrows, no pill badges or numbered `01`/`02` chips, `1–3` sentence paragraphs, `3.25rem` desktop wordmark, pine `#2f4f3e` primary buttons in both light and dark modes).
+- **Sister-domain redirects (Option A):** `thesystemsdad.com/` → `/dads/` and `christopherlynnsystems.com/` → `/systems/` (`301` at root only); deep routes on both sister domains remain `200 OK`.
 
 ---
 
