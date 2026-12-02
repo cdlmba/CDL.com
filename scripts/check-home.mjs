@@ -8,7 +8,8 @@ const css = readFileSync(join(root, "css/styles.css"), "utf8");
 const errors = [];
 
 const portraitPath = join(root, "images/christopher-lynn-portrait.jpg");
-const wordmarkPath = join(root, "images/cdl-wordmark.png");
+const lockupLightPath = join(root, "images/cdl-lockup-light.svg");
+const lockupDarkPath = join(root, "images/cdl-lockup-dark.svg");
 
 if (!existsSync(portraitPath)) {
   errors.push(
@@ -16,14 +17,22 @@ if (!existsSync(portraitPath)) {
   );
 }
 
-if (!existsSync(wordmarkPath)) {
-  errors.push("Missing provided wordmark at images/cdl-wordmark.png");
+if (!existsSync(lockupLightPath)) {
+  errors.push("Missing light lockup at images/cdl-lockup-light.svg");
+}
+
+if (!existsSync(lockupDarkPath)) {
+  errors.push("Missing dark lockup at images/cdl-lockup-dark.svg");
+}
+
+if (existsSync(join(root, "images/cdl-wordmark.png"))) {
+  errors.push("Retired PNG wordmark at images/cdl-wordmark.png should be removed");
 }
 
 const imageOpens = page.match(/<img\b/g) ?? [];
-if (imageOpens.length !== 2) {
+if (imageOpens.length !== 3) {
   errors.push(
-    `Home page must contain the header wordmark and the portrait; found ${imageOpens.length} <img>`,
+    `Home page must contain the light/dark lockups and the portrait; found ${imageOpens.length} <img>`,
   );
 }
 
@@ -31,8 +40,12 @@ if (!page.includes("christopher-lynn-portrait.jpg")) {
   errors.push("Home page must render the provided portrait");
 }
 
-if (!page.includes("cdl-wordmark.png") || !page.includes('class="site-wordmark"')) {
-  errors.push("Home page must render the CDL wordmark in the header");
+if (
+  !page.includes("cdl-lockup-light.svg") ||
+  !page.includes("cdl-lockup-dark.svg") ||
+  !page.includes('class="site-wordmark')
+) {
+  errors.push("Home page must render the CDL lockup in the header");
 }
 
 if (!css.includes(".site-wordmark")) {

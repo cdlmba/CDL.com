@@ -207,16 +207,21 @@ mustInclude(home, 'height="1024"', "Portrait must declare height to prevent layo
 for (const [label, page] of pages) {
   mustInclude(
     page,
-    'src="/images/cdl-wordmark.png"',
-    `${label} header must render the CDL wordmark`,
+    'src="/images/cdl-lockup-light.svg"',
+    `${label} header must render the light CDL lockup`,
   );
   mustInclude(
     page,
-    'alt="Christopher D. Lynn"',
-    `${label} wordmark must have accessible alt text`,
+    'src="/images/cdl-lockup-dark.svg"',
+    `${label} header must render the dark CDL lockup`,
   );
-  mustInclude(page, 'width="730"', `${label} wordmark must declare width`);
-  mustInclude(page, 'height="327"', `${label} wordmark must declare height`);
+  mustInclude(
+    page,
+    'class="site-name" href="/" aria-label="Christopher D. Lynn"',
+    `${label} lockup link must keep the site name as its accessible name`,
+  );
+  mustInclude(page, 'width="485"', `${label} lockup must declare width`);
+  mustInclude(page, 'height="100"', `${label} lockup must declare height`);
   mustInclude(page, "Skip to content", `${label} must include a skip link`);
   mustInclude(page, 'id="main"', `${label} main must be the skip-link target`);
   mustInclude(page, 'tabindex="-1"', `${label} main must be programmatically focusable`);
@@ -242,9 +247,28 @@ for (const [label, page] of pages) {
 
 mustInclude(
   css,
-  '[data-theme="dark"] .site-wordmark',
-  "Dark theme must invert the wordmark so it stays visible on the dark background",
+  '[data-theme="dark"] .site-wordmark-light',
+  "Dark theme must hide the light lockup",
 );
+mustInclude(
+  css,
+  '[data-theme="dark"] .site-wordmark-dark',
+  "Dark theme must show the dark lockup so brass stays brass",
+);
+if (/\[data-theme="dark"\][^{]*\.site-wordmark[^{]*\{[^}]*filter:\s*invert/.test(css)) {
+  errors.push(
+    "Dark theme must not invert the lockup; use the provided dark SVG",
+  );
+}
+
+mustExist("favicon.svg", "favicon.svg must exist");
+const favicon = read("favicon.svg");
+mustInclude(favicon, 'fill="#2f4f3e"', "Favicon mark must use pine");
+mustInclude(favicon, 'fill="#a67c2d"', "Favicon mark must keep the brass bar");
+mustInclude(favicon, 'fill="#f6f3ec"', "Favicon letters must use cream");
+if (favicon.includes("Georgia")) {
+  errors.push("Favicon must use the CDL mark, not a typeset letter C");
+}
 mustInclude(css, ":focus-visible", "Focusable elements must have :focus-visible styles");
 mustInclude(css, "var(--border-focus)", "Focus rings must use --border-focus");
 
