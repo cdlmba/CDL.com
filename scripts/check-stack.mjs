@@ -49,20 +49,40 @@ if (!existsSync(join(root, "site/wrangler.jsonc"))) {
   );
 }
 
-const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
-const deps = { ...pkg.dependencies, ...pkg.devDependencies };
-for (const name of ["next", "react", "react-dom"]) {
-  if (deps[name]) errors.push(`package.json must not depend on ${name}`);
-}
-if (!deps.wrangler) {
-  errors.push("package.json must pin wrangler so Workers Builds can run wrangler preview");
-} else {
-  const match = String(deps.wrangler).match(/(\d+)\.(\d+)/);
-  const major = match ? Number(match[1]) : 0;
-  const minor = match ? Number(match[2]) : 0;
-  if (major < 4 || (major === 4 && minor < 135)) {
-    errors.push("wrangler must be 4.135.0 or later for Worker Previews");
+function assertWranglerPin(pkg, label) {
+  const deps = { ...pkg.dependencies, ...pkg.devDependencies };
+  for (const name of ["next", "react", "react-dom"]) {
+    if (deps[name]) errors.push(`${label} must not depend on ${name}`);
   }
+  // Workers Builds installs production deps and reads the Wrangler version
+  // from package.json. A devDependency is omitted when NODE_ENV=production,
+  // so PR preview builds fall back to an old Wrangler without `preview`.
+  if (!pkg.dependencies?.wrangler) {
+    errors.push(`${label} must pin wrangler in dependencies so Workers Builds can run wrangler preview`);
+  } else {
+    const match = String(pkg.dependencies.wrangler).match(/(\d+)\.(\d+)/);
+    const major = match ? Number(match[1]) : 0;
+    const minor = match ? Number(match[2]) : 0;
+    if (major < 4 || (major === 4 && minor < 135)) {
+      errors.push(`${label} wrangler must be 4.135.0 or later for Worker Previews`);
+    }
+  }
+}
+
+assertWranglerPin(
+  JSON.parse(readFileSync(join(root, "package.json"), "utf8")),
+  "package.json",
+);
+
+if (!existsSync(join(root, "site/package.json"))) {
+  errors.push(
+    "site/package.json must pin wrangler for Workers Builds whose root directory is site/",
+  );
+} else {
+  assertWranglerPin(
+    JSON.parse(readFileSync(join(root, "site/package.json"), "utf8")),
+    "site/package.json",
+  );
 }
 
 const readme = readFileSync(join(root, "README.md"), "utf8");
