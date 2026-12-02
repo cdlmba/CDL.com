@@ -1,0 +1,11 @@
+{
+  "name": "cdl-com",
+  "private": true,
+  "scripts": {
+    "preview": "wrangler preview",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "wrangler": "^4.135.0"
+  }
+}

@@ -11,7 +11,6 @@ function applyToggle(button) {
   const next = theme === "dark" ? "light" : "dark";
   button.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
   button.setAttribute("aria-label", `Switch to ${next} theme`);
-  button.textContent = theme === "dark" ? "Light" : "Dark";
 }
 
 const toggle = document.querySelector(".theme-toggle");
