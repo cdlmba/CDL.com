@@ -460,14 +460,32 @@ a.path-card:hover .path-cta {
 }
 
 .portrait {
-  max-width: min(20rem, 100%);
+  /* Match TheSystemsDad.com circular headshot: 240px frame, no leftover rectangular pixels. */
+  width: min(15rem, 100%);
+  aspect-ratio: 1;
+  margin: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--background);
+  border: 4px solid var(--surface-elevated);
+  box-shadow: 0 14px 32px rgba(27, 26, 23, 0.14);
+}
+
+[data-theme="dark"] .portrait {
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.4);
 }
 
 .portrait-image {
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center 14%;
+  border-radius: 50%;
   background: var(--surface);
+  /* Scale past the clip so JPEG/anti-alias pixels do not form a rim. */
+  transform: scale(1.04);
 }
 
 .path-grid {
