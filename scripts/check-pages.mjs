@@ -18,15 +18,16 @@ function mustExist(relativePath, message) {
   if (!existsSync(join(root, relativePath))) errors.push(message);
 }
 
-const css = read("site/css/styles.css");
-const home = read("site/index.html");
-const systems = read("site/systems/index.html");
-const dads = read("site/dads/index.html");
-const about = read("site/about/index.html");
+const css = read("css/styles.css");
+const home = read("index.html");
+const systems = read("systems/index.html");
+const dads = read("dads/index.html");
+const about = read("about/index.html");
 
-mustExist("site/systems/index.html", "/systems/ must exist");
-mustExist("site/dads/index.html", "/dads/ must exist");
-mustExist("site/about/index.html", "/about/ must exist");
+mustExist("index.html", "index.html must exist at the repository root");
+mustExist("systems/index.html", "/systems/ must exist");
+mustExist("dads/index.html", "/dads/ must exist");
+mustExist("about/index.html", "/about/ must exist");
 
 for (const [page, label] of [
   [home, "Home"],

@@ -3,15 +3,15 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const page = readFileSync(join(root, "site/index.html"), "utf8");
-const css = readFileSync(join(root, "site/css/styles.css"), "utf8");
+const page = readFileSync(join(root, "index.html"), "utf8");
+const css = readFileSync(join(root, "css/styles.css"), "utf8");
 const errors = [];
 
-const portraitPath = join(root, "site/images/christopher-lynn-portrait.jpg");
+const portraitPath = join(root, "images/christopher-lynn-portrait.jpg");
 
 if (!existsSync(portraitPath)) {
   errors.push(
-    "Missing provided portrait at site/images/christopher-lynn-portrait.jpg",
+    "Missing provided portrait at images/christopher-lynn-portrait.jpg",
   );
 }
 

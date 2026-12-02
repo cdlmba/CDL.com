@@ -15,12 +15,35 @@ const gone = [
   "app/components/SiteNav.tsx",
   "app/components/SiteShell.tsx",
   "package-lock.json",
+  "site/index.html",
 ];
 
 for (const relativePath of gone) {
   if (existsSync(join(root, relativePath))) {
     errors.push(`${relativePath} should be removed from the static site`);
   }
+}
+
+if (!existsSync(join(root, "index.html"))) {
+  errors.push("index.html must exist at the repository root for GitHub Pages");
+}
+
+if (!existsSync(join(root, "wrangler.jsonc"))) {
+  errors.push("wrangler.jsonc must exist so Cloudflare Workers Builds can deploy");
+} else {
+  const wrangler = readFileSync(join(root, "wrangler.jsonc"), "utf8");
+  if (!wrangler.includes('"name": "cdl-com"')) {
+    errors.push("wrangler.jsonc must target the cdl-com Worker");
+  }
+  if (!wrangler.includes('"directory": "."')) {
+    errors.push("wrangler.jsonc must serve static assets from the repository root");
+  }
+}
+
+if (!existsSync(join(root, "site/wrangler.jsonc"))) {
+  errors.push(
+    "site/wrangler.jsonc must exist for Workers Builds whose root directory is site/",
+  );
 }
 
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
