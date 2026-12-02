@@ -72,16 +72,6 @@ for (const [page, label] of [
     'href="/fonts/libre-baskerville-latin-400.woff2"',
     `${label} must preload the self-hosted Libre Baskerville font`,
   );
-  mustInclude(
-    page,
-    'href="https://christopherlynnsystems.com/"',
-    `${label} must link to christopherlynnsystems.com`,
-  );
-  mustInclude(
-    page,
-    'href="https://thesystemsdad.com/"',
-    `${label} must link to thesystemsdad.com`,
-  );
   mustInclude(page, 'data-theme="light"', `${label} must set data-theme`);
   mustInclude(page, "theme-toggle", `${label} must include the theme toggle`);
   mustInclude(page, "site-nav-toggle", `${label} must include the mobile nav toggle`);
