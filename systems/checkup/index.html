@@ -153,6 +153,13 @@
         }
       })();
     </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9PGS3BZNKW"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag("js", new Date());
+      gtag("config", "G-9PGS3BZNKW");
+    </script>
   </head>
   <body>
     <div class="site">
@@ -572,6 +579,12 @@
 
           results.hidden = false;
           results.scrollIntoView({ behavior: "smooth", block: "start" });
+          if (typeof window.gtag === "function") {
+            window.gtag("event", "systems_checkup_complete", {
+              score: pct,
+              bottleneck: guide.label,
+            });
+          }
         });
 
         if (printBtn) {

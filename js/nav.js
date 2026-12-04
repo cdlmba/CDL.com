@@ -51,5 +51,23 @@
   });
 
   closeMenu();
+
+  document.addEventListener("click", (event) => {
+    if (typeof window.gtag !== "function") return;
+    const link = event.target.closest("a");
+    if (!link) return;
+    const href = link.getAttribute("href") || "";
+    if (href.includes("/systems/booking/")) {
+      window.gtag("event", "book_strategy_session_click", {
+        link_url: href,
+        page_path: window.location.pathname,
+      });
+    } else if (href.includes("thesystemsdad.substack.com")) {
+      window.gtag("event", "subscribe_field_notes_click", {
+        link_url: href,
+        page_path: window.location.pathname,
+      });
+    }
+  });
 })();
 
