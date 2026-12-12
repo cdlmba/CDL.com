@@ -14,6 +14,7 @@
 - Free 2-Minute Checkup: https://christopherdlynn.com/systems/checkup/
 - Book a Strategy Session: https://christopherdlynn.com/systems/booking/
 - The Coordination Tax Guide (PDF): https://christopherdlynn.com/downloads/coordination-tax.pdf
+- Estimating guide, Map the handoff, not the tool (anonymized example, sample data, no reported hours saved): https://christopherdlynn.com/systems/map-the-handoff/
 - The Systems Dad (Mission & Household): https://christopherdlynn.com/dads/
 - About: https://christopherdlynn.com/about/
 - For AI Agents: https://christopherdlynn.com/for-ai/
