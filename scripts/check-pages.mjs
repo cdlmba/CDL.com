@@ -24,10 +24,12 @@ const systems = read("systems/index.html");
 const dads = read("dads/index.html");
 const about = read("about/index.html");
 const booking = read("systems/booking/index.html");
+const referral = read("systems/referral/index.html");
 
 mustExist("index.html", "index.html must exist at the repository root");
 mustExist("systems/index.html", "/systems/ must exist");
 mustExist("systems/booking/index.html", "/systems/booking/ must exist");
+mustExist("systems/referral/index.html", "/systems/referral/ must exist");
 mustExist("dads/index.html", "/dads/ must exist");
 mustExist("about/index.html", "/about/ must exist");
 mustExist("images/cdl-lockup-light.svg", "CDL light lockup must exist");
@@ -47,6 +49,7 @@ for (const [page, label] of [
   [home, "Home"],
   [systems, "Systems"],
   [booking, "Booking"],
+  [referral, "Referral"],
   [dads, "Dads"],
   [about, "About"],
 ]) {
@@ -191,6 +194,26 @@ mustInclude(
   read("sitemap.xml"),
   "https://christopherdlynn.com/systems/booking/",
   "sitemap.xml must include the booking URL",
+);
+mustInclude(
+  referral,
+  "<title>Referral One-Pager · Christopher Lynn Systems</title>",
+  "Referral page must set a document title",
+);
+mustInclude(
+  referral,
+  'class="path-card path-systems"',
+  "Referral page must use path-systems",
+);
+mustInclude(
+  referral,
+  'href="/systems/booking/"',
+  "Referral page must link to /systems/booking/",
+);
+mustInclude(
+  read("sitemap.xml"),
+  "https://christopherdlynn.com/systems/referral/",
+  "sitemap.xml must include the referral URL",
 );
 
 if (errors.length) {
