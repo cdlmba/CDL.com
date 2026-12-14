@@ -59,7 +59,7 @@ Defer to `control-tower/rules/05-ai-writing-tells.md` and `.agents/AGENTS.md` fo
 - **Focus:** `:focus-visible` uses `--border-focus`.
 - **Visual SSOT (`DESIGN.md`):** Follow `DESIGN.md` (no dual-stacked card labels/eyebrows, no pill badges or numbered `01`/`02` chips, `1–3` sentence paragraphs, `3.25rem` desktop wordmark, pine `#2f4f3e` primary buttons in both light and dark modes).
 - **Sister-domain redirects (Option A):** `thesystemsdad.com/` → `/dads/` and `christopherlynnsystems.com/` → `/systems/` (`301` at root only); deep routes on both sister domains remain `200 OK`.
-- **Header CLS & CSS cache parity:** Keep inline critical `.site-wordmark` sizing (`height: 3.25rem; max-width: min(19rem, 100%)`) and the `/css/styles.css?v=...` cache-busting query identical across all 7 HTML files (`index.html`, `systems/`, `systems/booking/`, `systems/checkup/`, `dads/`, `about/`, `404.html`).
+- **Header CLS & CSS cache parity:** Keep inline critical `.site-wordmark` sizing (`height: 3.25rem; max-width: min(19rem, 100%)`) and the `/css/styles.css?v=...` cache-busting query identical across the HTML files that carry the shared header (`index.html`, `systems/`, `systems/booking/`, `systems/checkup/`, `systems/map-the-handoff/`, `dads/`, `about/`, `for-ai/`, `404.html`).
 - **Agent discovery (`robots.txt` & `llms.txt`):** Keep root `robots.txt` and `llms.txt` updated when adding or changing pages or offers (never include book links in `llms.txt`).
 
 ---

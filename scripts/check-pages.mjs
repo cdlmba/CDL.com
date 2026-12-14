@@ -25,11 +25,13 @@ const dads = read("dads/index.html");
 const about = read("about/index.html");
 const booking = read("systems/booking/index.html");
 const referral = read("systems/referral/index.html");
+const coaches = read("systems/coaches/index.html");
 
 mustExist("index.html", "index.html must exist at the repository root");
 mustExist("systems/index.html", "/systems/ must exist");
 mustExist("systems/booking/index.html", "/systems/booking/ must exist");
 mustExist("systems/referral/index.html", "/systems/referral/ must exist");
+mustExist("systems/coaches/index.html", "/systems/coaches/ must exist");
 mustExist("dads/index.html", "/dads/ must exist");
 mustExist("about/index.html", "/about/ must exist");
 mustExist("images/cdl-lockup-light.svg", "CDL light lockup must exist");
@@ -50,6 +52,7 @@ for (const [page, label] of [
   [systems, "Systems"],
   [booking, "Booking"],
   [referral, "Referral"],
+  [coaches, "Coaches"],
   [dads, "Dads"],
   [about, "About"],
 ]) {
@@ -214,6 +217,26 @@ mustInclude(
   read("sitemap.xml"),
   "https://christopherdlynn.com/systems/referral/",
   "sitemap.xml must include the referral URL",
+);
+mustInclude(
+  coaches,
+  "<title>Technical Back-End for Coaches · Christopher Lynn Systems</title>",
+  "Coaches page must set a document title",
+);
+mustInclude(
+  coaches,
+  'class="path-card path-systems"',
+  "Coaches page must use path-systems",
+);
+mustInclude(
+  coaches,
+  'href="/systems/booking/"',
+  "Coaches page must link to /systems/booking/",
+);
+mustInclude(
+  read("sitemap.xml"),
+  "https://christopherdlynn.com/systems/coaches/",
+  "sitemap.xml must include the coaches URL",
 );
 
 if (errors.length) {

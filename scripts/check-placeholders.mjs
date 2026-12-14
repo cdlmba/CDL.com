@@ -10,6 +10,8 @@ const pages = [
   "systems/index.html",
   "systems/booking/index.html",
   "systems/referral/index.html",
+  "systems/coaches/index.html",
+  "systems/map-the-handoff/index.html",
   "dads/index.html",
   "about/index.html",
   "404.html",

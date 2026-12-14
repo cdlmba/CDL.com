@@ -87,6 +87,8 @@ const home = read("index.html");
 const systems = read("systems/index.html");
 const booking = read("systems/booking/index.html");
 const referral = read("systems/referral/index.html");
+const coaches = read("systems/coaches/index.html");
+const handoff = read("systems/map-the-handoff/index.html");
 const dads = read("dads/index.html");
 const about = read("about/index.html");
 const notFound = read("404.html");
@@ -98,6 +100,8 @@ const pages = [
   ["Systems", systems],
   ["Booking", booking],
   ["Referral", referral],
+  ["Coaches", coaches],
+  ["Handoff", handoff],
   ["Dads", dads],
   ["About", about],
   ["404", notFound],
@@ -117,6 +121,11 @@ mustInclude(
   read("sitemap.xml"),
   "https://christopherdlynn.com/systems/referral/",
   "sitemap.xml must include the referral URL",
+);
+mustInclude(
+  read("sitemap.xml"),
+  "https://christopherdlynn.com/systems/coaches/",
+  "sitemap.xml must include the coaches URL",
 );
 
 mustInclude(home, "<title>Christopher D. Lynn · Business &amp; Household Systems</title>", "Home must set a document title");

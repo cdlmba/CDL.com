@@ -21,7 +21,7 @@ function must(condition, message) {
 
 function htmlFiles() {
   const files = ["index.html", "404.html"];
-  for (const dir of ["about", "dads", "systems", "systems/booking", "systems/referral"]) {
+  for (const dir of ["about", "dads", "systems", "systems/booking", "systems/referral", "systems/coaches"]) {
     files.push(`${dir}/index.html`);
   }
   return files.map((relativePath) => ({

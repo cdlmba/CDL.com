@@ -1278,14 +1278,20 @@ a.btn-primary:hover {
   max-width: none;
 }
 
+.onepager-note {
+  margin-top: var(--space-md);
+  font-size: 0.95rem;
+  max-width: none;
+}
+
 @media print {
   @page {
     size: letter;
-    margin: 0.4in 0.45in;
+    margin: 0.38in 0.45in;
   }
 
-  html.page-referral,
-  html.page-referral[data-theme="dark"] {
+  html.page-onepager,
+  html.page-onepager[data-theme="dark"] {
     color-scheme: light;
     --background: #ffffff;
     --surface: #f6f3ec;
@@ -1298,134 +1304,139 @@ a.btn-primary:hover {
     -webkit-print-color-adjust: exact;
   }
 
-  html.page-referral body {
-    font-size: 9.25pt;
-    line-height: 1.38;
+  html.page-onepager body {
+    font-size: 9pt;
+    line-height: 1.35;
     background: #ffffff;
     color: #1b1a17;
   }
 
-  html.page-referral .site-header,
-  html.page-referral .site-footer,
-  html.page-referral .skip-link,
-  html.page-referral .no-print {
+  html.page-onepager .site-header,
+  html.page-onepager .site-footer,
+  html.page-onepager .skip-link,
+  html.page-onepager .no-print {
     display: none !important;
   }
 
-  html.page-referral .referral-print-brand {
+  html.page-onepager .referral-print-brand {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 8pt;
-    padding-bottom: 6pt;
+    margin-bottom: 7pt;
+    padding-bottom: 5pt;
     border-bottom: 1px solid #d8d2c4;
   }
 
-  html.page-referral .referral-print-brand img {
-    height: 20pt;
+  html.page-onepager .referral-print-brand img {
+    height: 19pt;
     width: auto;
   }
 
-  html.page-referral .referral-print-brand span {
+  html.page-onepager .referral-print-brand span {
     font-family: var(--font-mono);
     font-size: 8pt;
     color: #5a564c;
   }
 
-  html.page-referral .site-main {
+  html.page-onepager .site-main {
     width: 100%;
     max-width: none;
     padding-bottom: 0;
   }
 
-  html.page-referral h1 {
-    font-size: 17pt;
+  html.page-onepager h1 {
+    font-size: 16.5pt;
     line-height: 1.2;
   }
 
-  html.page-referral h2 {
-    font-size: 11pt;
+  html.page-onepager h2 {
+    font-size: 10.75pt;
     line-height: 1.25;
   }
 
-  html.page-referral h3 {
-    font-size: 9.5pt;
+  html.page-onepager h3 {
+    font-size: 9.25pt;
     line-height: 1.25;
   }
 
-  html.page-referral p {
+  html.page-onepager p {
     max-width: none;
   }
 
-  html.page-referral p + p {
-    margin-top: 4pt;
+  html.page-onepager p + p {
+    margin-top: 3.5pt;
   }
 
-  html.page-referral h2 + p {
+  html.page-onepager h2 + p {
     margin-top: 3pt;
   }
 
-  html.page-referral .section + .section,
-  html.page-referral .referral-pair + .section,
-  html.page-referral .section + .referral-pair {
-    margin-top: 9pt;
+  html.page-onepager .section + .section,
+  html.page-onepager .referral-pair + .section,
+  html.page-onepager .section + .referral-pair {
+    margin-top: 8pt;
   }
 
-  html.page-referral .path-card {
-    padding: 9pt 11pt;
+  html.page-onepager .path-card {
+    padding: 8pt 10pt;
     box-shadow: none;
   }
 
-  html.page-referral .path-card h1 {
+  html.page-onepager .path-card h1 {
     margin-bottom: 3pt;
   }
 
-  html.page-referral .path-card .lead {
+  html.page-onepager .path-card .lead {
     margin-top: 2pt;
   }
 
-  html.page-referral .referral-pair {
+  html.page-onepager .referral-pair {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 14pt;
+    gap: 12pt;
     align-items: start;
   }
 
-  html.page-referral .referral-pair > .section + .section {
+  html.page-onepager .referral-pair > .section + .section {
     margin-top: 0;
   }
 
-  html.page-referral .approach-list {
-    margin-top: 4pt;
+  html.page-onepager .approach-list {
+    margin-top: 3.5pt;
     padding-left: 13pt;
   }
 
-  html.page-referral .approach-list li + li {
-    margin-top: 3pt;
+  html.page-onepager .approach-list li + li {
+    margin-top: 2.5pt;
   }
 
-  html.page-referral .referral-offers {
+  html.page-onepager .referral-offers {
     grid-template-columns: repeat(3, 1fr);
     gap: 8pt;
+    margin-top: 4pt;
+  }
+
+  html.page-onepager .referral-offers .qa-item {
+    padding: 6.5pt 8pt;
+    break-inside: avoid;
+  }
+
+  html.page-onepager .onepager-note {
     margin-top: 5pt;
+    font-size: 8.5pt;
   }
 
-  html.page-referral .referral-offers .qa-item {
-    padding: 7pt 8pt;
+  html.page-onepager .referral-contact {
+    margin-top: 8pt;
+    padding: 7.5pt 10pt;
     break-inside: avoid;
   }
 
-  html.page-referral .referral-contact {
-    margin-top: 9pt;
-    padding: 8pt 10pt;
-    break-inside: avoid;
+  html.page-onepager .referral-contact h2 {
+    margin-bottom: 2.5pt;
   }
 
-  html.page-referral .referral-contact h2 {
-    margin-bottom: 3pt;
-  }
-
-  html.page-referral .referral-contact a {
+  html.page-onepager .referral-contact a {
     color: #1b1a17;
     text-decoration: none;
   }
