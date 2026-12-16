@@ -22,7 +22,7 @@ function cacheControlFor(pathname, contentType) {
     return "public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400";
   }
   if (contentType.includes("text/html")) {
-    return "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400";
+    return "public, max-age=0, must-revalidate";
   }
   return null;
 }
@@ -58,6 +58,16 @@ function withSecurityHeaders(response) {
   });
 }
 
+function isCacheableAssetPath(pathname) {
+  return (
+    pathname.startsWith("/fonts/") ||
+    pathname.startsWith("/css/") ||
+    pathname.startsWith("/js/") ||
+    pathname.startsWith("/images/") ||
+    pathname.startsWith("/downloads/")
+  );
+}
+
 function buildCacheKey(request) {
   const url = new URL(request.url);
   const keepQuery =
@@ -71,9 +81,11 @@ export default {
     const redirected = redirectIfNeeded(request);
     if (redirected) return redirected;
 
+    const { pathname } = new URL(request.url);
     const isCacheableMethod =
       request.method === "GET" || request.method === "HEAD";
-    const cache = isCacheableMethod ? caches.default : null;
+    const useEdgeCache = isCacheableMethod && isCacheableAssetPath(pathname);
+    const cache = useEdgeCache ? caches.default : null;
     const cacheKey = cache ? buildCacheKey(request) : null;
 
     if (cache && cacheKey) {
