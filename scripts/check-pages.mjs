@@ -155,6 +155,11 @@ mustInclude(
   "Do you start with AI?",
   "Systems must include the Do you start with AI? FAQ",
 );
+mustInclude(
+  systems,
+  "No webinar. No big room.",
+  "Systems must include the No webinar. No big room. section",
+);
 for (const [page, label] of [
   [systems, "Systems"],
   [booking, "Booking"],
