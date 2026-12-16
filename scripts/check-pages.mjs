@@ -24,8 +24,25 @@ const systems = read("systems/index.html");
 const dads = read("dads/index.html");
 const about = read("about/index.html");
 const booking = read("systems/booking/index.html");
+const checkup = read("systems/checkup/index.html");
 const referral = read("systems/referral/index.html");
 const coaches = read("systems/coaches/index.html");
+const redirects = read("_redirects");
+
+if (existsSync(join(root, "systems/ai-audit/index.html"))) {
+  errors.push("/systems/ai-audit/index.html must be retired and removed");
+}
+mustInclude(
+  redirects,
+  "/systems/ai-audit /systems/ 301",
+  "_redirects must 301-redirect /systems/ai-audit to /systems/",
+);
+if (checkup.includes("path-cta")) {
+  errors.push("/systems/checkup/ must use .btn classes instead of .path-cta");
+}
+if (checkup.includes("$250 Strategy Session")) {
+  errors.push("/systems/checkup/ CTA button must not put $250 in button text");
+}
 
 mustExist("index.html", "index.html must exist at the repository root");
 mustExist("systems/index.html", "/systems/ must exist");

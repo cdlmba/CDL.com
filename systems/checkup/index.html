@@ -89,6 +89,13 @@
       type="font/woff2"
       crossorigin
     />
+    <link
+      rel="preload"
+      href="/fonts/libre-baskerville-latin-700.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <style>
       :root{--font-heading:"Libre Baskerville",Georgia,"Times New Roman",serif;--font-body:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;--font-mono:"Geist Mono",ui-monospace,"Cascadia Code",Menlo,Consolas,monospace;--content-max:45rem;--page-gutter:1.25rem;--section-gap:5rem;--space-xs:.25rem;--space-sm:.5rem;--space-md:1rem;--space-lg:1.5rem;--space-xl:2.5rem;--path-border-width:4px}
       @font-face{font-family:"Geist";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/geist-latin.woff2") format("woff2")}
@@ -400,7 +407,7 @@
                 </div>
               </div>
               <div class="checkup-question">
-                <p>Do Monday mornings start from a clean board instead of weekend fires?</p>
+                <p>Do Monday mornings start from a clean tracker instead of weekend fires?</p>
                 <div class="checkup-options">
                   <label><input type="radio" name="q12" value="2" required /> Yes</label>
                   <label><input type="radio" name="q12" value="1" /> Sometimes</label>
@@ -424,12 +431,12 @@
             <ul id="checkup-checklist" class="approach-list"></ul>
             <div class="checkup-actions">
               <a class="btn btn-primary" href="/systems/booking/"
-                >Book a $250 Strategy Session</a
+                >Book a Strategy Session</a
               >
-              <button type="button" id="checkup-print" class="path-cta">
+              <button type="button" id="checkup-print" class="btn btn-secondary">
                 Print / Save Checklist
               </button>
-              <a id="checkup-email-link" class="path-cta" href="mailto:chris@christopherdlynn.com"
+              <a id="checkup-email-link" class="btn btn-secondary" href="mailto:chris@christopherlynnsystems.com"
                 >Email Results to Chris</a
               >
             </div>
@@ -451,7 +458,7 @@
             <svg role="img" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
             <span class="sr-only">Instagram</span>
           </a>
-          <a href="https://www.youtube.com/@cdlynn" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="YouTube">
+          <a href="https://www.youtube.com/@thesystemsdad" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="YouTube">
             <svg role="img" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
             <span class="sr-only">YouTube</span>
           </a>
@@ -489,7 +496,7 @@
             summary:
               "Active jobs lack one clear owner and due date on a shared tracker, forcing status texts.",
             steps: [
-              "Put one owner name and one due date on every active job in one shared board.",
+              "Put one owner name and one due date on every active job in one shared tracker.",
               "Write a 4-line handoff note when a quote turns into live work.",
               "Require status updates in the tracker before 4:30 PM so nobody has to ask.",
             ],
@@ -509,7 +516,7 @@
             summary:
               "Unfinished handoffs are spilling past 4:50 PM and turning into 8:00 PM fires.",
             steps: [
-              "Run a 15-minute end-of-day board check at 4:30 PM to clear loose ends.",
+              "Run a 15-minute end-of-day tracker check at 4:30 PM to clear loose ends.",
               "Move job texts out of personal SMS and back into the shared tracker.",
               "Set a hard 4:50 PM stop so Monday starts from a written plan, not weekend cleanup.",
             ],
@@ -572,7 +579,7 @@
               "\n\nI'd like to talk about fixing this.",
           );
           emailLink.href =
-            "mailto:chris@christopherdlynn.com?subject=" +
+            "mailto:chris@christopherlynnsystems.com?subject=" +
             subject +
             "&body=" +
             body;
