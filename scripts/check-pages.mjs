@@ -145,6 +145,16 @@ mustInclude(
   "Illustrative prototype using sample data",
   "Systems must label the prototype as illustrative sample data",
 );
+mustInclude(
+  systems,
+  "Cut, simplify, then automate",
+  "Systems must include the Cut, simplify, then automate section",
+);
+mustInclude(
+  systems,
+  "Do you start with AI?",
+  "Systems must include the Do you start with AI? FAQ",
+);
 for (const [page, label] of [
   [systems, "Systems"],
   [booking, "Booking"],
