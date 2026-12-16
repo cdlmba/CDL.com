@@ -1037,6 +1037,25 @@ a.btn-primary:hover {
   color: var(--text-secondary);
 }
 
+.demo-list {
+  margin-top: var(--space-md);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: var(--space-md);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--text-primary);
+  overflow-x: auto;
+}
+
+.demo-list-row + .demo-list-row {
+  margin-top: var(--space-sm);
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--border);
+}
+
 .booking-embed {
   margin-top: var(--space-lg);
   background: #fffdf8;
@@ -1411,7 +1430,7 @@ a.btn-primary:hover {
   }
 
   html.page-onepager .referral-offers {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 8pt;
     margin-top: 4pt;
   }

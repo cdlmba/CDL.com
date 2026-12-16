@@ -119,9 +119,25 @@ mustInclude(systems, 'class="path-card path-systems"', "Systems must use path-sy
 mustInclude(systems, "<h2>", "Systems must include at least one content section");
 mustInclude(
   systems,
-  "Process architecture and intelligent AI for 5–20 person local businesses.",
-  "Systems must set a meta description",
+  "Get quotes out faster, stop losing leads in text threads, and get your evenings back.",
+  "Systems must set an outcome-led meta description",
 );
+mustInclude(systems, "First Workflow Pilot", "Systems must include First Workflow Pilot");
+mustInclude(systems, "$2,000", "Systems must include the $2,000 Pilot price");
+mustInclude(systems, "Monthly Systems Care", "Systems must include Monthly Systems Care");
+mustInclude(systems, "$350", "Systems must include the $350/month Care price");
+for (const [page, label] of [
+  [systems, "Systems"],
+  [booking, "Booking"],
+  [referral, "Referral"],
+  [coaches, "Coaches"],
+]) {
+  for (const stale of ["Quarterly Retainer", "600/quarter", "600 / quarter", "Bottleneck Map"]) {
+    if (page.includes(stale)) {
+      errors.push(`${label} must not contain stale offer string "${stale}"`);
+    }
+  }
+}
 
 mustInclude(dads, "<title>The Systems Dad · Household Systems &amp; Field Notes</title>", "Dads must set a title");
 mustInclude(dads, 'class="path-card path-dads"', "Dads must use path-dads");
