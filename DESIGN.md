@@ -86,7 +86,7 @@ Brand voice and copy rules live in `control-tower` (`sops/brand-voice-ssot.md`, 
 `ChristopherDLynn.com` is the unified personal authority hub and brand router for Christopher D. Lynn. It sits above the two operating brands without blending them:
 
 - **`/systems` → Christopher Lynn Systems (CLS):** Process Architecture & AI Acceleration consulting (`--accent-primary`, pine).
-- **`/dads` → The Systems Dad (TSD):** Frameworks, book, and practical AI setups for executive dads (`--accent-secondary`, brass).
+- **`/dads` → The Systems Dad (TSD):** Free household rhythms and Field Notes for working fathers (`--accent-secondary`, brass).
 - **`/about`:** Personal bio, enterprise program management background, and operating philosophy.
 
 The site is static HTML and CSS served via Cloudflare Worker (`wrangler.jsonc`) with self-hosted `woff2` fonts and zero build step.
@@ -165,7 +165,7 @@ New work follows these invariants from `control-tower/infrastructure/design-syst
 
 `ChristopherDLynn.com` routes between two distinct operating brands without commingling them:
 
-- **Keep paths quarantined:** `/systems` (pine `--accent-primary`) routes to `ChristopherLynnSystems.com` (B2B process architecture and AI acceleration); `/dads` (brass `--accent-secondary`) routes to `TheSystemsDad.com` (mission, book, and executive dad frameworks).
+- **Keep paths quarantined:** `/systems` (pine `--accent-primary`) routes to `ChristopherLynnSystems.com` (B2B process architecture and AI acceleration); `/dads` (brass `--accent-secondary`) routes to `TheSystemsDad.com` (free mission, household rhythms, and Field Notes for working fathers).
 - **TSD-to-`/dads/` Redirect Scope (Option A):** `thesystemsdad.com/` (root) and `www.thesystemsdad.com/` 301-redirect to `https://christopherdlynn.com/dads/`, while deep TSD routes (`/field-notes`, `/blog/*`, `/automation-blueprints`, `/carryover-audit`, `/intro-brief`, `/referral-brief`) remain `200 OK` on `thesystemsdad.com`. `/dads/` remains mission-only with nothing for sale.
 - **CLS-to-`/systems/` Redirect Scope (Option A):** `christopherlynnsystems.com/` (root) and `www.christopherlynnsystems.com/` 301-redirect to `https://christopherdlynn.com/systems/`, while deep CLS routes (`/whitepapers/*`, `/downloads/*`, `/api/*`, `/booking`) remain `200 OK` on `christopherlynnsystems.com`.
 - **No cross-brand chrome or copy leakage:** Do not blend B2B pitch copy into dad/mission content, and do not bring TSD porch/family framing into `/systems` consulting blocks.

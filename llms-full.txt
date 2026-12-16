@@ -41,7 +41,6 @@
 ## Household & Writing (The Systems Dad)
 - `/dads/` is strictly mission-only with nothing for sale.
 - Weekly Friday letter (*Field Notes*): https://thesystemsdad.substack.com
-- Book: *Pick Up Until You Find It* (https://thesystemsdad.com/blog/2026-05-11-pick-up-until-you-find-it)
 
 ## Guide: Why Jobs Stall in Text Threads
 Why 5 to 20 person shops get stuck in text threads and status calls (and how to fix the handoffs):
