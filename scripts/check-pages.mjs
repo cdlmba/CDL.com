@@ -36,6 +36,10 @@ mustExist("dads/index.html", "/dads/ must exist");
 mustExist("about/index.html", "/about/ must exist");
 mustExist("images/cdl-lockup-light.svg", "CDL light lockup must exist");
 mustExist("images/cdl-lockup-dark.svg", "CDL dark lockup must exist");
+mustExist(
+  "images/estimating-prototype-sample.png",
+  "Anonymized estimating prototype screenshot must exist",
+);
 mustExist("favicon.svg", "CDL favicon mark must exist");
 mustExist("fonts/geist-latin.woff2", "Self-hosted Geist woff2 must exist");
 mustExist(
@@ -126,6 +130,21 @@ mustInclude(systems, "First Workflow Pilot", "Systems must include First Workflo
 mustInclude(systems, "$2,000", "Systems must include the $2,000 Pilot price");
 mustInclude(systems, "Monthly Systems Care", "Systems must include Monthly Systems Care");
 mustInclude(systems, "$350", "Systems must include the $350/month Care price");
+mustInclude(
+  systems,
+  "/images/estimating-prototype-sample.png",
+  "Systems must render the anonymized estimating prototype screenshot",
+);
+mustInclude(
+  systems,
+  "handoff-diagram",
+  "Systems must include the estimating handoff diagram",
+);
+mustInclude(
+  systems,
+  "Illustrative prototype using sample data",
+  "Systems must label the prototype as illustrative sample data",
+);
 for (const [page, label] of [
   [systems, "Systems"],
   [booking, "Booking"],

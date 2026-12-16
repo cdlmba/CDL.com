@@ -1056,6 +1056,112 @@ a.btn-primary:hover {
   border-top: 1px solid var(--border);
 }
 
+/* -------------------------------------------------------------------------- */
+/* Anonymized prototype walkthrough & handoff diagram (CHR-166)               */
+/* -------------------------------------------------------------------------- */
+.handoff-diagram {
+  margin-top: var(--space-lg);
+  display: grid;
+  gap: var(--space-md);
+}
+
+.handoff-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: var(--path-border-width) solid var(--border);
+  border-radius: 4px;
+  padding: var(--space-lg);
+}
+
+.handoff-panel-after {
+  border-left-color: var(--accent-primary);
+}
+
+.handoff-panel-title {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: var(--space-md);
+}
+
+.handoff-inputs,
+.handoff-steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-sm);
+}
+
+@media (min-width: 640px) {
+  .handoff-inputs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .handoff-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.handoff-node {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: var(--space-sm) var(--space-md);
+}
+
+.handoff-node strong {
+  display: block;
+  color: var(--text-primary);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.handoff-node span {
+  display: block;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  margin-top: 0.15rem;
+}
+
+.handoff-result {
+  margin-top: var(--space-md);
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--border);
+  font-size: 0.9375rem;
+  color: var(--text-primary);
+}
+
+.prototype-figure {
+  margin-top: var(--space-xl);
+}
+
+.prototype-frame {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  background: #0d1411;
+}
+
+.prototype-image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.prototype-caption {
+  margin-top: var(--space-sm);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  max-width: 65ch;
+}
+
+.prototype-figure + p {
+  margin-top: var(--space-md);
+}
+
 .booking-embed {
   margin-top: var(--space-lg);
   background: #fffdf8;

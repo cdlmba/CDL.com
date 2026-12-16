@@ -256,11 +256,11 @@
     </style>
     <link
       rel="stylesheet"
-      href="/css/styles.css?v=20261215a"
+      href="/css/styles.css?v=20261215b"
       media="print"
       onload="this.onload=null;this.media='all'"
     />
-    <noscript><link rel="stylesheet" href="/css/styles.css?v=20261215a" /></noscript>
+    <noscript><link rel="stylesheet" href="/css/styles.css?v=20261215b" /></noscript>
     <script>
       (function () {
         document.documentElement.classList.add("js");
@@ -509,56 +509,111 @@
         <section class="section text-block" aria-labelledby="workflow-demo-heading">
           <h2 id="workflow-demo-heading">See how one workflow runs</h2>
           <p class="lead">
-            Sample-data example for a small service shop. This is not a live
-            client deployment and does not report hours saved.
+            Illustrative prototype using sample data for a small service shop.
+            This is not a live client deployment and does not report results or
+            hours saved.
           </p>
           <!-- Video or live workflow walkthrough drops here when confirmed -->
           <div class="qa-list">
             <article class="qa-item">
-              <h3>1. Starting problem</h3>
+              <h3>Where an estimate stalls</h3>
               <p>
                 A customer leaves a voicemail on the shop line, job photos sit
                 on a crew phone, and the quote request sits in the estimating
-                software with no name on it. Nobody knows who moves next until
-                the owner asks around at 8 PM.
+                software with no owner. Because each piece lives in a different
+                place, nobody knows what is missing or who acts next until the
+                owner asks around at 8 PM.
               </p>
             </article>
             <article class="qa-item">
-              <h3>2. Workflow in action</h3>
+              <h3>The first fix: one owner in one view</h3>
               <p>
-                Every open quote lands on one morning list inside the tools the
-                shop already pays for. Missing photos trigger a quick follow-up
-                text automatically. Complete requests go straight to the
-                estimator with one owner name and one due date.
+                Instead of replacing the phone line or estimating software,
+                give every open estimate one named owner, a plain note showing
+                what is missing, and one next action. Missing photos go to the
+                office coordinator to request today. Complete requests move
+                straight to the estimator to draft the quote.
               </p>
             </article>
             <article class="qa-item">
-              <h3>3. What the owner gets</h3>
+              <h3>What the owner sees</h3>
               <p>
-                One glance shows which quotes can go out today and which phone
-                threads still need a human call. When the list is clear, the
-                morning check is done.
+                One daily view separates quotes ready to send from requests
+                waiting on photos or a call. When nothing is sitting unowned on
+                the list, the morning check is done.
               </p>
             </article>
           </div>
-          <div class="callout">
-            <p>
-              <strong>Sample morning list (illustrative data only):</strong>
-            </p>
-            <div class="demo-list">
-              <div class="demo-list-row">
-                1428 Elm St (Exterior) · Photos received · Owner: Estimator · Next: Send quote today
-              </div>
-              <div class="demo-list-row">
-                812 Oak Ave (Interior) · Waiting on porch photos · Owner: Office · Next: Follow-up text sent 9:00 AM
-              </div>
+          <figure class="handoff-diagram">
+            <div class="handoff-panel">
+              <p class="handoff-panel-title">Before: stalled in three places</p>
+              <ul class="handoff-inputs">
+                <li class="handoff-node">
+                  <strong>Shop phone</strong>
+                  <span>Voicemail and missed calls sit outside the job tracker</span>
+                </li>
+                <li class="handoff-node">
+                  <strong>Crew phone</strong>
+                  <span>Site photos stay in text threads or camera rolls</span>
+                </li>
+                <li class="handoff-node">
+                  <strong>Estimating software</strong>
+                  <span>Open quote request sits with no named owner</span>
+                </li>
+              </ul>
+              <p class="handoff-result">
+                Result: Nobody can tell at a glance what is missing or who moves next.
+              </p>
             </div>
-            <p>
-              <a href="/systems/map-the-handoff/"
-                >Walk through the full estimating example and printable worksheet</a
-              >
-            </p>
-          </div>
+            <div class="handoff-panel handoff-panel-after">
+              <p class="handoff-panel-title">After: one daily handoff view</p>
+              <ul class="handoff-steps">
+                <li class="handoff-node">
+                  <strong>Capture</strong>
+                  <span>Call notes and job photos link to one open request</span>
+                </li>
+                <li class="handoff-node">
+                  <strong>Show what is missing</strong>
+                  <span>Missing photos assign to the office coordinator to text today</span>
+                </li>
+                <li class="handoff-node">
+                  <strong>Assign one owner</strong>
+                  <span>Complete requests move straight to the estimator</span>
+                </li>
+                <li class="handoff-node">
+                  <strong>Visible next action</strong>
+                  <span>One morning list shows ready quotes and waiting items side by side</span>
+                </li>
+              </ul>
+            </div>
+            <figcaption class="prototype-caption">
+              Illustrative handoff map using sample data. Existing phone and
+              estimating tools stay in place while written handoff rules make
+              ownership clear.
+            </figcaption>
+          </figure>
+          <figure class="prototype-figure">
+            <div class="prototype-frame">
+              <img
+                class="prototype-image"
+                src="/images/estimating-prototype-sample.png"
+                width="1200"
+                height="760"
+                loading="lazy"
+                decoding="async"
+                alt="Anonymized estimating prototype screen using sample data. It lists three open service-shop requests in one daily view, each showing status, completeness percentage, one named owner, what is missing, and the next action."
+              />
+            </div>
+            <figcaption class="prototype-caption">
+              Illustrative prototype using sample data. No client names,
+              testimonials, or live deployment claims are shown.
+            </figcaption>
+          </figure>
+          <p>
+            <a href="/systems/map-the-handoff/"
+              >Read the full estimating guide and printable handoff worksheet</a
+            >.
+          </p>
         </section>
 
         <section class="section text-block">
