@@ -135,13 +135,14 @@ mustInclude(
   "Home must set a default description",
 );
 
-mustInclude(systems, "<title>Business Systems for 5–20 Person Shops · Christopher D. Lynn</title>", "Systems must set a title");
+mustInclude(systems, "<title>AI Consultant in Springfield, MO | Christopher Lynn Systems</title>", "Systems must set a local-search title");
+mustInclude(systems, "<h1>Get quotes out faster. Get your evenings back.</h1>", "Systems must keep its outcome-led headline");
 mustInclude(systems, 'class="path-card path-systems"', "Systems must use path-systems");
 mustInclude(systems, "<h2", "Systems must include at least one content section");
 mustInclude(
   systems,
-  "Practical workflow help for 5- to 20-person service, trade, and advisory businesses. Cut unnecessary steps, clarify handoffs, and get your evenings back.",
-  "Systems must set an outcome-led meta description",
+  "Practical AI consulting for 5–20 person businesses in Springfield and Southwest Missouri. Fix handoffs first, then add AI to the tools your team already uses.",
+  "Systems must set a local-search meta description",
 );
 mustInclude(systems, "First Workflow Pilot", "Systems must include First Workflow Pilot");
 mustInclude(systems, "$2,000", "Systems must include the $2,000 Pilot price");
