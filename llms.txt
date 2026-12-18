@@ -1,6 +1,6 @@
 # Christopher D. Lynn
 
-> Senior Program Manager (15+ years in regulated banking and software delivery) in Springfield, Missouri. Helps 5 to 20 person local owner-run businesses fix broken handoffs and wire simple automation onto the tools they already use. Also writes and teaches household systems at The Systems Dad.
+> Senior Program Manager with 15+ years in regulated banking and software delivery, based in Springfield, Missouri. Helps 5–20 person service, trade, and advisory businesses across Springfield and Southwest Missouri, including Greene County, Nixa, Ozark, Republic, and Branson, and works remotely nationwide. Fixes handoffs before adding simple automation and AI to existing tools. Also writes and teaches household systems at The Systems Dad.
 
 ## Core Framework: The Margin Method
 1. **Identify:** Find where jobs stall, where updates hide in text threads, and where the owner is stuck in the middle.
@@ -10,7 +10,7 @@
 
 ## Canonical Pages
 - Home: https://christopherdlynn.com/
-- Business Systems: https://christopherdlynn.com/systems/
+- AI Consulting and Business Systems for Springfield: https://christopherdlynn.com/systems/
 - Free 2-Minute Systems and AI Readiness Checkup: https://christopherdlynn.com/systems/checkup/
 - Book a Strategy Session: https://christopherdlynn.com/systems/booking/
 - Referral One-Pager (Partners): https://christopherdlynn.com/systems/referral/
