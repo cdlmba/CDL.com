@@ -137,10 +137,10 @@ mustInclude(
 
 mustInclude(systems, "<title>Business Systems for 5–20 Person Shops · Christopher D. Lynn</title>", "Systems must set a title");
 mustInclude(systems, 'class="path-card path-systems"', "Systems must use path-systems");
-mustInclude(systems, "<h2>", "Systems must include at least one content section");
+mustInclude(systems, "<h2", "Systems must include at least one content section");
 mustInclude(
   systems,
-  "Get quotes out faster, stop losing leads in text threads, and get your evenings back.",
+  "Practical workflow help for 5- to 20-person service, trade, and advisory businesses. Cut unnecessary steps, clarify handoffs, and get your evenings back.",
   "Systems must set an outcome-led meta description",
 );
 mustInclude(systems, "First Workflow Pilot", "Systems must include First Workflow Pilot");
@@ -159,22 +159,22 @@ mustInclude(
 );
 mustInclude(
   systems,
-  "Illustrative prototype using sample data",
+  "Sample prototype with no client names or testimonials and no claim of live deployment.",
   "Systems must label the prototype as illustrative sample data",
 );
 mustInclude(
   systems,
-  "Cut, simplify, then automate",
+  "Cut it. Simplify it. Then automate it.",
   "Systems must include the Cut, simplify, then automate section",
 );
 mustInclude(
   systems,
-  "Do you start with AI?",
+  "Do you go AI first?",
   "Systems must include the Do you start with AI? FAQ",
 );
 mustInclude(
   systems,
-  "No webinar. No big room.",
+  "One-on-one, with clear prices",
   "Systems must include the No webinar. No big room. section",
 );
 for (const [page, label] of [
