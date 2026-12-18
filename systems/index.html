@@ -76,128 +76,216 @@
       }
     </script>
     <script type="application/ld+json">
-        {
-          "@context": "https://schema.org",
-          "@type": "Service",
-          "name": "Christopher Lynn Systems",
-          "url": "https://christopherdlynn.com/systems/",
-          "description": "Practical workflow consulting and AI for 5–20 person service, trade, and advisory businesses in Springfield and Southwest Missouri, with remote work available nationwide.",
-          "provider": {
-            "@type": "Person",
-            "name": "Christopher D. Lynn",
-            "jobTitle": "Senior Program Manager",
-            "url": "https://christopherdlynn.com/"
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "ProfessionalService",
+            "@id": "https://christopherdlynn.com/systems/#business",
+            "name": "Christopher Lynn Systems, LLC",
+            "alternateName": "Christopher Lynn Systems",
+            "url": "https://christopherdlynn.com/systems/",
+            "telephone": "+1-417-861-8231",
+            "email": "chris@christopherlynnsystems.com",
+            "priceRange": "$250 - $6,000+",
+            "description": "Practical AI consulting and workflow automation for 5–20 person service, trade, and advisory businesses in Springfield and Southwest Missouri, with remote work available nationwide.",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Springfield",
+              "addressRegion": "MO",
+              "addressCountry": "US"
+            },
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 37.208957,
+              "longitude": -93.292299
+            },
+            "areaServed": [
+              {
+                "@type": "City",
+                "name": "Springfield, Missouri",
+                "sameAs": "https://en.wikipedia.org/wiki/Springfield,_Missouri"
+              },
+              {
+                "@type": "AdministrativeArea",
+                "name": "Greene County, Missouri"
+              },
+              {
+                "@type": "AdministrativeArea",
+                "name": "Southwest Missouri"
+              },
+              {
+                "@type": "City",
+                "name": "Nixa, Missouri"
+              },
+              {
+                "@type": "City",
+                "name": "Ozark, Missouri"
+              },
+              {
+                "@type": "City",
+                "name": "Republic, Missouri"
+              },
+              {
+                "@type": "City",
+                "name": "Branson, Missouri"
+              },
+              {
+                "@type": "Country",
+                "name": "US"
+              }
+            ],
+            "founder": {
+              "@type": "Person",
+              "@id": "https://christopherdlynn.com/#person",
+              "name": "Christopher D. Lynn",
+              "jobTitle": "Senior Program Manager",
+              "url": "https://christopherdlynn.com/about/"
+            },
+            "hasOfferCatalog": {
+              "@type": "OfferCatalog",
+              "name": "AI & Business Systems Consulting Services",
+              "itemListElement": [
+                {
+                  "@type": "Offer",
+                  "name": "Strategy Session",
+                  "price": "250",
+                  "priceCurrency": "USD",
+                  "url": "https://christopherdlynn.com/systems/booking/",
+                  "description": "60 minutes in Springfield, MO or over video. We pick one thing that keeps following you home, such as quote follow-ups, missed calls, or a messy handoff, and put one working fix in place in your tools. No prep needed. Within 48 hours, I send a short written list of next steps. The full $250 fee applies to a First Workflow Pilot or Systems Install. If you do not leave with a working fix, I refund you right then."
+                },
+                {
+                  "@type": "Offer",
+                  "name": "First Workflow Pilot",
+                  "price": "2000",
+                  "priceCurrency": "USD",
+                  "description": "Two-week fix for one bottleneck using real work, not a demo, inside the tools the team already uses. The full $250 Strategy Session fee applies to the Pilot. The Pilot fee does not apply to a Systems Install."
+                },
+                {
+                  "@type": "Offer",
+                  "name": "Systems Install",
+                  "price": "6000",
+                  "priceCurrency": "USD",
+                  "priceSpecification": {
+                    "@type": "PriceSpecification",
+                    "minPrice": "6000",
+                    "priceCurrency": "USD"
+                  },
+                  "description": "Four-week build for more than one broken handoff, designed around the team's real schedule. May include intake, quoting, a shared job tracker, written handoffs, and useful AI helpers in existing tools. Starting at $6,000; limited to two client teams each month."
+                },
+                {
+                  "@type": "Offer",
+                  "name": "Monthly Systems Care",
+                  "price": "350",
+                  "priceCurrency": "USD",
+                  "priceSpecification": {
+                    "@type": "UnitPriceSpecification",
+                    "price": "350",
+                    "priceCurrency": "USD",
+                    "unitText": "MONTH"
+                  },
+                  "description": "Month-to-month support after a Pilot or Systems Install: next-business-day response if a built workflow breaks, small updates as the team or tools change, and a monthly check-in. New workflows are priced separately."
+                },
+                {
+                  "@type": "Offer",
+                  "name": "Launch Kit",
+                  "price": "1000",
+                  "priceCurrency": "USD",
+                  "description": "A focused website or service page for the first two engagements while building local examples, helping people find the business through Google and tools like ChatGPT."
+                }
+              ]
+            }
           },
-          "areaServed": [
-            { "@type": "City", "name": "Springfield, Missouri" },
-            { "@type": "AdministrativeArea", "name": "Greene County, Missouri" },
-            { "@type": "AdministrativeArea", "name": "Southwest Missouri" },
-            { "@type": "City", "name": "Nixa, Missouri" },
-            { "@type": "City", "name": "Ozark, Missouri" },
-            { "@type": "City", "name": "Republic, Missouri" },
-            { "@type": "City", "name": "Branson, Missouri" },
-            { "@type": "Country", "name": "US" }
-          ],
-          "hasOfferCatalog": {
-            "@type": "OfferCatalog",
-            "name": "Business Systems Offerings",
-            "itemListElement": [
+          {
+            "@type": "FAQPage",
+            "@id": "https://christopherdlynn.com/systems/#faq",
+            "url": "https://christopherdlynn.com/systems/#faq",
+            "mainEntity": [
               {
-                "@type": "Offer",
-                "name": "Strategy Session",
-                "price": "250",
-                "priceCurrency": "USD",
-                "url": "https://christopherdlynn.com/systems/booking/",
-                "description": "60 minutes. We pick one thing that keeps following you home, such as quote follow-ups, missed calls, or a messy handoff, and put one working fix in place in your tools. No prep needed. Within 48 hours, I send a short written list of next steps. The full $250 fee applies to a First Workflow Pilot or Systems Install."
+                "@type": "Question",
+                "name": "What does an AI consultant in Springfield, MO cost?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The prices are on this page, so you do not need a call to find them. A Strategy Session is $250 for 60 minutes. A First Workflow Pilot is $2,000 for two weeks. A Systems Install starts at $6,000 for four weeks. Monthly Systems Care is $350/month after a Pilot or Install. If you do not leave the Strategy Session with a working fix, I refund you right then. If you keep going, the full $250 applies to a First Workflow Pilot or Systems Install."
+                }
               },
               {
-                "@type": "Offer",
-                "name": "First Workflow Pilot",
-                "price": "2000",
-                "priceCurrency": "USD",
-                "description": "Two-week fix for one bottleneck using real work, not a demo. The full $250 Strategy Session fee applies to the Pilot. The Pilot fee does not apply to a Systems Install."
+                "@type": "Question",
+                "name": "Do we need to replace our current software to use AI?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. We add AI and automation to the tools you already pay for, like Microsoft 365, Google Workspace, QuickBooks, email, spreadsheets, and job trackers. First we write down who owns each handoff. Then we automate where it saves time, so you are not chasing people by text all day."
+                }
               },
               {
-                "@type": "Offer",
-                "name": "Systems Install",
-                "price": "6000",
-                "priceCurrency": "USD",
-                "description": "Four-week build for more than one broken handoff, designed around the team's real schedule. May include intake, quoting, a shared job tracker, written handoffs, and useful AI helpers in existing tools. Starting at $6,000; limited to two client teams each month."
+                "@type": "Question",
+                "name": "How is Christopher Lynn Systems different from a marketing agency or a national AI vendor?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "You work one-on-one with me from the first session through the build. I have spent more than 15 years in banking and software delivery, where every step needs an owner and an approval. I start with back-office handoffs like intake, quoting, and job tracking, and add AI only where it saves time. Prices are on this page, and there is no forced retainer."
+                }
               },
               {
-                "@type": "Offer",
-                "name": "Monthly Systems Care",
-                "price": "350",
-                "priceCurrency": "USD",
-                "description": "Month-to-month support after a Pilot or Systems Install: next-business-day response if a built workflow breaks, small updates as the team or tools change, and a monthly check-in. New workflows are priced separately."
+                "@type": "Question",
+                "name": "Can you meet in person at our Springfield or Southwest Missouri office?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. I am based in Springfield and work on-site with businesses across Greene County, Nixa, Ozark, Republic, and Branson. Strategy Sessions and Systems Installs can happen in your shop or over video. I also work remotely with teams around the country."
+                }
               },
               {
-                "@type": "Offer",
-                "name": "Launch Kit",
-                "price": "1000",
-                "priceCurrency": "USD",
-                "description": "A focused website or service page for the first two engagements while building local examples, helping people find the business through Google and tools like ChatGPT."
+                "@type": "Question",
+                "name": "How do you keep our business and client data safe when using AI?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "We set the AI rules before anything gets built. AI tools run on business accounts set so your data is not used to train public models. A person approves anything before it goes to a customer. Sensitive financial, HR, and regulated records stay out of AI workflows."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Should we start with the $2,000 First Workflow Pilot or the Systems Install?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Start with the $250 Strategy Session so we can see where the work is getting stuck. Choose the First Workflow Pilot when one workflow needs fixing, like quote follow-ups, intake-to-estimate, onboarding, or meeting follow-ups. Choose the Systems Install, starting at $6,000, when intake, quoting, job tracking, and team handoffs all need work."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Will a Pilot or Systems Install disrupt my office or slow my team?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. We build around your real schedule and use the tools your team already knows. We fix one handoff at a time, so your team can keep serving customers without learning a whole new set of software."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What happens in the Strategy Session?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No slides. No sales pitch. We pick the thing that costs you the most time and put one working fix in your tools. You leave with that fix. Within 48 hours, I send a short written list of next steps. If you choose a First Workflow Pilot or Systems Install, the full $250 session fee applies."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do you go AI first?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. First we cut what nobody needs. Then we simplify what’s left. AI comes last, when it can actually save time."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do you use AI without creating more mess?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "We start with the handoff rules. Then we use AI for repetitive follow-ups and intake updates, with a clear point where a person takes over. Your firm still approves all client-facing or regulated communication. Clean handoffs keep AI from making more mess."
+                }
               }
             ]
           }
-        }
-      </script>
-    <script type="application/ld+json">
-        {
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "Do I need to replace my current software?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "No. We start with the spreadsheets and job trackers your team already uses. Then we add written handoffs and automation where it saves time, so you are not chasing people by text all day."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Should we start with the $2,000 First Workflow Pilot or the Systems Install?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Start with the $250 Strategy Session so we can see where the work is getting stuck. Choose the First Workflow Pilot when one workflow needs fixing, like quote follow-ups, intake-to-estimate, onboarding, or meeting follow-ups. Choose the Systems Install, starting at $6,000, when intake, quoting, job tracking, and team handoffs all need work."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Will a Pilot or Systems Install disrupt my office or slow my team?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "No. We build around your real schedule and use the tools your team already knows. We fix one handoff at a time, so your team can keep serving customers without learning a whole new set of software."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "What happens in the Strategy Session?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "No slides. No sales pitch. We pick the thing that costs you the most time and put one working fix in your tools. You leave with that fix. Within 48 hours, I send a short written list of next steps. If you choose a First Workflow Pilot or Systems Install, the full $250 session fee applies."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Do you go AI first?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "No. First we cut what nobody needs. Then we simplify what’s left. AI comes last, when it can actually save time."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "How do you use AI without creating more mess?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "We start with the handoff rules. Then we use AI for repetitive follow-ups and intake updates, with a clear point where a person takes over. Your firm still approves all client-facing or regulated communication. Clean handoffs keep AI from making more mess."
-              }
-            }
-          ]
-        }
-      </script>
+        ]
+      }
+    </script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link
       rel="preload"
@@ -600,13 +688,55 @@
           </article>
         </section>
 
-        <section class="section text-block" aria-labelledby="straight-answers-heading">
+        <section id="faq" class="section text-block" aria-labelledby="straight-answers-heading">
           <h2 id="straight-answers-heading">Straight answers</h2>
           <div class="qa-list">
             <article class="qa-item">
-              <h3>Do I need to replace my current software?</h3>
+              <h3>What does an AI consultant in Springfield, MO cost?</h3>
               <p>
-                No. We start with the spreadsheets and job trackers your team already uses. Then we add written handoffs and automation where it saves time, so you are not chasing people by text all day.
+                The prices are on this page, so you do not need a call to find them. A Strategy Session is $250 for 60 minutes.
+              </p>
+              <p>
+                A First Workflow Pilot is $2,000 for two weeks. A Systems Install starts at $6,000 for four weeks. Monthly Systems Care is $350/month after a Pilot or Install.
+              </p>
+              <p>
+                If you do not leave the Strategy Session with a working fix, I refund you right then. If you keep going, the full $250 applies to a First Workflow Pilot or Systems Install.
+              </p>
+            </article>
+            <article class="qa-item">
+              <h3>Do we need to replace our current software to use AI?</h3>
+              <p>
+                No. We add AI and automation to the tools you already pay for, like Microsoft 365, Google Workspace, QuickBooks, email, spreadsheets, and job trackers.
+              </p>
+              <p>
+                First we write down who owns each handoff. Then we automate where it saves time, so you are not chasing people by text all day.
+              </p>
+            </article>
+            <article class="qa-item">
+              <h3>How is Christopher Lynn Systems different from a marketing agency or a national AI vendor?</h3>
+              <p>
+                You work one-on-one with me from the first session through the build. I have spent more than 15 years in banking and software delivery, where every step needs an owner and an approval.
+              </p>
+              <p>
+                I start with back-office handoffs like intake, quoting, and job tracking, and add AI only where it saves time. Prices are on this page, and there is no forced retainer.
+              </p>
+            </article>
+            <article class="qa-item">
+              <h3>Can you meet in person at our Springfield or Southwest Missouri office?</h3>
+              <p>
+                Yes. I am based in Springfield and work on-site with businesses across Greene County, Nixa, Ozark, Republic, and Branson.
+              </p>
+              <p>
+                Strategy Sessions and Systems Installs can happen in your shop or over video. I also work remotely with teams around the country.
+              </p>
+            </article>
+            <article class="qa-item">
+              <h3>How do you keep our business and client data safe when using AI?</h3>
+              <p>
+                We set the AI rules before anything gets built. AI tools run on business accounts set so your data is not used to train public models.
+              </p>
+              <p>
+                A person approves anything before it goes to a customer. Sensitive financial, HR, and regulated records stay out of AI workflows.
               </p>
             </article>
             <article class="qa-item">
