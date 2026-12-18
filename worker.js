@@ -1,4 +1,5 @@
 import { redirectIfNeeded, withHsts } from "./scripts/canonical-host.mjs";
+import { CHECKUP_PATH, handleCheckupLead } from "./scripts/checkup-lead.mjs";
 
 function cacheControlFor(pathname, contentType) {
   if (pathname.startsWith("/fonts/")) {
@@ -82,6 +83,11 @@ export default {
     if (redirected) return redirected;
 
     const { pathname } = new URL(request.url);
+
+    if (pathname === CHECKUP_PATH) {
+      return withHsts(request, withSecurityHeaders(await handleCheckupLead(request, env)));
+    }
+
     const isCacheableMethod =
       request.method === "GET" || request.method === "HEAD";
     const useEdgeCache = isCacheableMethod && isCacheableAssetPath(pathname);
