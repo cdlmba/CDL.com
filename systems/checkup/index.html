@@ -144,6 +144,7 @@
       .checkup-breakdown li{display:flex;justify-content:space-between;gap:var(--space-md);padding-block:.35rem;border-bottom:1px solid var(--border);color:var(--text-primary)}
       .checkup-breakdown li.is-weakest{font-weight:500;color:var(--accent-primary)}
       .checkup-next{margin-top:var(--space-lg)}
+      .checkup-resource{margin-top:var(--space-md)}
       .checkup-status{margin-top:var(--space-md);font-size:.95rem}
       .checkup-print-brand{display:none}
       @media print{
@@ -557,6 +558,12 @@
                 Print or Save Your Score
               </button>
             </div>
+            <p class="checkup-resource" id="checkup-resource">
+              <span id="checkup-resource-copy"></span>
+              <a id="checkup-resource-link" href="/systems/map-the-handoff/#sheet-heading"
+                >Fill the handoff worksheet</a
+              >.
+            </p>
             <p id="checkup-save-note" class="checkup-status" hidden>
               Your score is ready, but it did not reach Chris. To follow up,
               <a id="checkup-email-link" href="mailto:chris@christopherlynnsystems.com"
@@ -604,6 +611,8 @@
         var checklistEl = document.getElementById("checkup-checklist");
         var saveNote = document.getElementById("checkup-save-note");
         var emailLink = document.getElementById("checkup-email-link");
+        var resourceCopy = document.getElementById("checkup-resource-copy");
+        var resourceLink = document.getElementById("checkup-resource-link");
         var printBtn = document.getElementById("checkup-print");
         var submitBtn = form.querySelector('button[type="submit"]');
 
@@ -612,6 +621,10 @@
         var guides = {
           leads: {
             label: "Lead Capture",
+            resourceHref: "/systems/map-the-handoff/#stalled-heading",
+            resourceLabel: "See where a sample estimate stalls",
+            resourceCopy:
+              "Open quotes are sitting in texts and voicemails. ",
             summary:
               "New inquiries and open quotes are leaking across texts and voicemails before anyone follows up.",
             steps: [
@@ -622,6 +635,9 @@
           },
           handoffs: {
             label: "Job Handoffs",
+            resourceHref: "/systems/map-the-handoff/#sheet-heading",
+            resourceLabel: "Fill the handoff worksheet",
+            resourceCopy: "Every active job needs one name and one due date. ",
             summary:
               "Active jobs lack one clear owner and due date on a shared tracker, forcing status texts.",
             steps: [
@@ -632,6 +648,10 @@
           },
           owner: {
             label: "Owner Dependency",
+            resourceHref: "/systems/map-the-handoff/#see-heading",
+            resourceLabel: "Put one name on the open work",
+            resourceCopy:
+              "The next step still lives in your head, so the crew has to call you. ",
             summary:
               "Too many routine decisions and steps still live only in your head, making you the bottleneck.",
             steps: [
@@ -642,6 +662,10 @@
           },
           carryover: {
             label: "Evening Carryover",
+            resourceHref: "/systems/map-the-handoff/#desk-heading",
+            resourceLabel: "See the 4:30 PM list",
+            resourceCopy:
+              "Loose handoffs are what keep the laptop open past 4:50 PM. ",
             summary:
               "Unfinished handoffs are spilling past 4:50 PM and turning into 8:00 PM fires.",
             steps: [
@@ -652,6 +676,10 @@
           },
           ai: {
             label: "AI Readiness",
+            resourceHref: "/systems/map-the-handoff/#csa-heading",
+            resourceLabel: "See cut, simplify, then automate",
+            resourceCopy:
+              "Write the handoff before an AI helper drafts the follow-up. ",
             summary:
               "AI is in use, or about to be, without written rules for what it can see or who checks its work.",
             steps: [
@@ -752,6 +780,10 @@
             li.textContent = guide.steps[k];
             checklistEl.appendChild(li);
           }
+
+          resourceCopy.textContent = guide.resourceCopy;
+          resourceLink.textContent = guide.resourceLabel;
+          resourceLink.href = guide.resourceHref;
 
           var subject = encodeURIComponent(
             "Systems and AI Readiness Checkup (" + pct + "/100, " + guide.label + ")",
