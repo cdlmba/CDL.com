@@ -8,6 +8,7 @@ import {
   CANONICAL_HOST,
   WWW_HOST,
   HSTS,
+  DIRECTORY_PAGES,
   redirectIfNeeded,
 } from "./canonical-host.mjs";
 
@@ -76,6 +77,30 @@ const cases = [
     "http://www.christopherdlynn.com/systems/booking/",
     "https://christopherdlynn.com/systems/booking/",
   ],
+  [
+    "http://christopherdlynn.com/systems",
+    "https://christopherdlynn.com/systems/",
+  ],
+  [
+    "https://www.christopherdlynn.com/systems",
+    "https://christopherdlynn.com/systems/",
+  ],
+  [
+    "https://christopherdlynn.com/systems?utm=1",
+    "https://christopherdlynn.com/systems/?utm=1",
+  ],
+  [
+    "https://christopherdlynn.com/systems/index.html",
+    "https://christopherdlynn.com/systems/",
+  ],
+  [
+    "https://christopherdlynn.com/index.html",
+    "https://christopherdlynn.com/",
+  ],
+  [
+    "https://christopherdlynn.com/dads",
+    "https://christopherdlynn.com/dads/",
+  ],
 ];
 
 for (const [from, to] of cases) {
@@ -93,10 +118,34 @@ for (const [from, to] of cases) {
   );
 }
 
-must(
-  redirectIfNeeded(new Request("https://christopherdlynn.com/")) === null,
-  "Apex HTTPS must not redirect",
+for (const path of ["/", "/systems/", "/api/checkup", "/css/styles.css", "/systems/missing"]) {
+  must(
+    redirectIfNeeded(new Request(`https://${CANONICAL_HOST}${path}`)) === null,
+    `https://${CANONICAL_HOST}${path} must not redirect`,
+  );
+}
+
+const sitemap = readFileSync(join(root, "sitemap.xml"), "utf8");
+const sitemapPaths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
+  (match) => new URL(match[1]).pathname,
 );
+for (const path of sitemapPaths) {
+  must(
+    path === "/" || DIRECTORY_PAGES.includes(path),
+    `sitemap.xml path ${path} must be listed in DIRECTORY_PAGES for single-hop slash redirects`,
+  );
+}
+for (const page of DIRECTORY_PAGES) {
+  must(sitemapPaths.includes(page), `DIRECTORY_PAGES entry ${page} must be in sitemap.xml`);
+}
+
+const systemsCanonical = `https://${CANONICAL_HOST}/systems/`;
+const systemsHtml = readFileSync(join(root, "systems/index.html"), "utf8");
+must(
+  systemsHtml.includes(`<link rel="canonical" href="${systemsCanonical}" />`),
+  `/systems/ must carry a self-referencing canonical to ${systemsCanonical}`,
+);
+must(!/noindex/i.test(systemsHtml), "/systems/ must not include a noindex robots tag");
 must(
   redirectIfNeeded(new Request("https://cdl-com.example.workers.dev/")) ===
     null,
@@ -112,11 +161,12 @@ must(worker.includes("redirectIfNeeded"), "worker.js must apply host redirects")
 must(worker.includes("withHsts"), "worker.js must attach HSTS on apex responses");
 must(worker.includes("env.ASSETS.fetch"), "worker.js must serve static assets");
 
-function pythonFetch(url, followRedirects) {
+function pythonFetch(url, followRedirects, includeBody = false) {
   const script = `
 import json, urllib.request, urllib.error
 url = ${JSON.stringify(url)}
 follow = ${followRedirects ? "True" : "False"}
+include_body = ${includeBody ? "True" : "False"}
 ua = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Mobile/15E148 Safari/604.1"
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def http_error_302(self, req, fp, code, msg, headers):
@@ -133,6 +183,8 @@ try:
             "status": resp.status,
             "final": resp.geturl(),
             "location": resp.headers.get("Location"),
+            "robots": resp.headers.get("X-Robots-Tag"),
+            "body": resp.read().decode("utf-8", "replace") if include_body else None,
         }))
 except urllib.error.HTTPError as e:
     print(json.dumps({
@@ -151,6 +203,10 @@ function fetchOnce(url) {
 
 function follow(url) {
   return pythonFetch(url, true);
+}
+
+function fetchBody(url) {
+  return pythonFetch(url, false, true);
 }
 
 function certFor(host) {
@@ -202,11 +258,13 @@ const SISTER_DOMAINS = [
   {
     apex: "christopherlynnsystems.com",
     www: "www.christopherlynnsystems.com",
+    wwwOrigin: `https://${CANONICAL_HOST}`,
     required: true,
   },
   {
     apex: "thesystemsdad.com",
     www: "www.thesystemsdad.com",
+    wwwOrigin: `https://${CANONICAL_HOST}`,
     required: true,
   },
 ];
@@ -221,7 +279,63 @@ const OUTBOUND = [
   "https://thesystemsdad.com/blog/2026-05-11-pick-up-until-you-find-it",
 ];
 
+// Every protocol and host variant of the legacy CLS domain must 301 straight to
+// /systems/ in one hop, and /systems/ must be indexable and self-canonical.
+const SYSTEMS_URL = `https://${CANONICAL_HOST}/systems/`;
+const LEGACY_SYSTEMS_REDIRECTS = [
+  "http://christopherlynnsystems.com/",
+  "https://christopherlynnsystems.com/",
+  "http://www.christopherlynnsystems.com/",
+  "https://www.christopherlynnsystems.com/",
+  `http://${CANONICAL_HOST}/systems`,
+  `https://${CANONICAL_HOST}/systems`,
+  `https://${WWW_HOST}/systems/`,
+];
+
+function runLiveSystems() {
+  for (const url of LEGACY_SYSTEMS_REDIRECTS) {
+    try {
+      const res = fetchOnce(url);
+      must(
+        res.status === 301 && res.location === SYSTEMS_URL,
+        `${url} must 301 directly to ${SYSTEMS_URL} (status ${res.status}, location ${res.location})`,
+      );
+    } catch (error) {
+      errors.push(`${url} redirect probe failed: ${error.message}`);
+    }
+  }
+
+  try {
+    const page = fetchBody(SYSTEMS_URL);
+    must(page.status === 200, `${SYSTEMS_URL} must return 200 without redirecting (got ${page.status})`);
+    must(
+      !/noindex/i.test(page.robots || ""),
+      `${SYSTEMS_URL} must not send X-Robots-Tag noindex (got ${page.robots})`,
+    );
+    const body = page.body || "";
+    must(
+      body.includes(`<link rel="canonical" href="${SYSTEMS_URL}" />`),
+      `${SYSTEMS_URL} must serve a self-referencing canonical`,
+    );
+    must(!/noindex/i.test(body), `${SYSTEMS_URL} must not serve a noindex robots tag`);
+  } catch (error) {
+    errors.push(`${SYSTEMS_URL} probe failed: ${error.message}`);
+  }
+
+  try {
+    const map = fetchBody(`https://${CANONICAL_HOST}/sitemap.xml`);
+    must(
+      map.status === 200 && (map.body || "").includes(`<loc>${SYSTEMS_URL}</loc>`),
+      `Live sitemap.xml must list ${SYSTEMS_URL}`,
+    );
+  } catch (error) {
+    errors.push(`sitemap.xml probe failed: ${error.message}`);
+  }
+}
+
 async function runLive() {
+  runLiveSystems();
+
   for (const domain of SISTER_DOMAINS) {
     const apexDns = await resolveHost(domain.apex);
     must(
@@ -256,12 +370,13 @@ async function runLive() {
 
       try {
         const www = fetchOnce(`https://${domain.www}/`);
-        const expected = `https://${domain.apex}/`;
+        const expectedOrigin = domain.wwwOrigin || `https://${domain.apex}`;
+        const expected = `${expectedOrigin}/`;
         const redirected =
           (www.status === 301 || www.status === 302 || www.status === 308) &&
           www.location &&
           new URL(www.location, `https://${domain.www}/`).origin ===
-            `https://${domain.apex}`;
+            expectedOrigin;
         must(
           redirected,
           `${domain.www} must redirect to ${expected} (status ${www.status}, location ${www.location})`,
