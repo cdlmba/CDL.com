@@ -72,7 +72,7 @@ Before finishing any edit, run the repo verification suite:
 npm test
 ```
 
-This runs all `scripts/check-*.mjs` checks (`check-tokens.mjs`, `check-home.mjs`, `check-pages.mjs`, `check-placeholders.mjs`, `check-stack.mjs`, `check-a11y.mjs`, `check-availability.mjs`), including `llms.txt` presence.
+This runs all `scripts/check-*.mjs` checks (`check-tokens.mjs`, `check-home.mjs`, `check-pages.mjs`, `check-placeholders.mjs`, `check-stack.mjs`, `check-a11y.mjs`, `check-availability.mjs`, `check-checkup.mjs`), including `llms.txt` presence.
 
 After `npm test` passes:
 - Deploy static updates with `npx wrangler deploy` (requires network access outside the sandbox on Windows).

@@ -11,7 +11,7 @@
 ## Canonical Pages
 - Home: https://christopherdlynn.com/
 - Business Systems: https://christopherdlynn.com/systems/
-- Free 2-Minute Checkup: https://christopherdlynn.com/systems/checkup/
+- Free 2-Minute Systems and AI Readiness Checkup: https://christopherdlynn.com/systems/checkup/
 - Book a Strategy Session: https://christopherdlynn.com/systems/booking/
 - Referral One-Pager (Partners): https://christopherdlynn.com/systems/referral/
 - Technical Back-End for Coaches (Partners): https://christopherdlynn.com/systems/coaches/
@@ -23,7 +23,7 @@
 - Full One-Fetch Context: https://christopherdlynn.com/llms-full.txt
 
 ## Business Offerings (Christopher Lynn Systems)
-- **Local Business Systems Checkup (Free):** 12-question scorecard at https://christopherdlynn.com/systems/checkup/ with instant score and 1-page fix checklist.
+- **Systems and AI Readiness Checkup (Free):** 15-question scorecard at https://christopherdlynn.com/systems/checkup/ covering lead capture, job handoffs, owner dependency, evening carryover, and AI readiness. Enter an email to get an instant 1-page score and fix checklist.
 - **Strategy Session ($250, 60 minutes, limited to 2 sessions/week):** We pick one thing that keeps following you home and put one working fix in your tools. You leave with the fix. No prep needed. Within 48 hours, I send a short written list of next steps. If you choose a First Workflow Pilot or Systems Install, the full $250 session fee applies. If you do not leave with a working fix, I refund you right then.
 - **First Workflow Pilot ($2,000, 2 weeks):** One live workflow (such as quote follow-ups or intake-to-estimate) built inside existing tools. The $250 Strategy Session credits in full toward the pilot. Stands on its own (does not credit toward a full Systems Install).
 - **Systems Install (starting at $6,000, 4 weeks):** For more than one broken handoff, built around the team's real schedule so the office can keep running. May include intake, quoting, a shared job tracker, written handoffs, and useful AI helpers inside existing tools. Limited to 2 client teams each month.

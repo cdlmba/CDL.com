@@ -40,6 +40,15 @@ sudo tailscale funnel --bg .
 
 `tailscale serve status` / `tailscale funnel status` shows the hostname. Funnel requires MagicDNS, HTTPS certs, and a funnel node attribute in the tailnet policy.
 
+## Checkup leads
+
+`/systems/checkup/` asks for an email before it shows the score, then posts the email, optional business name, and area scores to `/api/checkup`. `worker.js` saves each submission to the `CHECKUP_LEADS` KV namespace (Wrangler creates it on the first deploy).
+
+```bash
+npx wrangler kv key list --binding CHECKUP_LEADS --remote          # list leads (email, score, bottleneck in metadata)
+npx wrangler kv key get --binding CHECKUP_LEADS --remote "<key>"   # full record
+```
+
 ## Locked design
 
 - **Type:** Libre Baskerville on headings; Geist on body and UI
