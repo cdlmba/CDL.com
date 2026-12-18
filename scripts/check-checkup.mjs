@@ -27,6 +27,26 @@ for (let q = 1; q <= CHECKUP_BUCKETS.length * 3; q += 1) {
 if (!page.includes("checkup-print-brand") || !page.includes("@media print")) {
   errors.push("/systems/checkup/ must print the score as a branded 1-page report");
 }
+const resourceLinks = {
+  leads: "/systems/map-the-handoff/#stalled-heading",
+  handoffs: "/systems/map-the-handoff/#sheet-heading",
+  owner: "/systems/map-the-handoff/#see-heading",
+  carryover: "/systems/map-the-handoff/#desk-heading",
+  ai: "/systems/map-the-handoff/#csa-heading",
+};
+for (const [bucket, href] of Object.entries(resourceLinks)) {
+  if (!page.includes(href)) {
+    errors.push(`/systems/checkup/ ${bucket} result must link to ${href}`);
+  }
+}
+const bookingAt = page.indexOf('class="btn btn-primary" href="/systems/booking/"');
+const resourceAt = page.indexOf('id="checkup-resource"');
+if (bookingAt === -1 || resourceAt === -1 || bookingAt > resourceAt) {
+  errors.push("Checkup booking button must stay above the guide link");
+}
+if (page.includes('id="checkup-resource-link" class="btn')) {
+  errors.push("Checkup guide link must stay a text link, not a button");
+}
 if (!worker.includes("handleCheckupLead")) {
   errors.push("worker.js must route /api/checkup to handleCheckupLead");
 }
