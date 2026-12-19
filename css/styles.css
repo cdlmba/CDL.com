@@ -522,6 +522,10 @@ img {
   .site-nav ul {
     justify-content: flex-end;
   }
+
+  .site-wordmark {
+    height: 4.5rem;
+  }
 }
 
 .site-main {
