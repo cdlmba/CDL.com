@@ -86,6 +86,7 @@ function extractBlock(source, startMarker) {
 const home = read("index.html");
 const systems = read("systems/index.html");
 const booking = read("systems/booking/index.html");
+const checkup = read("systems/checkup/index.html");
 const referral = read("systems/referral/index.html");
 const coaches = read("systems/coaches/index.html");
 const handoff = read("systems/map-the-handoff/index.html");
@@ -99,6 +100,7 @@ const pages = [
   ["Home", home],
   ["Systems", systems],
   ["Booking", booking],
+  ["Checkup", checkup],
   ["Referral", referral],
   ["Coaches", coaches],
   ["Handoff", handoff],

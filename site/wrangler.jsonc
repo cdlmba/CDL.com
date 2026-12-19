@@ -15,5 +15,24 @@
     "not_found_handling": "404-page",
     "run_worker_first": true
   },
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "cls-crm",
+      "database_id": "e3765a1f-3c8c-4add-a476-6f4bdd9470c5"
+    }
+  ],
+  "send_email": [
+    {
+      "name": "NOTIFY_EMAIL",
+      "destination_address": "christopher.d.lynn@gmail.com"
+    }
+  ],
   "previews": {}
 }

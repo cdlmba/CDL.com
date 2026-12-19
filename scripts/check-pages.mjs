@@ -72,6 +72,7 @@ for (const [page, label] of [
   [home, "Home"],
   [systems, "Systems"],
   [booking, "Booking"],
+  [checkup, "Checkup"],
   [referral, "Referral"],
   [coaches, "Coaches"],
   [dads, "Dads"],
@@ -180,6 +181,7 @@ mustInclude(
 for (const [page, label] of [
   [systems, "Systems"],
   [booking, "Booking"],
+  [checkup, "Checkup"],
   [referral, "Referral"],
   [coaches, "Coaches"],
 ]) {
@@ -304,6 +306,41 @@ mustInclude(
   read("sitemap.xml"),
   "https://christopherdlynn.com/systems/coaches/",
   "sitemap.xml must include the coaches URL",
+);
+mustInclude(
+  checkup,
+  "<title>Systems &amp; AI Readiness Checkup · Christopher Lynn Systems</title>",
+  "Checkup page must set the Systems & AI Readiness Checkup document title",
+);
+mustInclude(
+  checkup,
+  'data-bucket="ai"',
+  "Checkup page must include the AI Readiness question bucket",
+);
+mustInclude(
+  checkup,
+  'type="email"',
+  "Checkup page must include an email capture input",
+);
+mustInclude(
+  checkup,
+  "required",
+  "Checkup page email input must be required",
+);
+mustInclude(
+  checkup,
+  "/api/checkup",
+  "Checkup page must submit to /api/checkup",
+);
+mustInclude(
+  read("sitemap.xml"),
+  "https://christopherdlynn.com/systems/checkup/",
+  "sitemap.xml must include the checkup URL",
+);
+mustInclude(
+  read("worker.js"),
+  "/api/checkup",
+  "worker.js must handle /api/checkup",
 );
 
 if (errors.length) {
