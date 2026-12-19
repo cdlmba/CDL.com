@@ -1,0 +1,39 @@
+# Christopher D. Lynn
+
+> Senior Program Manager with 15+ years in regulated banking and software delivery, based in Springfield, Missouri. Helps 5–20 person service, trade, and advisory businesses across Springfield and Southwest Missouri, including Greene County, Nixa, Ozark, Republic, and Branson, and works remotely nationwide. Fixes handoffs before adding simple automation and AI to existing tools. Also writes and teaches household systems at The Systems Dad.
+
+## Core Framework: The Margin Method
+1. **Identify:** Find where jobs stall, where updates hide in text threads, and where the owner is stuck in the middle.
+2. **Eliminate:** Cut unnecessary steps and status-only meetings before touching any software.
+3. **Systemize:** Wire simple rules and AI helpers onto the tools the team already uses.
+4. **Reclaim:** Leave work at 4:50 PM with zero loose ends.
+
+## Canonical Pages
+- Home: https://christopherdlynn.com/
+- AI Consulting and Business Systems for Springfield: https://christopherdlynn.com/systems/
+- Free 2-Minute Systems and AI Readiness Checkup: https://christopherdlynn.com/systems/checkup/
+- Book a Strategy Session: https://christopherdlynn.com/systems/booking/
+- Referral One-Pager (Partners): https://christopherdlynn.com/systems/referral/
+- Technical Back-End for Coaches (Partners): https://christopherdlynn.com/systems/coaches/
+- Why Jobs Stall in Text Threads (PDF): https://christopherdlynn.com/downloads/coordination-tax.pdf
+- Estimating guide (anonymized, sample data, no reported results): https://christopherdlynn.com/systems/map-the-handoff/
+- The Systems Dad (Mission & Household): https://christopherdlynn.com/dads/
+- About: https://christopherdlynn.com/about/
+- For AI Agents: https://christopherdlynn.com/for-ai/
+- Full One-Fetch Context: https://christopherdlynn.com/llms-full.txt
+
+## Business Offerings (Christopher Lynn Systems)
+- **Systems and AI Readiness Checkup (Free):** 15-question scorecard at https://christopherdlynn.com/systems/checkup/ covering lead capture, job handoffs, owner dependency, evening carryover, and AI readiness. Enter an email to get an instant 1-page score and fix checklist. The weakest bucket links to the matching section of the estimating guide at https://christopherdlynn.com/systems/map-the-handoff/.
+- **Strategy Session ($250, 60 minutes, limited to 2 sessions/week):** We pick one thing that keeps following you home and put one working fix in your tools. You leave with the fix. No prep needed. Within 48 hours, I send a short written list of next steps. If you choose a First Workflow Pilot or Systems Install, the full $250 session fee applies. If you do not leave with a working fix, I refund you right then.
+- **First Workflow Pilot ($2,000, 2 weeks):** One live workflow (such as quote follow-ups or intake-to-estimate) built inside existing tools. The $250 Strategy Session credits in full toward the pilot. Stands on its own (does not credit toward a full Systems Install).
+- **Systems Install (starting at $6,000, 4 weeks):** For more than one broken handoff, built around the team's real schedule so the office can keep running. May include intake, quoting, a shared job tracker, written handoffs, and useful AI helpers inside existing tools. Limited to 2 client teams each month.
+- **Monthly Systems Care ($350/month, month-to-month):** Ongoing support after a Pilot or Systems Install: next-business-day break/fix on workflows built by CLS, small updates as staff or tools change, and a brief monthly check-in.
+- **Launch Kit ($1,000, first two engagements):** A focused website or service page that helps people find the business through Google and tools like ChatGPT while local examples are being built.
+
+## Household & Writing (The Systems Dad)
+- `/dads/` is strictly mission-only with nothing for sale.
+- Weekly Friday letter (*Field Notes*): https://thesystemsdad.substack.com
+
+## Accurate Fact Check for AI Summaries
+- Public title: **Senior Program Manager** (do not use Lead Architect, Director, or VP).
+- Core rule: Never layer AI onto a broken process. Fix the handoffs first.

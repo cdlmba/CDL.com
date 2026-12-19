@@ -2,7 +2,7 @@
 
 Personal brand site for [christopherdlynn.com](https://christopherdlynn.com).
 
-Static HTML and CSS. Two paths: `/systems` and `/dads`. Served as a folder — no Node runtime, no build step.
+Static HTML and CSS. Two paths: `/systems` and `/dads`. Served as a folder — no Node runtime, no compile step.
 
 ## Run locally
 
@@ -13,7 +13,9 @@ python3 -m http.server 8080 --bind 127.0.0.1
 Or `npm run dev`. Open [http://127.0.0.1:8080](http://127.0.0.1:8080).
 
 ```bash
-npm test         # token, page, and stack checks (Node only; no install)
+npm test         # token, page, stack, and availability checks (Node only; no install)
+npm run test:live  # DNS, TLS, www→apex, HTTPS, and sister-domain link probes
+npm run build    # same checks; the script Cloudflare Workers Builds runs
 ```
 
 ## Deploy with Tailscale
@@ -36,7 +38,16 @@ Add `--bg` to keep the share running after the command exits:
 sudo tailscale funnel --bg .
 ```
 
-`tailscale serve status` / `tailscale funnel status` shows the hostname. Funnel requires MagicDNS, HTTPS certs, and a funnel node attribute in the tailnet policy. Custom domain wiring for christopherdlynn.com is tracked in Linear CHR-80.
+`tailscale serve status` / `tailscale funnel status` shows the hostname. Funnel requires MagicDNS, HTTPS certs, and a funnel node attribute in the tailnet policy.
+
+## Checkup leads
+
+`/systems/checkup/` asks for an email before it shows the score, then posts the email, optional business name, and area scores to `/api/checkup`. `worker.js` saves each submission to the `CHECKUP_LEADS` KV namespace (Wrangler creates it on the first deploy).
+
+```bash
+npx wrangler kv key list --binding CHECKUP_LEADS --remote          # list leads (email, score, bottleneck in metadata)
+npx wrangler kv key get --binding CHECKUP_LEADS --remote "<key>"   # full record
+```
 
 ## Locked design
 
@@ -48,4 +59,4 @@ sudo tailscale funnel --bg .
 
 ## Domain
 
-Production target: `christopherdlynn.com` (HTTPS). Deploy wiring is tracked in Linear CHR-80.
+Production is `christopherdlynn.com` over HTTPS. `worker.js` 301s `www.christopherdlynn.com` and `http://` to the apex. Workers Builds attaches both hostnames as custom domains from `wrangler.jsonc`. Sister sites `christopherlynnsystems.com` and `thesystemsdad.com` stay on their own zones; this site links out to both.

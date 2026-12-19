@@ -6,6 +6,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const css = readFileSync(join(root, "css/styles.css"), "utf8");
 const home = readFileSync(join(root, "index.html"), "utf8");
 const themeJs = readFileSync(join(root, "js/theme.js"), "utf8");
+const navJs = readFileSync(join(root, "js/nav.js"), "utf8");
 
 const requiredTokens = [
   "--background",
@@ -78,12 +79,20 @@ if (!css.includes("--section-gap: 5rem")) {
   errors.push("Desktop section gap must be at least 5rem (80px)");
 }
 
-if (!css.includes("--font-heading") || !home.includes("Libre+Baskerville")) {
-  errors.push("Libre Baskerville must be loaded for headings");
+if (
+  !css.includes("--font-heading") ||
+  !css.includes('font-family: "Libre Baskerville"') ||
+  !home.includes("/fonts/libre-baskerville-latin-400.woff2")
+) {
+  errors.push("Libre Baskerville must be self-hosted for headings");
 }
 
-if (!css.includes("--font-body") || !home.includes("family=Geist")) {
-  errors.push("Geist must be loaded for body text");
+if (
+  !css.includes("--font-body") ||
+  !css.includes('font-family: "Geist"') ||
+  !home.includes("/fonts/geist-latin.woff2")
+) {
+  errors.push("Geist must be self-hosted for body text");
 }
 
 if (!home.includes('data-theme="light"')) {
@@ -106,8 +115,12 @@ if (!home.includes("Christopher D. Lynn")) {
   errors.push("Header must include the site name");
 }
 
-if (!home.includes("cdl-wordmark.png") || !home.includes('class="site-wordmark"')) {
-  errors.push("Header must use the CDL wordmark image");
+if (
+  !home.includes("cdl-lockup-light.svg") ||
+  !home.includes("cdl-lockup-dark.svg") ||
+  !home.includes('class="site-wordmark')
+) {
+  errors.push("Header must use the CDL lockup SVGs");
 }
 
 if (!home.includes("theme-toggle") || !home.includes("site-header")) {
@@ -118,12 +131,69 @@ if (!home.includes('aria-current="page"')) {
   errors.push("Active page state must set aria-current");
 }
 
-if (!css.includes(".site-nav-link.is-active") || !home.includes("is-active")) {
+if (!css.includes(".site-nav-link.is-active")) {
   errors.push("Active nav links need a subtle style");
 }
 
-if (!css.includes("grid-template-areas") || !css.includes('"nav nav"')) {
-  errors.push("Mobile nav must wrap in-flow instead of overlaying content");
+const navLinkBlock = extractBlock(css, ".site-nav-link");
+if (
+  !navLinkBlock.includes("min-height: 44px") ||
+  !navLinkBlock.includes("min-width: 44px") ||
+  !navLinkBlock.includes("padding-inline")
+) {
+  errors.push(
+    "Nav links must pad to a 44×44px minimum tap target without relying on label width",
+  );
+}
+
+const activeNavBlock = extractBlock(css, ".site-nav-link.is-active");
+if (
+  !activeNavBlock.includes("underline") ||
+  !activeNavBlock.includes("var(--text-primary)")
+) {
+  errors.push("Active nav links must keep the underline treatment, not a new color");
+}
+
+const toggleBlock = extractBlock(css, ".theme-toggle");
+if (
+  !toggleBlock.includes("align-items: center") ||
+  !toggleBlock.includes("display: inline-grid")
+) {
+  errors.push("Theme toggle label must be vertically centered in the control");
+}
+
+if (!home.includes("site-nav-toggle") || !home.includes('aria-controls="primary-nav"')) {
+  errors.push("Mobile nav must collapse behind a labeled toggle button");
+}
+
+if (!css.includes("max-width: 799px") || !css.includes("min-width: 800px")) {
+  errors.push("Hamburger must apply at ≤799px and desktop inline nav at ≥800px");
+}
+
+const navToggleBlock = extractBlock(css, ".site-nav-toggle");
+if (
+  !navToggleBlock.includes("min-height: 44px") ||
+  !navToggleBlock.includes("min-width: 44px")
+) {
+  errors.push("Menu toggle must keep a stable 44×44px tap target");
+}
+
+if (!css.includes('"name toggle menu"') || !css.includes('"nav nav nav"')) {
+  errors.push(
+    "Open mobile nav must expand in-flow under the lockup instead of overlaying it",
+  );
+}
+
+if (!navJs.includes("Escape") || !navJs.includes("aria-expanded")) {
+  errors.push("Mobile nav must announce open state and close on Escape");
+}
+
+if (!navJs.includes("navToggle.focus()")) {
+  errors.push("Escape must return focus to the menu button");
+}
+
+if (/\bconst toggle\b/.test(navJs) || /\blet toggle\b/.test(navJs)) {
+  errors.push("nav.js must not reuse the top-level toggle binding from theme.js");
 }
 
 if (!themeJs.includes("localStorage.setItem(THEME_STORAGE_KEY")) {

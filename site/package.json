@@ -2,6 +2,7 @@
   "name": "cdl-com",
   "private": true,
   "scripts": {
+    "build": "node -e \"console.log('Static HTML; no compile step')\"",
     "preview": "wrangler preview",
     "deploy": "wrangler deploy"
   },
