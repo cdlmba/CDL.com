@@ -288,8 +288,8 @@ mustInclude(
 );
 mustInclude(
   coaches,
-  "<title>Technical Back-End for Coaches · Christopher Lynn Systems</title>",
-  "Coaches page must set a document title",
+  "<title>White-Label AI Back-End for Coaches · Springfield, MO</title>",
+  "Coaches page must set a local-search title",
 );
 mustInclude(
   coaches,
