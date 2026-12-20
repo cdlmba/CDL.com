@@ -243,6 +243,16 @@ mustInclude(
   'class="btn btn-primary" href="/systems/booking/"',
   "Systems Strategy Session CTAs must be primary buttons",
 );
+mustInclude(
+  systems,
+  'class="btn btn-secondary" href="/systems/referral/"',
+  "Systems must include a button linking to /systems/referral/",
+);
+mustInclude(
+  systems,
+  'class="btn btn-secondary" href="/systems/coaches/"',
+  "Systems must include a button linking to /systems/coaches/",
+);
 if (systems.includes("path-cta")) {
   errors.push("Systems Strategy Session CTAs must be buttons, not underlined path-cta text");
 }
