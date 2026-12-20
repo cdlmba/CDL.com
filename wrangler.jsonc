@@ -16,5 +16,5 @@
     "run_worker_first": true
   },
   "previews": {},
-  "kv_namespaces": [{ "binding": "CHECKUP_LEADS" }]
+  "kv_namespaces": [{ "binding": "CHECKUP_LEADS", "id": "a7311c9966a14ba89d4e2000babfed96" }]
 }
