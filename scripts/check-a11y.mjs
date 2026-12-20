@@ -133,7 +133,7 @@ mustInclude(
 mustInclude(home, "<title>Christopher D. Lynn · Business &amp; Household Systems</title>", "Home must set a document title");
 mustInclude(
   home,
-  'content="Build better systems. Reclaim your time. Practical workflow systems and AI for 5–20 person service, trade, and advisory businesses, and COO for Families at home."',
+  'content="Build better systems. Reclaim your time. Practical workflow systems and AI for 5–20 person service, trade, and advisory businesses, and free household rhythms at home."',
   "Home must set a meta description",
 );
 mustInclude(home, 'rel="canonical"', "Home must include a canonical URL");
