@@ -136,13 +136,14 @@ mustInclude(
   "Home must set a default description",
 );
 
-mustInclude(systems, "<title>Business Systems for 5–20 Person Shops · Christopher D. Lynn</title>", "Systems must set a title");
+mustInclude(systems, "<title>AI Consultant in Springfield, MO | Christopher Lynn Systems</title>", "Systems must set a local-search title");
+mustInclude(systems, "<h1>Get quotes out faster. Get your evenings back.</h1>", "Systems must keep its outcome-led headline");
 mustInclude(systems, 'class="path-card path-systems"', "Systems must use path-systems");
-mustInclude(systems, "<h2>", "Systems must include at least one content section");
+mustInclude(systems, "<h2", "Systems must include at least one content section");
 mustInclude(
   systems,
-  "Get quotes out faster, stop losing leads in text threads, and get your evenings back.",
-  "Systems must set an outcome-led meta description",
+  "Practical AI consulting for 5–20 person businesses in Springfield and Southwest Missouri. Fix handoffs first, then add AI to the tools your team already uses.",
+  "Systems must set a local-search meta description",
 );
 mustInclude(systems, "First Workflow Pilot", "Systems must include First Workflow Pilot");
 mustInclude(systems, "$2,000", "Systems must include the $2,000 Pilot price");
@@ -160,22 +161,22 @@ mustInclude(
 );
 mustInclude(
   systems,
-  "Illustrative prototype using sample data",
+  "Sample prototype with no client names or testimonials and no claim of live deployment.",
   "Systems must label the prototype as illustrative sample data",
 );
 mustInclude(
   systems,
-  "Cut, simplify, then automate",
+  "Cut it. Simplify it. Then automate it.",
   "Systems must include the Cut, simplify, then automate section",
 );
 mustInclude(
   systems,
-  "Do you start with AI?",
+  "Do you go AI first?",
   "Systems must include the Do you start with AI? FAQ",
 );
 mustInclude(
   systems,
-  "No webinar. No big room.",
+  "One-on-one, with clear prices",
   "Systems must include the No webinar. No big room. section",
 );
 for (const [page, label] of [
@@ -309,8 +310,8 @@ mustInclude(
 );
 mustInclude(
   checkup,
-  "<title>Systems &amp; AI Readiness Checkup · Christopher Lynn Systems</title>",
-  "Checkup page must set the Systems & AI Readiness Checkup document title",
+  "<title>Systems and AI Readiness Checkup · Christopher Lynn Systems</title>",
+  "Checkup page must set the Systems and AI Readiness Checkup document title",
 );
 mustInclude(
   checkup,
@@ -339,9 +340,72 @@ mustInclude(
 );
 mustInclude(
   read("worker.js"),
-  "/api/checkup",
+  "handleCheckupLead",
   "worker.js must handle /api/checkup",
 );
+
+const handoffPage = read("systems/map-the-handoff/index.html");
+mustInclude(
+  handoffPage,
+  "Cut it. Simplify it. Then automate it.",
+  "Guide must demonstrate Cut, simplify, then automate",
+);
+mustInclude(
+  handoffPage,
+  "Lead tech confirms the next house before 7:30 AM",
+  "Guide must show a service-route example",
+);
+mustInclude(
+  handoffPage,
+  "statement by Thursday",
+  "Guide must show an advisory-office example",
+);
+mustInclude(
+  handoffPage,
+  "Those photos are already on a crew phone",
+  "Guide must keep the trade-shop example inside Cut",
+);
+mustInclude(
+  handoffPage,
+  'href="/systems/checkup/"',
+  "Guide must link to the Checkup",
+);
+mustInclude(
+  handoffPage,
+  'class="btn btn-primary" href="/systems/booking/"',
+  "Guide booking CTA must stay the primary button",
+);
+mustInclude(
+  handoffPage,
+  "Print or save as PDF",
+  "Guide must keep print/save",
+);
+mustInclude(
+  handoffPage,
+  "Illustrative prototype using sample data",
+  "Guide must keep the prototype disclaimer",
+);
+mustInclude(
+  handoffPage,
+  "the shop below is a sample walkthrough",
+  "Guide must keep the sample-shop disclaimer",
+);
+const sessionClose = handoffPage.slice(handoffPage.indexOf('id="session-heading"'));
+const sessionBook = sessionClose.indexOf('href="/systems/booking/"');
+const sessionCheckup = sessionClose.indexOf('href="/systems/checkup/"');
+if (sessionBook === -1 || sessionCheckup === -1 || sessionBook > sessionCheckup) {
+  errors.push("Guide must place the booking button before the Checkup link");
+}
+const checkupAnchor = sessionClose.slice(
+  sessionClose.lastIndexOf("<a", sessionCheckup),
+  sessionCheckup,
+);
+if (checkupAnchor.includes("btn")) {
+  errors.push("Guide Checkup link must stay secondary to the booking button");
+}
+if (/type="email"/.test(handoffPage)) {
+  errors.push("Guide must stay ungated");
+}
 
 if (errors.length) {
   console.error("Page checks failed:\n- " + errors.join("\n- "));
