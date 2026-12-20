@@ -6,7 +6,7 @@
 1. **Identify:** Find where jobs stall, where updates hide in text threads, and where the owner is stuck in the middle.
 2. **Eliminate:** Cut unnecessary steps and status-only meetings before touching any software.
 3. **Systemize:** Wire simple rules and AI helpers onto the tools the team already uses.
-4. **Reclaim:** Leave work at 4:50 PM with zero loose ends.
+4. **Reclaim:** Park open loops on tomorrow's list at 4:50 PM and close the laptop.
 
 ## Canonical Pages
 - Home: https://christopherdlynn.com/
