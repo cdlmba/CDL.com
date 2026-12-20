@@ -1609,18 +1609,17 @@ a.btn-primary:hover {
   margin-top: var(--space-lg);
 }
 
-@media (min-width: 640px) {
-  .method-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 .method-step {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--space-md);
+  row-gap: var(--space-xs);
+  align-items: start;
   background: var(--surface-elevated);
   border: 1px solid var(--border);
-  border-top: var(--path-border-width) solid var(--accent-primary);
+  border-left: var(--path-border-width) solid var(--accent-primary);
   border-radius: 4px;
-  padding: var(--space-lg);
+  padding: var(--space-md) var(--space-lg);
 }
 
 .method-num {
@@ -1643,6 +1642,13 @@ a.btn-primary:hover {
   margin-bottom: var(--space-sm);
 }
 
+.method-step .icon-tile {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  margin-bottom: 0;
+  margin-top: 2px;
+}
+
 .icon-tile svg {
   width: 20px;
   height: 20px;
@@ -1654,12 +1660,22 @@ a.btn-primary:hover {
 }
 
 .method-step h3 {
+  grid-column: 2;
+  grid-row: 1;
   font-size: clamp(1.15rem, 2vw, 1.35rem);
-  margin-bottom: var(--space-xs);
+  margin-bottom: 0;
 }
 
 .method-step p {
+  grid-column: 2;
+  grid-row: 2;
   color: var(--text-secondary);
+}
+
+@media (max-width: 479px) {
+  .method-step {
+    padding: var(--space-md);
+  }
 }
 
 /* -------------------------------------------------------------------------- */
