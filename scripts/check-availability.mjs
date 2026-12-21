@@ -101,6 +101,14 @@ const cases = [
     "https://christopherdlynn.com/dads",
     "https://christopherdlynn.com/dads/",
   ],
+  [
+    "https://christopherdlynn.com/dads/field-notes",
+    "https://christopherdlynn.com/dads/",
+  ],
+  [
+    "https://christopherdlynn.com/dads/blog/legacy-post?utm_source=old-site",
+    "https://christopherdlynn.com/dads/?utm_source=old-site",
+  ],
 ];
 
 for (const [from, to] of cases) {
@@ -118,7 +126,7 @@ for (const [from, to] of cases) {
   );
 }
 
-for (const path of ["/", "/systems/", "/api/checkup", "/css/styles.css", "/systems/missing"]) {
+for (const path of ["/", "/systems/", "/dads/", "/api/checkup", "/css/styles.css", "/systems/missing"]) {
   must(
     redirectIfNeeded(new Request(`https://${CANONICAL_HOST}${path}`)) === null,
     `https://${CANONICAL_HOST}${path} must not redirect`,
