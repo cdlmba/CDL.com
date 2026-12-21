@@ -19,6 +19,9 @@ export const DIRECTORY_PAGES = [
 
 function canonicalPath(pathname) {
   if (pathname === "/index.html") return "/";
+  if (pathname.startsWith("/dads/") && pathname !== "/dads/index.html") {
+    return "/dads/";
+  }
   for (const page of DIRECTORY_PAGES) {
     if (pathname === page.slice(0, -1) || pathname === `${page}index.html`) {
       return page;
