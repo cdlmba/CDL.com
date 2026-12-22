@@ -315,13 +315,8 @@ mustInclude(
 );
 mustInclude(
   coaches,
-  "<title>For Coaches &amp; Advisors · Christopher Lynn Systems</title>",
-  "Coaches page must set a referral partner title",
-);
-mustInclude(
-  coaches,
-  "Know an owner with 5-20 people who's buried in the work? Send them my way.",
-  "Coaches page must include the one-line ask",
+  "<title>White-Label AI Back-End for Coaches · Springfield, MO</title>",
+  "Coaches page must set a white-label title",
 );
 mustInclude(
   coaches,
@@ -453,8 +448,6 @@ for (const [page, label] of [
     "15 to 50",
     "5–50",
     "project-driven",
-    "white-label",
-    "White-Label",
     "fintech",
     "operating partner",
     "private equity",
@@ -464,9 +457,17 @@ for (const [page, label] of [
     }
   }
 }
-for (const stale of ["$1,500", "$2,500", "subcontractor"]) {
-  if (coaches.includes(stale)) {
-    errors.push(`Coaches page must not contain white-label build string "${stale}"`);
+for (const [page, label] of [
+  [home, "Home"],
+  [about, "About"],
+  [booking, "Booking"],
+  [checkup, "Checkup"],
+  [handoffPage, "Guide"],
+]) {
+  for (const stale of ["white-label", "White-Label"]) {
+    if (page.includes(stale)) {
+      errors.push(`${label} must not contain "${stale}"`);
+    }
   }
 }
 
