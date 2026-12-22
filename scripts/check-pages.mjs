@@ -142,8 +142,18 @@ mustInclude(systems, 'class="path-card path-systems"', "Systems must use path-sy
 mustInclude(systems, "<h2", "Systems must include at least one content section");
 mustInclude(
   systems,
-  "Practical AI consulting for 5–20 person businesses in Springfield and Southwest Missouri. Fix handoffs first, then add AI to the tools your team already uses.",
+  "Practical AI consulting for 5-20 person service and trade shops in Springfield and Southwest Missouri. Fix handoffs first, then add AI to the tools your team already uses.",
   "Systems must set a local-search meta description",
+);
+mustInclude(
+  systems,
+  "we fix one thing before we hang up",
+  "Systems must include 'we fix one thing before we hang up'",
+);
+mustInclude(
+  systems,
+  "from $6,000",
+  "Systems must standardize Systems Install pricing to 'from $6,000'",
 );
 mustInclude(systems, "First Workflow Pilot", "Systems must include First Workflow Pilot");
 mustInclude(systems, "$2,000", "Systems must include the $2,000 Pilot price");
@@ -299,9 +309,19 @@ mustInclude(
   "sitemap.xml must include the referral URL",
 );
 mustInclude(
+  referral,
+  "Know an owner with 5-20 people who's buried in the work? Send them my way.",
+  "Referral page must include the one-line ask",
+);
+mustInclude(
   coaches,
-  "<title>White-Label AI Back-End for Coaches · Springfield, MO</title>",
-  "Coaches page must set a local-search title",
+  "<title>For Coaches &amp; Advisors · Christopher Lynn Systems</title>",
+  "Coaches page must set a referral partner title",
+);
+mustInclude(
+  coaches,
+  "Know an owner with 5-20 people who's buried in the work? Send them my way.",
+  "Coaches page must include the one-line ask",
 );
 mustInclude(
   coaches,
@@ -367,8 +387,8 @@ mustInclude(
 );
 mustInclude(
   handoffPage,
-  "statement by Thursday",
-  "Guide must show an advisory-office example",
+  "approval by Thursday",
+  "Guide must show a local contractor example",
 );
 mustInclude(
   handoffPage,
@@ -415,6 +435,39 @@ if (checkupAnchor.includes("btn")) {
 }
 if (/type="email"/.test(handoffPage)) {
   errors.push("Guide must stay ungated");
+}
+
+for (const [page, label] of [
+  [home, "Home"],
+  [about, "About"],
+  [systems, "Systems"],
+  [booking, "Booking"],
+  [checkup, "Checkup"],
+  [referral, "Referral"],
+  [coaches, "Coaches"],
+  [handoffPage, "Guide"],
+]) {
+  for (const stale of [
+    "15-50",
+    "15–50",
+    "15 to 50",
+    "5–50",
+    "project-driven",
+    "white-label",
+    "White-Label",
+    "fintech",
+    "operating partner",
+    "private equity",
+  ]) {
+    if (page.includes(stale)) {
+      errors.push(`${label} must not contain stale audience string "${stale}"`);
+    }
+  }
+}
+for (const stale of ["$1,500", "$2,500", "subcontractor"]) {
+  if (coaches.includes(stale)) {
+    errors.push(`Coaches page must not contain white-label build string "${stale}"`);
+  }
 }
 
 if (errors.length) {
