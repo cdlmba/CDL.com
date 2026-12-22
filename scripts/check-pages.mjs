@@ -470,6 +470,11 @@ for (const [page, label] of [
     }
   }
 }
+for (const stale of ["Solo coach back-end", "Start with your own back-end"]) {
+  if (coaches.includes(stale)) {
+    errors.push(`Coaches page must stay client-first and not contain "${stale}"`);
+  }
+}
 
 if (errors.length) {
   console.error("Page checks failed:\n- " + errors.join("\n- "));
