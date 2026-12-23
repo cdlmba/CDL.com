@@ -1893,3 +1893,132 @@ a.btn-primary:hover {
  * until final copy lands, then remove both attributes.
  * Keys are listed in scripts/check-placeholders.mjs.
  */
+
+/* -------------------------------------------------------------------------- */
+/* Writing index and essays (CHR-422)                                         */
+/* -------------------------------------------------------------------------- */
+.writing-list {
+  list-style: none;
+  margin-top: var(--space-xl);
+  border-top: 1px solid var(--border);
+}
+
+.writing-item {
+  padding-block: var(--space-lg);
+  border-bottom: 1px solid var(--border);
+}
+
+.writing-item h2 {
+  font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+}
+
+.writing-item h2 a {
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.writing-item h2 a:hover {
+  color: var(--accent-primary);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.writing-item h2 + p {
+  margin-top: var(--space-sm);
+}
+
+.essay-date {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.writing-item .essay-date,
+.essay-header .essay-date {
+  margin-top: var(--space-sm);
+}
+
+.essay-header .essay-dek {
+  margin-top: var(--space-md);
+  font-size: 1.25rem;
+  line-height: 1.6;
+}
+
+.essay-body {
+  margin-top: var(--space-xl);
+}
+
+.essay-body p,
+.essay-body li {
+  color: var(--text-primary);
+}
+
+.essay-body > * + * {
+  margin-top: 1.25rem;
+}
+
+.essay-body > h2 {
+  margin-top: var(--space-xl);
+}
+
+.essay-body > h3,
+.essay-body > h4 {
+  margin-top: var(--space-lg);
+}
+
+.essay-body > h2 + *,
+.essay-body > h3 + *,
+.essay-body > h4 + * {
+  margin-top: var(--space-md);
+}
+
+.essay-body h4 {
+  font-size: 1.125rem;
+}
+
+.essay-body ul,
+.essay-body ol {
+  padding-left: 1.35rem;
+}
+
+.essay-body li + li {
+  margin-top: var(--space-sm);
+}
+
+.essay-body li p + p {
+  margin-top: var(--space-sm);
+}
+
+.essay-body blockquote {
+  padding: var(--space-md) var(--space-lg);
+  border-left: var(--path-border-width) solid var(--border);
+  background: var(--surface);
+}
+
+.essay-body hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin-block: var(--space-xl);
+}
+
+.essay-body pre {
+  padding: var(--space-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  white-space: pre-wrap;
+}
+
+.essay-footer {
+  margin-top: var(--space-xl);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--border);
+}
+
+.essay-footer p {
+  font-size: 1rem;
+}
+
+.writing-link {
+  margin-top: var(--space-lg);
+}

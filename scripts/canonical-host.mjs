@@ -15,6 +15,17 @@ export const DIRECTORY_PAGES = [
   "/dads/",
   "/about/",
   "/for-ai/",
+  "/writing/",
+  "/writing/2026-04-16-the-automated-governance-layer/",
+  "/writing/2026-03-12-the-lie-you-were-told-about-notifications/",
+  "/writing/2026-03-05-its-not-micromanaging-if-you-have/",
+  "/writing/2026-01-15-leadership-is-code/",
+  "/writing/2026-01-08-a-system-for-unknown-unknowns/",
+  "/writing/2025-12-18-ai-is-helping-us/",
+  "/writing/2025-12-11-the-million-dollar-question-no-one/",
+  "/writing/2025-12-08-the-4-question-morning-operating/",
+  "/writing/2025-12-04-stop-some-projects-eat-some-rice/",
+  "/writing/2025-12-01-my-10-operational-rules-to-conquer/",
 ];
 
 function canonicalPath(pathname) {

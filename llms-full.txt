@@ -19,6 +19,7 @@
 - Estimating guide, Map the handoff, not the tool (anonymized example, sample data, no reported hours saved): https://christopherdlynn.com/systems/map-the-handoff/
 - The Systems Dad (Mission & Household): https://christopherdlynn.com/dads/
 - About: https://christopherdlynn.com/about/
+- Writing (essays on leadership, focus, and operating rules): https://christopherdlynn.com/writing/
 - For AI Agents: https://christopherdlynn.com/for-ai/
 
 ## Business Offerings (Christopher Lynn Systems)
