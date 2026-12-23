@@ -46,6 +46,11 @@ if (checkup.includes("$250 Strategy Session")) {
 
 mustExist("index.html", "index.html must exist at the repository root");
 mustExist("systems/index.html", "/systems/ must exist");
+if (/"telephone"\s*:/.test(systems) && !systems.includes('href="tel:')) {
+  errors.push(
+    "/systems/ JSON-LD must not declare a telephone without a visible tel: link (CLS is appointment-only)",
+  );
+}
 mustExist("systems/booking/index.html", "/systems/booking/ must exist");
 mustExist("systems/referral/index.html", "/systems/referral/ must exist");
 mustExist("systems/coaches/index.html", "/systems/coaches/ must exist");
