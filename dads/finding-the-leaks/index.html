@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Finding the Leaks: The "Ugh" Audit | The Systems Dad</title>
+    <meta
+      name="description"
+      content="Run a 10-minute end-of-day audit to split work brain from house chaos. Use a calm 2-minute AI dump to close your day without sharing private info."
+    />
+    <link rel="canonical" href="https://christopherdlynn.com/dads/finding-the-leaks/" />
+    <meta
+      name="theme-color"
+      content="#f6f3ec"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#121411"
+      media="(prefers-color-scheme: dark)"
+    />
+    <meta property="og:type" content="article" />
+    <meta property="article:published_time" content="2026-12-24" />
+    <meta property="article:modified_time" content="2026-12-24" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="Christopher D. Lynn" />
+    <meta property="og:url" content="https://christopherdlynn.com/dads/finding-the-leaks/" />
+    <meta property="og:title" content="Finding the Leaks: The &quot;Ugh&quot; Audit | The Systems Dad" />
+    <meta
+      property="og:description"
+      content="Run a 10-minute end-of-day audit to split work brain from house chaos. Use a calm 2-minute AI dump to close your day without sharing private info."
+    />
+    <meta
+      property="og:image"
+      content="https://christopherdlynn.com/images/christopher-lynn-share.jpg"
+    />
+    <meta
+      property="og:image:alt"
+      content="Head-and-shoulders portrait of Christopher D. Lynn, smiling, with a grey beard, glasses, a dark jacket, and a blue collared shirt"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Finding the Leaks: The &quot;Ugh&quot; Audit | The Systems Dad" />
+    <meta
+      name="twitter:description"
+      content="Run a 10-minute end-of-day audit to split work brain from house chaos. Use a calm 2-minute AI dump to close your day without sharing private info."
+    />
+    <meta
+      name="twitter:image"
+      content="https://christopherdlynn.com/images/christopher-lynn-share.jpg"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="Head-and-shoulders portrait of Christopher D. Lynn, smiling, with a grey beard, glasses, a dark jacket, and a blue collared shirt"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Finding the Leaks: The \"Ugh\" Audit | The Systems Dad",
+        "name": "Finding the Leaks: The \"Ugh\" Audit | The Systems Dad",
+        "url": "https://christopherdlynn.com/dads/finding-the-leaks/",
+        "description": "Run a 10-minute end-of-day audit to split work brain from house chaos. Use a calm 2-minute AI dump to close your day without sharing private info.",
+        "datePublished": "2026-12-24",
+        "dateModified": "2026-12-24",
+        "author": {
+          "@type": "Person",
+          "name": "Christopher D. Lynn",
+          "jobTitle": "Senior Program Manager",
+          "url": "https://christopherdlynn.com/about/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "The Systems Dad",
+          "url": "https://christopherdlynn.com/dads/"
+        }
+      }
+    </script>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="/fonts/geist-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/libre-baskerville-latin-400.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/libre-baskerville-latin-700.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <style>
+      :root{--font-heading:"Libre Baskerville",Georgia,"Times New Roman",serif;--font-body:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;--font-mono:"Geist Mono",ui-monospace,"Cascadia Code",Menlo,Consolas,monospace;--content-max:45rem;--page-gutter:1.25rem;--section-gap:5rem;--space-xs:.25rem;--space-sm:.5rem;--space-md:1rem;--space-lg:1.5rem;--space-xl:2.5rem;--path-border-width:4px}
+      @font-face{font-family:"Geist";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/geist-latin.woff2") format("woff2")}
+      @font-face{font-family:"Geist";font-style:normal;font-weight:500;font-display:swap;src:url("/fonts/geist-latin.woff2") format("woff2")}
+      @font-face{font-family:"Libre Baskerville";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/libre-baskerville-latin-400.woff2") format("woff2")}
+      @font-face{font-family:"Libre Baskerville";font-style:normal;font-weight:700;font-display:swap;src:url("/fonts/libre-baskerville-latin-700.woff2") format("woff2")}
+      @media(max-width:767px){:root{--section-gap:3rem;--page-gutter:1rem}}
+      :root,[data-theme="light"]{color-scheme:light;--background:#f6f3ec;--surface:#efebe2;--surface-elevated:#fffdf8;--text-primary:#1b1a17;--text-secondary:#5a564c;--border:#d8d2c4;--border-focus:#2f4f3e;--accent-primary:#2f4f3e;--accent-secondary:#a67c2d;--on-accent:#f6f3ec}
+      [data-theme="dark"]{color-scheme:dark;--background:#121411;--surface:#1c1f1a;--surface-elevated:#262a24;--text-primary:#f1ece3;--text-secondary:#b7b2a6;--border:#3a3e36;--border-focus:#a8c4b0;--accent-primary:#a8c4b0;--accent-secondary:#c9a24a;--on-accent:#121411}
+      *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+      html{height:100%;scrollbar-gutter:stable}
+      body{min-height:100%;display:flex;flex-direction:column;background:var(--background);color:var(--text-primary);font-family:var(--font-body);font-size:1.125rem;line-height:1.7;-webkit-font-smoothing:antialiased}
+      h1,h2,h3{font-family:var(--font-heading);font-weight:700;color:var(--text-primary);line-height:1.25;letter-spacing:-.015em}
+      h1{font-size:clamp(2rem,4vw,2.75rem)}h2{font-size:clamp(1.5rem,2.5vw,1.875rem)}
+      p{color:var(--text-secondary);max-width:65ch}p+p{margin-top:var(--space-md)}
+      img{max-width:100%;height:auto}
+      .site{min-height:100%;display:flex;flex-direction:column;flex:1;min-width:0}
+      .skip-link{position:absolute;left:var(--page-gutter);top:var(--space-sm);transform:translateY(-200%)}
+      .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+      .site-header{display:grid;grid-template-columns:1fr auto;grid-template-areas:"name toggle" "nav nav";align-items:center;column-gap:var(--space-md);row-gap:var(--space-sm);width:min(var(--content-max),calc(100% - 2 * var(--page-gutter)));margin-inline:auto;padding-block:var(--space-lg);min-width:0}
+      .site-name{grid-area:name;min-height:44px;display:inline-grid;align-items:center;text-decoration:none;color:var(--text-primary)}
+      .site-wordmark{grid-area:1/1;display:block;height:3.25rem;width:auto;max-width:min(19rem,100%);object-fit:contain;object-position:left center}
+      .site-wordmark-dark,[data-theme="dark"] .site-wordmark-light{visibility:hidden}
+      [data-theme="dark"] .site-wordmark-dark{visibility:visible}
+      .site-nav{grid-area:nav}.site-nav ul{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-sm) var(--space-md)}
+      .theme-toggle,.site-nav-toggle{grid-area:toggle;justify-self:end;display:inline-grid;place-items:center;background:var(--surface);color:var(--text-primary);border:1px solid var(--border);border-radius:4px;min-height:44px;min-width:44px}
+      .site-nav-toggle{grid-area:menu;display:none}
+      .theme-toggle-icon,.site-nav-toggle-icon{grid-area:1/1;display:block;width:1.25rem;height:1.25rem}
+      .theme-toggle-icon svg,.site-nav-toggle-icon svg{display:block;width:100%;height:100%}
+      .theme-toggle-icon[data-for="dark"],[data-theme="dark"] .theme-toggle-icon[data-for="light"],.site-nav-toggle-icon[data-icon="close"]{visibility:hidden}
+      [data-theme="dark"] .theme-toggle-icon[data-for="dark"]{visibility:visible}
+      @media(max-width:799px){.js .site-header{grid-template-columns:1fr auto auto;grid-template-areas:"name toggle menu"}.js .site-nav-toggle{display:inline-grid}.js .site-nav{display:none}.js .site-nav.is-open{display:block}}
+      .site-main{flex:1;width:min(var(--content-max),calc(100% - 2 * var(--page-gutter)));margin-inline:auto;padding-bottom:var(--section-gap);min-width:0}
+      .section+.section{margin-top:var(--section-gap)}.text-block{width:100%;max-width:var(--content-max)}
+      .portrait{width:min(15rem,100%);aspect-ratio:1;margin:0;border-radius:50%;overflow:hidden;border:4px solid var(--surface-elevated);background:var(--background)}
+      .portrait-image{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:center 14%;border-radius:50%;transform:scale(1.04)}
+      .path-card{display:flex;flex-direction:column;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-left-width:var(--path-border-width);padding:var(--space-lg)}
+      .path-systems{border-left-color:var(--accent-primary)}.path-dads{border-left-color:var(--accent-secondary)}
+    </style>
+    <style>
+      .article-backlink{margin-bottom:var(--space-lg);font-size:.95rem}
+      .article-backlink a{color:var(--accent-primary);text-decoration:underline}
+      .hero{display:grid;grid-template-columns:1fr;gap:var(--space-lg);padding:var(--space-lg) 0;border-bottom:1px solid var(--border);margin-bottom:var(--space-xl)}
+      @media(min-width:640px){.hero{grid-template-columns:1fr auto;align-items:end}}
+      .hero-copy .deck{margin-top:var(--space-sm);font-size:1.15rem;color:var(--text-secondary)}
+      .hero-stat{border-left:4px solid var(--accent-secondary);padding:var(--space-sm) var(--space-md);background:var(--surface)}
+      .emphasis-num{display:block;font-family:var(--font-heading);font-size:2.25rem;font-weight:700;color:var(--text-primary);line-height:1.1}
+      .emphasis-cap{margin-top:var(--space-xs);font-size:.9rem;color:var(--text-secondary);max-width:18ch}
+      .sec{margin-top:var(--space-xl)}
+      .sec-split{display:grid;gap:var(--space-md)}
+      @media(min-width:700px){.sec-split{grid-template-columns:13rem 1fr;gap:var(--space-lg);align-items:start}}
+      .split-head h2{font-size:1.35rem}
+      .split-body{min-width:0}
+      .col-full{width:100%}
+      .measure{max-width:65ch}
+      .audit-grid{display:grid;gap:var(--space-lg);margin-top:var(--space-lg)}
+      @media(min-width:640px){.audit-grid{grid-template-columns:1fr 1fr}}
+      .audit-col{background:var(--surface);border:1px solid var(--border);border-top:4px solid var(--accent-primary);padding:var(--space-lg)}
+      .accent-top{border-top-color:var(--accent-secondary)}
+      .audit-col h3{margin-bottom:var(--space-sm);font-size:1.25rem}
+      .audit-list{margin-top:var(--space-md);padding-left:1.25rem;color:var(--text-secondary)}
+      .audit-list li+li{margin-top:var(--space-sm)}
+      .fig-title{font-family:var(--font-heading);font-weight:700;font-size:1.05rem;color:var(--text-primary);margin-bottom:var(--space-sm)}
+      .flow-diagram{display:block;width:100%;height:auto;background:var(--surface-elevated);border:1px solid var(--border);padding:var(--space-sm)}
+      .node-group{cursor:default}
+      [data-theme="dark"] .flow-diagram{background:#f6f3ec;border-color:var(--border)}
+      figcaption{margin-top:var(--space-sm);font-size:.92rem;color:var(--text-secondary)}
+      .table-wrap{margin-top:var(--space-md);overflow-x:auto;border:1px solid var(--border);background:var(--surface-elevated)}
+      .table-wrap table{width:100%;border-collapse:collapse;font-size:.98rem;text-align:left}
+      .table-wrap th,.table-wrap td{padding:var(--space-sm) var(--space-md);border-bottom:1px solid var(--border);color:var(--text-primary)}
+      .table-wrap thead th{background:var(--surface);font-family:var(--font-heading);font-size:.95rem}
+      .table-wrap tbody tr:last-child td{border-bottom:0}
+      .prompt-band{margin-top:var(--space-xl);padding:var(--space-lg);background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent-secondary)}
+      .band-intro{margin-top:var(--space-sm)}
+      .prompt-text{margin-top:var(--space-md);padding:var(--space-md);background:var(--surface-elevated);border:1px solid var(--border);color:var(--text-primary);font-family:var(--font-mono);font-size:.92rem;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+      .prompt-note{margin-top:var(--space-sm);font-size:.92rem;color:var(--text-secondary)}
+      .pull-quote{margin-top:var(--space-xl);padding:var(--space-lg);border-left:4px solid var(--accent-primary);background:var(--surface)}
+      .pull-quote blockquote{font-family:var(--font-heading);font-size:clamp(1.35rem,3vw,1.75rem);font-weight:700;color:var(--text-primary);margin-bottom:var(--space-sm)}
+      .steps-list{margin-top:var(--space-md);padding-left:1.35rem;color:var(--text-secondary)}
+      .steps-list li+li{margin-top:var(--space-sm)}
+      .links-row{display:grid;gap:var(--space-md);margin-top:var(--space-md)}
+      @media(min-width:640px){.links-row{grid-template-columns:repeat(3,1fr)}}
+      .link-item{display:flex;flex-direction:column;gap:var(--space-xs);padding:var(--space-md);background:var(--surface);border:1px solid var(--border)}
+      .link-item h3{font-size:1.1rem}
+      .link-item p{font-size:.95rem;flex:1}
+      .link-item a{margin-top:var(--space-xs);color:var(--accent-primary);text-decoration:underline;font-weight:500}
+    </style>
+    <link
+      rel="stylesheet"
+      href="/css/styles.css?v=20261223a"
+      media="print"
+      onload="this.onload=null;this.media='all'"
+    />
+    <noscript><link rel="stylesheet" href="/css/styles.css?v=20261223a" /></noscript>
+    <script>
+      (function () {
+        document.documentElement.classList.add("js");
+        try {
+          var t = localStorage.getItem("cdl-theme");
+          if (t === "light" || t === "dark") {
+            document.documentElement.setAttribute("data-theme", t);
+            return;
+          }
+          document.documentElement.setAttribute(
+            "data-theme",
+            window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light",
+          );
+        } catch (e) {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+      })();
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9PGS3BZNKW"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag("js", new Date());
+      gtag("config", "G-9PGS3BZNKW");
+    </script>
+  </head>
+  <body>
+    <div class="site">
+      <a class="skip-link" href="#main">Skip to content</a>
+      <header class="site-header">
+        <a class="site-name" href="/" aria-label="Christopher D. Lynn">
+          <span class="sr-only">Christopher D. Lynn</span>
+          <img
+            class="site-wordmark site-wordmark-light"
+            src="/images/cdl-lockup-light.svg"
+            alt=""
+            width="485"
+            height="100"
+            decoding="async"
+          />
+          <img
+            class="site-wordmark site-wordmark-dark"
+            src="/images/cdl-lockup-dark.svg"
+            alt=""
+            width="485"
+            height="100"
+            decoding="async"
+          />
+        </a>
+        <nav class="site-nav" id="primary-nav" aria-label="Primary">
+          <ul>
+            <li><a class="site-nav-link" href="/systems/">Work</a></li>
+            <li>
+              <a
+                class="site-nav-link is-active"
+                href="/dads/"
+                aria-current="page"
+                >Home</a
+              >
+            </li>
+            <li><a class="site-nav-link" href="/about/">About</a></li>
+          </ul>
+        </nav>
+        <button
+          type="button"
+          class="theme-toggle"
+          aria-pressed="false"
+          aria-label="Switch to dark theme"
+        >
+          <span
+            class="theme-toggle-icon"
+            data-for="light"
+            data-icon="moon"
+            aria-hidden="true"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+          </span>
+          <span
+            class="theme-toggle-icon"
+            data-for="dark"
+            data-icon="sun"
+            aria-hidden="true"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+              />
+            </svg>
+          </span>
+        </button>
+        <button
+          type="button"
+          class="site-nav-toggle"
+          aria-controls="primary-nav"
+          aria-expanded="false"
+          aria-label="Open menu"
+        >
+          <span
+            class="site-nav-toggle-icon"
+            data-icon="open"
+            aria-hidden="true"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </span>
+          <span
+            class="site-nav-toggle-icon"
+            data-icon="close"
+            aria-hidden="true"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M6 6l12 12M18 6l-12 12" />
+            </svg>
+          </span>
+        </button>
+      </header>
+      <main id="main" class="site-main" tabindex="-1">
+        <p class="article-backlink"><a href="/dads/">&larr; Back to The Systems Dad</a></p>
+    <header class="hero">
+      <div class="hero-copy">
+        <h1>Finding the Leaks</h1>
+        <p class="deck">Run a ten-minute "Ugh" Audit before dinner so work stays at your desk and you actually show up at home.</p>
+      </div>
+      <div class="hero-stat">
+        <span class="emphasis-num">4:50</span>
+        <p class="emphasis-cap">Pick your cutoff clock and shut the lid when it hits.</p>
+      </div>
+    </header>
+
+    <section class="sec sec-split">
+      <div class="split-head">
+        <h2>Why you feel drained at six</h2>
+      </div>
+      <div class="split-body measure">
+        <p>You walk through the front door after a full shift, yet your head keeps replaying an unfinished email at the kitchen table. That quiet gap steals the whole evening before you even notice it happened.</p>
+        <p>You don't need another planner app on your phone right now. You need to spot where your attention leaks out between your desk and the living room so you can plug one hole at a time.</p>
+        <p>The "Ugh" Audit only takes ten quiet minutes with a blank sheet of paper. Anytime you mutter "ugh" under your breath during the day, jot that moment down right away so your real energy drains stand out in plain ink.</p>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="col-full">
+        <div class="measure">
+          <h2>Run the "Ugh" Audit in two columns</h2>
+          <p>Draw one straight line down the middle of a piece of paper so work leaks sit on the left and home leaks sit on the right. Don't judge or fix anything while you write down what bugged you today.</p>
+        </div>
+
+        <div class="audit-grid">
+          <div class="audit-col">
+            <h3>The Work Brain</h3>
+            <p>Track what follows you home after you close your laptop lid for the night. These are open loops from your job that keep buzzing in the back of your head.</p>
+            <ul class="audit-list">
+              <li>Which half-finished task did I carry past my cutoff time today?</li>
+              <li>Which Slack ping or email made my shoulders tense up right away?</li>
+              <li>Which meeting wrapped up with fuzzy next steps nobody owned?</li>
+              <li>Which small admin chore did I dodge all afternoon long?</li>
+              <li>What job detail am I afraid I'll forget before tomorrow morning?</li>
+            </ul>
+          </div>
+
+          <div class="audit-col accent-top">
+            <h3>The House Chaos</h3>
+            <p>Track what greets you the second you step through your own front door. These are daily pileups around the house that spark frustration before dinner hits the table.</p>
+            <ul class="audit-list">
+              <li>Which room felt loud or messy the minute I walked in from work?</li>
+              <li>Where did our evening bog down during dinner prep or bedtime?</li>
+              <li>Which household question got asked twice because nobody saw the plan?</li>
+              <li>Which stubborn chore sits undone every single week at your house?</li>
+              <li>When did I glance at my phone while my kids were talking to me?</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="col-full">
+        <figure>
+          <div class="fig-title">A two-minute end-of-day dump separates open loops from tonight's real priorities</div>
+          <svg class="flow-diagram" viewBox="0 0 720 380" width="100%" role="img" aria-label="Diagram showing Work Brain and House Chaos flowing through a 2-minute AI dump across a cutoff line into three actionable items and a plain parking list.">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 9 5 L 0 9 z" fill="#4A545E"/>
+              </marker>
+            </defs>
+
+            <path d="M 190 112 L 246 112 L 246 176 L 266 176" fill="none" stroke="#4A545E" stroke-width="1.5" marker-end="url(#arrow)"/>
+            <path d="M 190 268 L 246 268 L 246 204 L 266 204" fill="none" stroke="#4A545E" stroke-width="1.5" marker-end="url(#arrow)"/>
+            <line x1="428" y1="190" x2="466" y2="190" stroke="#4A545E" stroke-width="1.5" marker-end="url(#arrow)"/>
+            <line x1="484" y1="190" x2="520" y2="190" stroke="#B88A1E" stroke-width="1.8" marker-end="url(#arrow)"/>
+            <path d="M 520 190 L 502 190 L 502 276 L 520 276" fill="none" stroke="#4A545E" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+            <line x1="474" y1="42" x2="474" y2="338" stroke="#B88A1E" stroke-width="2.5" stroke-dasharray="6 5"/>
+            <text x="474" y="28" text-anchor="middle" font-family="Geist Mono, monospace" font-size="13" font-weight="500" fill="#7A5A0C">CUTOFF LINE</text>
+
+            <g class="node-group">
+              <title>Work Brain: unfinished tasks and open loops from your desk.</title>
+              <rect x="20" y="72" width="170" height="80" fill="#FFFFFF" stroke="#141B22" stroke-width="1.5"/>
+              <text x="105" y="106" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="700" fill="#141B22">Work Brain</text>
+              <text x="105" y="128" text-anchor="middle" font-family="Geist Mono, monospace" font-size="12.5" fill="#4A545E">what follows home</text>
+            </g>
+
+            <g class="node-group">
+              <title>House Chaos: messy rooms and late evening pileups.</title>
+              <rect x="20" y="228" width="170" height="80" fill="#FFFFFF" stroke="#141B22" stroke-width="1.5"/>
+              <text x="105" y="262" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="700" fill="#141B22">House Chaos</text>
+              <text x="105" y="284" text-anchor="middle" font-family="Geist Mono, monospace" font-size="12.5" fill="#4A545E">what greets you</text>
+            </g>
+
+            <g class="node-group">
+              <title>2-Min Voice Dump: speak messy thoughts once and let AI sort work from home.</title>
+              <rect x="268" y="138" width="160" height="104" fill="#141B22"/>
+              <text x="348" y="182" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="15.5" font-weight="700" fill="#F4F5F6">2-Min Dump</text>
+              <text x="348" y="206" text-anchor="middle" font-family="Geist Mono, monospace" font-size="12.5" fill="#E2BE64">sort &amp; trim</text>
+            </g>
+
+            <g class="node-group">
+              <title>3 Real Items: three small items you can actually address.</title>
+              <rect x="522" y="140" width="178" height="92" fill="#FFFFFF" stroke="#B88A1E" stroke-width="2"/>
+              <text x="611" y="180" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="15.5" font-weight="700" fill="#141B22">3 Real Items</text>
+              <text x="611" y="204" text-anchor="middle" font-family="Geist Mono, monospace" font-size="12.5" fill="#7A5A0C">pick one tonight</text>
+            </g>
+
+            <g class="node-group">
+              <title>Parking List: everything else waits until tomorrow morning.</title>
+              <rect x="522" y="248" width="178" height="68" fill="#FFFFFF" stroke="#CFD5DB" stroke-width="1.5"/>
+              <text x="611" y="278" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="700" fill="#141B22">Parking List</text>
+              <text x="611" y="298" text-anchor="middle" font-family="Geist Mono, monospace" font-size="12.5" fill="#4A545E">closed until AM</text>
+            </g>
+          </svg>
+          <figcaption>Two unfiltered lists go through a short voice dump. Once they cross your cutoff line, everything settles into one plain parking list.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="sec sec-split">
+      <div class="split-head">
+        <h2>Let AI sort your two-minute dump</h2>
+      </div>
+      <div class="split-body measure">
+        <p>Hand off the busy work. Keep the decisions. When you hit the end of a long shift, your tired brain hates sorting through raw notes, so a quick voice dump handles that mess in two minutes flat.</p>
+        <p>Open any AI assistant on your phone and talk through what annoyed you today without stopping to edit yourself. Let the tool split work leaks from home leaks and pull out 3 items you can actually address this week.</p>
+        <p>Once the sorted list pops up, copy that plain parking list onto paper or a simple note and close your laptop lid. Tomorrow's worries now sit safely on paper while you eat dinner with your family.</p>
+      </div>
+    </section>
+
+    <section class="sec sec-split">
+      <div class="split-head">
+        <h2>Keep private details out</h2>
+      </div>
+      <div class="split-body measure">
+        <p>Public AI tools can train on whatever text you paste unless you lock down your account settings. Never feed sensitive work or family info into a free chatbot, and swap real names for plain labels before you hit send.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Never paste into public AI</th>
+                <th>Safe swap to use instead</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Employer-proprietary data</td>
+                <td>Generic project type</td>
+              </tr>
+              <tr>
+                <td>Real client names</td>
+                <td>Placeholder like "Client B"</td>
+              </tr>
+              <tr>
+                <td>Financial info or account numbers</td>
+                <td>Rough category like "monthly bill"</td>
+              </tr>
+              <tr>
+                <td>Home addresses or daily routes</td>
+                <td>Plain label like "school pickup"</td>
+              </tr>
+              <tr>
+                <td>Kids' private details</td>
+                <td>Generic role like "youngest kid"</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="prompt-band">
+      <h2>One calm starter prompt</h2>
+      <p class="band-intro">Paste this prompt right before you wrap up your workday, then speak your messy two-minute brain dump below the last line. You'll get one clean sheet back in a few seconds.</p>
+      <pre class="prompt-text">I'm about to paste a messy end-of-day brain dump, so don't coach me or give me hype. Sort every item into two plain lists: Work Leaks and Home Leaks. Pull out 3 small items I can actually address this week, and drop everything else into one plain Parking List so I can close my day. Keep your tone calm and short.
+
+Here's my dump:</pre>
+      <p class="prompt-note">If you use voice dictation on your phone, scan the transcript once before you hit send so no real names or account numbers slip through.</p>
+    </section>
+
+    <section class="pull-quote">
+      <blockquote>"End on time. Show up after."</blockquote>
+      <p>Your work brain always begs for one more quick email reply after five o'clock. Draw the line anyway because your inbox waits until morning while your kids only stay this age once.</p>
+    </section>
+
+    <section class="sec sec-split">
+      <div class="split-head">
+        <h2>The Commitment</h2>
+      </div>
+      <div class="split-body measure">
+        <p>Don't try to repair the whole list tonight, since that's the fastest way good intentions fizzle out by Thursday. Pick one small fix you can actually keep and pair it with a real cutoff clock.</p>
+        <ol class="steps-list">
+          <li>Circle one leak from your sheet that bugged you more than once this week.</li>
+          <li>Write one tiny tweak to test tomorrow, like muting Slack at 4:45 or clearing the kitchen counter after breakfast.</li>
+          <li>Pick a hard cutoff time for your workday and write it somewhere you'll see every afternoon.</li>
+          <li>Close the laptop lid when that clock hits and walk into the other room without your phone in your pocket.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="col-full">
+        <h2>Read the rest of the guide set</h2>
+        <p class="measure">Each guide stands on its own, so grab whichever headache hits loudest at your house right now.</p>
+        <div class="links-row">
+          <div class="link-item">
+            <h3>Talking Better</h3>
+            <p>Live and ready to read. Turn quick household check-ins into calmer evenings without long family meetings.</p>
+            <a href="https://christopherdlynn.com/dads/talking-better/">Read Talking Better</a>
+          </div>
+          <div class="link-item">
+            <h3>The Family Dashboard</h3>
+            <p>Live and ready to read. Put schedules and chores on one shared board so nobody carries the whole plan alone.</p>
+            <a href="https://christopherdlynn.com/dads/family-dashboard/">Read The Family Dashboard</a>
+          </div>
+          <div class="link-item">
+            <h3>More for Dads</h3>
+            <p>Browse free tools and notes built for busy fathers who want calmer nights at home.</p>
+            <a href="https://christopherdlynn.com/dads/">Visit christopherdlynn.com/dads/</a>
+          </div>
+        </div>
+      </div>
+    </section>
+      </main>
+      <footer class="site-footer">
+        <p>© 2026 Christopher D. Lynn · <a href="/for-ai/">For AI</a></p>
+        <div class="footer-social" aria-label="Social links">
+          <a href="https://x.com/TheSystemsDad" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="X (Twitter)">
+            <svg role="img" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
+            <span class="sr-only">X (Twitter)</span>
+          </a>
+          <a href="https://www.linkedin.com/in/ChristopherDLynn" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="LinkedIn">
+            <svg role="img" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            <span class="sr-only">LinkedIn</span>
+          </a>
+          <a href="https://www.instagram.com/thesystemsdad" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Instagram">
+            <svg role="img" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            <span class="sr-only">Instagram</span>
+          </a>
+          <a href="https://www.youtube.com/@thesystemsdad" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="YouTube">
+            <svg role="img" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            <span class="sr-only">YouTube</span>
+          </a>
+          <a href="https://thesystemsdad.substack.com" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Substack">
+            <svg role="img" viewBox="0 0 24 24" aria-hidden="true"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg>
+            <span class="sr-only">Substack</span>
+          </a>
+        </div>
+      </footer>
+    </div>
+    <script src="/js/theme.js" defer></script>
+    <script src="/js/nav.js" defer></script>
+  </body>
+</html>
