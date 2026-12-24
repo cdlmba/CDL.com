@@ -51,6 +51,53 @@ if (/"telephone"\s*:/.test(systems) && !systems.includes('href="tel:')) {
     "/systems/ JSON-LD must not declare a telephone without a visible tel: link (CLS is appointment-only)",
   );
 }
+mustInclude(
+  systems,
+  '"sameAs": [',
+  "/systems/ ProfessionalService JSON-LD must include a sameAs array",
+);
+for (const profileUrl of [
+  "https://www.google.com/maps?cid=5946536188138636051",
+  "https://www.linkedin.com/company/christopher-lynn-systems-llc",
+  "https://www.bbb.org/us/mo/springfield/profile/artificial-intelligence/christopher-lynn-systems-llc-0734-1000055682",
+  "https://www.alignable.com/springfield-mo/christopher-lynn-systems-llc",
+]) {
+  mustInclude(
+    systems,
+    profileUrl,
+    `/systems/ JSON-LD sameAs must include ${profileUrl}`,
+  );
+}
+mustInclude(
+  systems,
+  '"openingHoursSpecification": [',
+  "/systems/ ProfessionalService JSON-LD must include openingHoursSpecification",
+);
+mustInclude(
+  systems,
+  '"opens": "17:00"',
+  "/systems/ JSON-LD weekday hours must open at 17:00",
+);
+mustInclude(
+  systems,
+  '"closes": "21:30"',
+  "/systems/ JSON-LD weekday hours must close at 21:30",
+);
+mustInclude(
+  systems,
+  '"dayOfWeek": "Saturday"',
+  "/systems/ JSON-LD must include Saturday hours",
+);
+mustInclude(
+  systems,
+  '"opens": "09:00"',
+  "/systems/ JSON-LD Saturday hours must open at 09:00",
+);
+mustInclude(
+  systems,
+  '"closes": "17:00"',
+  "/systems/ JSON-LD Saturday hours must close at 17:00",
+);
 mustExist("systems/booking/index.html", "/systems/booking/ must exist");
 mustExist("systems/referral/index.html", "/systems/referral/ must exist");
 mustExist("systems/coaches/index.html", "/systems/coaches/ must exist");
