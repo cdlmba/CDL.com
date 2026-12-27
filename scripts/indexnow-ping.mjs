@@ -4,7 +4,10 @@ import { fileURLToPath } from "node:url";
 
 const HOST = "christopherdlynn.com";
 const ORIGIN = `https://${HOST}`;
-const INDEXNOW_ENDPOINT = "https://api.indexnow.org/indexnow";
+const INDEXNOW_ENDPOINTS = [
+  "https://api.indexnow.org/indexnow",
+  "https://www.bing.com/indexnow",
+];
 const KEY_FILE_PATTERN = /^([0-9a-f]{32})\.txt$/;
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -80,18 +83,30 @@ async function main() {
     return;
   }
 
-  const res = await fetch(INDEXNOW_ENDPOINT, {
-    method: "POST",
-    headers: { "Content-Type": "application/json; charset=utf-8" },
-    body: JSON.stringify(payload),
-  });
+  const networkErrors = [];
+  for (const endpoint of INDEXNOW_ENDPOINTS) {
+    let res;
+    try {
+      res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json; charset=utf-8" },
+        body: JSON.stringify(payload),
+      });
+    } catch (err) {
+      networkErrors.push(`${endpoint}: ${err?.message || String(err)}`);
+      continue;
+    }
 
-  if (res.status !== 200 && res.status !== 202) {
-    const body = await res.text().catch(() => "");
-    fail(`IndexNow returned HTTP ${res.status}${body ? `: ${body}` : ""}`);
+    if (res.status !== 200 && res.status !== 202) {
+      const body = await res.text().catch(() => "");
+      fail(`${endpoint} returned HTTP ${res.status}${body ? `: ${body}` : ""}`);
+    }
+
+    console.log(`indexnow: submitted ${urlList.length} URL(s) to ${endpoint} -> HTTP ${res.status}`);
+    return;
   }
 
-  console.log(`indexnow: submitted ${urlList.length} URL(s) -> HTTP ${res.status}`);
+  fail(`all IndexNow endpoints failed (${networkErrors.join("; ")})`);
 }
 
 main().catch((err) => fail(err?.message || String(err)));
