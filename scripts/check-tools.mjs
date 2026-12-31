@@ -69,6 +69,15 @@ if (!page.includes("https://buy.stripe.com/3cIbJ12kC92m5hM88wdnW0p")) {
 if (!page.includes("Get the Worksheet - $19")) {
   errors.push("tools/index.html must show $19 on the Audit Worksheet CTA button");
 }
+if (!page.includes("936 Saturdays - Q1 Family Rhythm Planner")) {
+  errors.push("tools/index.html must include 936 Saturdays - Q1 Family Rhythm Planner card");
+}
+if (!page.includes("https://buy.stripe.com/8x28wP2kCbau11w74sdnW0q")) {
+  errors.push("tools/index.html must link to the live 936 Saturdays Planner Stripe Payment Link");
+}
+if (!page.includes("Get the Planner - $12")) {
+  errors.push("tools/index.html must show $12 on the 936 Saturdays Planner CTA button");
+}
 
 if (!sitemap.includes("https://christopherdlynn.com/tools/")) {
   errors.push("sitemap.xml must list https://christopherdlynn.com/tools/");
