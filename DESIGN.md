@@ -128,9 +128,12 @@ All fonts are self-hosted in `/fonts/` (`font-display: swap`) — never load `fo
 ## Layout & Spacing
 
 - **Primary text blocks:** `--content-max: 45rem` (`720px` at 16px root)
+- **Wide multi-column bands:** `--layout-max: 62rem` (`992px` at 16px root) via `.wide-block`
 - **Section rhythm:** `--section-gap: 5rem` (`80px` desktop, `3rem` / `48px` below `768px`)
 - **Page gutter:** `--page-gutter: 1.25rem` (`20px` desktop, `1rem` / `16px` below `768px`)
-- **Path accent border:** `--path-border-width: 4px` left border on path cards and callouts (`--accent-primary` for `/systems`, `--accent-secondary` for `/dads`)
+- **Path accent border:** `--path-border-width: 4px` left border reserved for true path-accent cards and callouts (`--accent-primary` for `/systems`, `--accent-secondary` for `/dads`, plus `.pull-quote` and checkup capture/result)
+- **Body ink:** Base `<p>` uses `--text-primary` for high readability; reserve `--text-secondary` for captions, metadata, and secondary labels (never `--text-muted` for text)
+- **Reusable primitives:** `.systems-hero`, `.decision-card`, `.step-strip`, `.split-grid`, `.offer-featured`, `.offer-grid`, `.offer-secondary`, `.proof-strip`, `.faq-list` (`<details class="faq-item">`), `.index-list` (full-row clickable links), 2×2 `.method-grid`, `.close-band`, and `.partner-strip`
 - **Focus ring:** `--focus-ring-width: 2px` solid `--border-focus` on `:focus-visible`
 
 ## Components & Invariants

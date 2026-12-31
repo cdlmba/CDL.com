@@ -330,7 +330,7 @@
       crossorigin
     />
     <style>
-      :root{--font-heading:"Libre Baskerville",Georgia,"Times New Roman",serif;--font-body:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;--font-mono:"Geist Mono",ui-monospace,"Cascadia Code",Menlo,Consolas,monospace;--content-max:45rem;--page-gutter:1.25rem;--section-gap:5rem;--space-xs:.25rem;--space-sm:.5rem;--space-md:1rem;--space-lg:1.5rem;--space-xl:2.5rem;--path-border-width:4px}
+      :root{--font-heading:"Libre Baskerville",Georgia,"Times New Roman",serif;--font-body:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;--font-mono:"Geist Mono",ui-monospace,"Cascadia Code",Menlo,Consolas,monospace;--content-max:45rem;--layout-max:62rem;--page-gutter:1.25rem;--section-gap:5rem;--space-xs:.25rem;--space-sm:.5rem;--space-md:1rem;--space-lg:1.5rem;--space-xl:2.5rem;--path-border-width:4px}
       @font-face{font-family:"Geist";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/geist-latin.woff2") format("woff2")}
       @font-face{font-family:"Geist";font-style:normal;font-weight:500;font-display:swap;src:url("/fonts/geist-latin.woff2") format("woff2")}
       @font-face{font-family:"Libre Baskerville";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/libre-baskerville-latin-400.woff2") format("woff2")}
@@ -343,12 +343,12 @@
       body{min-height:100%;display:flex;flex-direction:column;background:var(--background);color:var(--text-primary);font-family:var(--font-body);font-size:1.125rem;line-height:1.7;-webkit-font-smoothing:antialiased}
       h1,h2,h3{font-family:var(--font-heading);font-weight:700;color:var(--text-primary);line-height:1.25;letter-spacing:-.015em}
       h1{font-size:clamp(2rem,4vw,2.75rem)}h2{font-size:clamp(1.5rem,2.5vw,1.875rem)}
-      p{color:var(--text-secondary);max-width:65ch}p+p{margin-top:var(--space-md)}
+      p{color:var(--text-primary);max-width:65ch}p+p{margin-top:var(--space-md)}
       img{max-width:100%;height:auto}
       .site{min-height:100%;display:flex;flex-direction:column;flex:1;min-width:0}
       .skip-link{position:absolute;left:var(--page-gutter);top:var(--space-sm);transform:translateY(-200%)}
       .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-      .site-header{display:grid;grid-template-columns:1fr auto;grid-template-areas:"name toggle" "nav nav";align-items:center;column-gap:var(--space-md);row-gap:var(--space-sm);width:min(var(--content-max),calc(100% - 2 * var(--page-gutter)));margin-inline:auto;padding-block:var(--space-lg);min-width:0}
+      .site-header{display:grid;grid-template-columns:1fr auto;grid-template-areas:"name toggle" "nav nav";align-items:center;column-gap:var(--space-md);row-gap:var(--space-sm);width:min(var(--layout-max),calc(100% - 2 * var(--page-gutter)));margin-inline:auto;padding-block:var(--space-lg);min-width:0}
       .site-name{grid-area:name;min-height:44px;display:inline-grid;align-items:center;text-decoration:none;color:var(--text-primary)}
       .site-wordmark{grid-area:1/1;display:block;height:3.25rem;width:auto;max-width:min(19rem,100%);object-fit:contain;object-position:left center}
       .site-wordmark-dark,[data-theme="dark"] .site-wordmark-light{visibility:hidden}
@@ -361,7 +361,7 @@
       .theme-toggle-icon[data-for="dark"],[data-theme="dark"] .theme-toggle-icon[data-for="light"],.site-nav-toggle-icon[data-icon="close"]{visibility:hidden}
       [data-theme="dark"] .theme-toggle-icon[data-for="dark"]{visibility:visible}
       @media(max-width:799px){.js .site-header{grid-template-columns:1fr auto auto;grid-template-areas:"name toggle menu"}.js .site-nav-toggle{display:inline-grid}.js .site-nav{display:none}.js .site-nav.is-open{display:block}}
-      .site-main{flex:1;width:min(var(--content-max),calc(100% - 2 * var(--page-gutter)));margin-inline:auto;padding-bottom:var(--section-gap);min-width:0}
+      .site-main{flex:1;width:min(var(--layout-max),calc(100% - 2 * var(--page-gutter)));margin-inline:auto;padding-bottom:var(--section-gap);min-width:0}
       .section+.section{margin-top:var(--section-gap)}.text-block{width:100%;max-width:var(--content-max)}
       .portrait{width:min(15rem,100%);aspect-ratio:1;margin:0;border-radius:50%;overflow:hidden;border:4px solid var(--surface-elevated);background:var(--background)}
       .portrait-image{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:center 14%;border-radius:50%;transform:scale(1.04)}
@@ -370,11 +370,11 @@
     </style>
     <link
       rel="stylesheet"
-      href="/css/styles.css?v=20261223a"
+      href="/css/styles.css?v=20261231a"
       media="print"
       onload="this.onload=null;this.media='all'"
     />
-    <noscript><link rel="stylesheet" href="/css/styles.css?v=20261223a" /></noscript>
+    <noscript><link rel="stylesheet" href="/css/styles.css?v=20261231a" /></noscript>
     <script>
       (function () {
         document.documentElement.classList.add("js");
@@ -526,104 +526,94 @@
         </button>
       </header>
             <main id="main" class="site-main" tabindex="-1">
-        <section class="section text-block">
+        <!-- Band 1: Above-the-fold hero + Before/After decision card -->
+        <section class="section wide-block systems-hero">
           <div class="path-card path-systems">
             <h1>Get quotes out faster. Get your evenings back.</h1>
-            <div>
-              <p class="lead">
-                <strong>Practical workflow help for owners of 5- to 20-person service and trade shops in Southwest Missouri.</strong>
-              </p>
-              <p>
-                Whether you run a contracting crew, a trade shop, or a local service business, you shouldn't still be juggling owner, dispatcher, and text responder at 9:00 p.m. You already put in a full week. You don't need to spend your evening chasing job photos, stalled quotes, and missed calls across three apps.
-              </p>
-              <p>
-                I've spent more than 15 years in banking and software delivery, where someone has to own the next step and someone has to approve the work. Now I help service and trade shops around Springfield and Southwest Missouri clean up how jobs move.</p>
-              <p>
-                We start with the handoffs. Then, if it makes sense, we add AI to the tools your team already uses.
-              </p>
-              <p>
-                <a class="btn btn-primary" href="/systems/booking/">Book a Strategy Session</a> · $250
-              </p>
-              <p>
-                Not ready to book? Take the <a href="/systems/checkup/">two-minute Systems and AI Readiness Checkup</a>.
-              </p>
+            <p class="lead">
+              Practical workflow and AI help for owners of 5- to 20-person service and trade shops in Springfield and Southwest Missouri.
+            </p>
+            <p>
+              I’ve spent 15+ years in regulated banking and software delivery where every step needs an owner and an approval. We fix your handoffs first, then add AI to the tools your team already uses.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="/systems/booking/">Book a Strategy Session</a>
+              <a class="hero-alt-link" href="/systems/checkup/">or take the 2-minute checkup →</a>
             </div>
+            <p class="hero-meta">
+              $250 for 60 minutes. We fix one thing before we hang up, or I refund you right then.
+            </p>
+          </div>
+
+          <aside class="decision-card" aria-label="Sample estimate before and after">
+            <p class="decision-card-title">Same shop. Same tools. One owner.</p>
+            <div class="decision-row">
+              <span class="decision-label">Before</span>
+              <p>Voicemail in the office, job photos on a crew phone, quote sitting in software. Nobody owns the next step at 8:00 p.m.</p>
+            </div>
+            <div class="decision-row">
+              <span class="decision-label">After</span>
+              <p>One morning list shows every open estimate, what’s missing, and who moves it next.</p>
+              <div class="decision-meta">
+                <div><strong>Owner</strong>Estimator</div>
+                <div><strong>Missing</strong>None</div>
+                <div><strong>Job</strong>1428 Elm St</div>
+                <div><strong>Next action</strong><span class="decision-action">Send quote today</span></div>
+              </div>
+            </div>
+          </aside>
+        </section>
+
+        <!-- Band 2: Two-way contrast hook -->
+        <section class="section wide-block contrast-band" aria-labelledby="two-ways-heading">
+          <h2 id="two-ways-heading">Two ways shops try AI</h2>
+          <div class="split-grid">
+            <article class="split-card">
+              <h3>Layer it over messy handoffs</h3>
+              <p>
+                You get twice as many drafts and messages, and the same quote is still waiting on someone’s phone at 8:00 p.m.
+              </p>
+            </article>
+            <article class="split-card split-card-accent">
+              <h3>Put one owner on each job first</h3>
+              <p>
+                Every request has one name, one note on what’s missing, and one next step. Then AI clears the routine follow-ups while your team approves what goes out.
+              </p>
+            </article>
           </div>
         </section>
 
-        <section class="section text-block" aria-labelledby="cut-simplify-automate-heading">
-          <h2 id="cut-simplify-automate-heading">Cut it. Simplify it. Then automate it.</h2>
-          <p class="lead">
-            I see a lot of shops add AI before they fix the work. Now there are more drafts and more messages, and the same quote is still waiting on one person to send it.
-          </p>
-          <p>
-            Before we touch a new tool, we walk through how one job moves through your shop. We cut steps nobody needs and make sure one person owns each handoff.</p>
-          <p>
-            Then we work with the spreadsheets, email, and job trackers you already have. Before AI sees confidential client information, we agree on what it can access, who can use it, and where a person needs to review the work.</p>
-          <p>
-            AI can handle routine work. A person still approves what goes out.
-          </p>
-          <ul class="approach-list">
-            <li><strong>Cut:</strong> Drop steps and handoffs nobody needs.</li>
-            <li><strong>Simplify:</strong> Use one template, one owner, and one place to look.</li>
-            <li><strong>Automate:</strong> Let your tools handle routine follow-ups and job cards.</li>
-          </ul>
-        </section>
-
-        <section class="section text-block" aria-labelledby="fit-heading">
-          <h2 id="fit-heading">Who this fits</h2>
-          <div class="qa-list">
-            <article class="qa-item">
-              <h3>Right fit</h3>
-              <p>
-                You own a 5- to 20-person service or trade shop in Southwest Missouri: a contractor, a trade crew, or a local service business. You want a missed call, job photos, an estimate, and follow-up to move along one clear path, with handoffs your team can follow without calling you at night.
-              </p>
-            </article>
-            <article class="qa-item">
-              <h3>Not a fit</h3>
-              <p>
-                This isn't for teams looking for a flashy chatbot demo, a prompt pack, or software magic. If nobody has written down who owns the next step, that comes first. Automation comes second.
-              </p>
-            </article>
+        <!-- Band 3: Workflow showcase -->
+        <section class="section wide-block" aria-labelledby="workflow-demo-heading">
+          <div class="text-block">
+            <h2 id="workflow-demo-heading">See how one workflow runs.</h2>
           </div>
-        </section>
-
-        <section class="section text-block" aria-labelledby="workflow-demo-heading">
-          <h2 id="workflow-demo-heading">See how one workflow runs.</h2>
-          <p class="lead">
-            This sample workflow is for a small service shop. It isn't a live client setup and doesn't claim results or hours saved.
-          </p>
-          <div class="qa-list">
-            <article class="qa-item">
+          <div class="split-grid">
+            <article class="split-card">
               <h3>Where an estimate stalls</h3>
               <p>
-                A customer leaves a voicemail. The job photos are on a crew phone.</p>
-              <p>
-                The quote request is in the estimating software, but nobody owns the next step. Everything lives in a different place. At 8:00 p.m., the owner is still asking who has the photos and whether the quote went out.
+                A customer leaves a voicemail. The job photos stay on a crew phone. By 8:00 p.m., you are still texting the office to see whether the quote went out.
               </p>
             </article>
-            <article class="qa-item">
+            <article class="split-card split-card-accent">
               <h3>The first fix: one owner in one view</h3>
               <p>
-                You don’t need a new phone system or estimating software. Every open estimate needs one owner, one note about what’s missing, and one next step.</p>
-              <p>
-                If photos are missing, the office asks for them today. Once they arrive, the estimate goes straight to the estimator.</p>
-              <p>
-                A morning view shows quotes ready to send and requests waiting on photos or a call. The check is complete when every item has a named owner and a next step.
+                Keep your phone and estimating software. Every open request gets one owner, one note on what’s missing, and one next action on a morning list.
               </p>
             </article>
           </div>
+
           <figure class="handoff-diagram">
             <div class="handoff-panel handoff-panel-after">
               <p class="handoff-panel-title">One daily handoff view</p>
               <ul class="handoff-steps">
                 <li class="handoff-node">
                   <strong>Capture</strong>
-                  <span>Link call notes and job photos to one open request instead of leaving them in voicemails or on crew phones.</span>
+                  <span>Link call notes and job photos to one open request.</span>
                 </li>
                 <li class="handoff-node">
                   <strong>Show what’s missing</strong>
-                  <span>Have the office coordinator request missing photos by text today.</span>
+                  <span>Have the office ask for missing photos by text today.</span>
                 </li>
                 <li class="handoff-node">
                   <strong>Assign one owner</strong>
@@ -631,14 +621,12 @@
                 </li>
                 <li class="handoff-node">
                   <strong>Show the next action</strong>
-                  <span>Put ready quotes and waiting items side by side on one morning list.</span>
+                  <span>List ready quotes and waiting items side by side.</span>
                 </li>
               </ul>
             </div>
-            <figcaption class="prototype-caption">
-              This is a sample handoff map, not a live client setup. Your phone and estimating tools can stay where they are. Written rules make it clear who owns the next step. The sample prototype uses no client names or testimonials and makes no claim of live deployment.
-            </figcaption>
           </figure>
+
           <figure class="prototype-figure">
             <div class="prototype-frame">
               <img
@@ -648,255 +636,414 @@
                 height="760"
                 loading="lazy"
                 decoding="async"
-                alt="Anonymized estimating prototype screen using sample data. It lists three open service-shop requests in one daily view, each showing status, completeness percentage, one named owner, what is missing, and the next action."
+                alt="Sample Morning Requests board showing three open service-shop estimates in one view. The highlighted row for 1428 Elm St is assigned to the Estimator with nothing missing and the next action Send quote today."
               />
             </div>
             <figcaption class="prototype-caption">
               Sample prototype with no client names or testimonials and no claim of live deployment.
             </figcaption>
           </figure>
-          <p>
-            <a href="/systems/map-the-handoff/">Read the full estimating guide and printable handoff worksheet</a>.
-            <br />
-            <a href="/systems/ai-governance-data-boundaries-springfield-mo/">AI Governance &amp; Data Boundaries for Springfield Businesses</a>.
-            <br />
-            <a href="/systems/automate-quote-follow-ups-without-replacing-tools/">How 5–20 Person Ozarks Shops Automate Quote Follow-Ups Without Replacing Their Tools</a>.
-          </p>
         </section>
 
-        <section class="section text-block" aria-labelledby="proof-heading">
+        <!-- Band 4: 3-step method + deep-dive guides -->
+        <section class="section wide-block" aria-labelledby="cut-simplify-automate-heading">
+          <div class="text-block">
+            <h2 id="cut-simplify-automate-heading">Cut it. Simplify it. Then automate it.</h2>
+            <p class="lead">
+              Before we touch a tool, we agree on who owns each step and where a person approves what goes to a customer.
+            </p>
+          </div>
+          <ol class="step-strip">
+            <li class="step-item">
+              <h3>Cut</h3>
+              <p>Drop the steps, check-ins, and extra handoffs nobody actually needs.</p>
+            </li>
+            <li class="step-item">
+              <h3>Simplify</h3>
+              <p>Use one template, one owner, and one place to look for every open job.</p>
+            </li>
+            <li class="step-item">
+              <h3>Automate</h3>
+              <p>Let your existing email, spreadsheets, and trackers handle routine follow-ups once the rules hold.</p>
+            </li>
+          </ol>
+
+          <ul class="index-list" aria-label="Estimating and AI guides">
+            <li class="index-item">
+              <a class="index-row" href="/systems/map-the-handoff/">
+                <span class="index-row-text">
+                  <strong>Map the Handoff: Estimating Guide &amp; Worksheet</strong>
+                  <span>Step-by-step walkthrough and printable one-page worksheet for trade shops.</span>
+                </span>
+                <span class="index-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+            <li class="index-item">
+              <a class="index-row" href="/systems/ai-governance-data-boundaries-springfield-mo/">
+                <span class="index-row-text">
+                  <strong>AI Governance &amp; Data Boundaries for Springfield Businesses</strong>
+                  <span>Practical rules for keeping client, financial, and HR records safe before adding AI.</span>
+                </span>
+                <span class="index-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+            <li class="index-item">
+              <a class="index-row" href="/systems/automate-quote-follow-ups-without-replacing-tools/">
+                <span class="index-row-text">
+                  <strong>Automate Quote Follow-Ups Without Replacing Your Tools</strong>
+                  <span>How 5–20 person Ozarks shops stop dropped quotes inside email and trackers they already own.</span>
+                </span>
+                <span class="index-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Band 4: Pricing & support ladder -->
+        <section class="section wide-block" aria-labelledby="support-heading">
+          <div class="text-block">
+            <h2 id="support-heading">Choose the support that fits.</h2>
+            <p class="muted">
+              Every price is listed right here. No discovery call required just to find out what it costs.
+            </p>
+          </div>
+
+          <article class="offer-featured">
+            <div>
+              <div class="offer-header">
+                <h3>Strategy Session</h3>
+                <div class="offer-price-wrap">
+                  <span class="offer-price">$250</span>
+                  <span class="offer-term">60 minutes</span>
+                </div>
+              </div>
+              <p>
+                Live in Springfield or over video, and we fix one thing before we hang up. Bring whatever keeps following you home, and we build the fix right in your tools with a short written list of next steps within 48 hours.
+              </p>
+              <p class="muted">
+                Credits in full toward a Pilot or Systems Install. If you don’t leave with a working fix, I refund you right then.
+              </p>
+            </div>
+            <a class="btn btn-primary" href="/systems/booking/">Book a Strategy Session</a>
+          </article>
+
+          <div class="offer-grid">
+            <article class="offer-card">
+              <h3>First Workflow Pilot</h3>
+              <div class="offer-price-wrap">
+                <span class="offer-price">$2,000</span>
+                <span class="offer-term">2 weeks</span>
+              </div>
+              <p>
+                Fixes one real bottleneck like quote follow-ups, missed-call intake, or job photos tied to estimates inside your existing tools. The $250 session credits in full.
+              </p>
+            </article>
+            <article class="offer-card">
+              <h3>Systems Install</h3>
+              <div class="offer-price-wrap">
+                <span class="offer-price">from $6,000</span>
+                <span class="offer-term">4 weeks</span>
+              </div>
+              <p>
+                Built around your live schedule when intake, quoting, job tracking, and handoffs all need work. Limited to two client teams each month.
+              </p>
+            </article>
+            <article class="offer-card">
+              <h3>Monthly Systems Care</h3>
+              <div class="offer-price-wrap">
+                <span class="offer-price">$350</span>
+                <span class="offer-term">per month</span>
+              </div>
+              <p>
+                Month-to-month support after a Pilot or Install. Next-business-day fix if a built workflow breaks, small updates, and a brief monthly check-in.
+              </p>
+            </article>
+          </div>
+
+          <div class="offer-secondary">
+            <div>
+              <h3>Need a cleaner front door?</h3>
+              <p>
+                I also offer a $1,000 Launch Kit for the first two engagements: a focused website or service page wired for Google and AI search.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Band 5: Fit & Proof -->
+        <section class="section wide-block" aria-labelledby="fit-heading">
+          <h2 id="fit-heading">Who this fits</h2>
+          <div class="split-grid">
+            <article class="split-card split-card-accent">
+              <h3>Right fit</h3>
+              <p>
+                You own a 5- to 20-person service or trade shop in Southwest Missouri. You want missed calls, job photos, estimates, and follow-ups on one clear path your team can run without calling you at night.
+              </p>
+            </article>
+            <article class="split-card">
+              <h3>Not a fit</h3>
+              <p>
+                This isn’t for teams looking for a flashy chatbot demo, a prompt pack, or software magic. If nobody has written down who owns the next step, that comes first.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section wide-block" aria-labelledby="proof-heading">
           <h2 id="proof-heading">Where this work has been tested</h2>
-          <p>Each example below is labeled by context so you can tell what comes from an employer role, my own stack, or client work.</p>
-
-          <div class="qa-list">
-            <div class="qa-item">
-              <p><strong>Employer experience (regulated FinTech)</strong></p>
-              <h3>Ownership and handoffs where unreviewed changes aren't allowed</h3>
-              <p>I've spent 15+ years as a Program Manager in regulated banking and enterprise software (PMP, SAFe RTE, MBA), and I now manage people and systems. In places where unreviewed changes aren't allowed, work only moves cleanly when every handoff has a single owner. Small businesses hit the same snag when informal approvals live in chat or memory. I bring those habits down to shop size: written decision rights and human-in-the-loop review before anything goes live.</p>
+          <article class="proof-featured">
+            <p class="proof-context">Active trade-shop pilot (anonymized)</p>
+            <h3>Residential &amp; commercial painting and plaster shop</h3>
+            <div class="proof-featured-grid">
+              <div class="proof-featured-col">
+                <h4>Where work stalled</h4>
+                <p>
+                  New leads landed as bare “call me back” notes without job photos or lead sources, while phone calls and text threads stayed disconnected from estimating.
+                </p>
+              </div>
+              <div class="proof-featured-col">
+                <h4>What we built</h4>
+                <p>
+                  Upgraded the Jobber request form for finish type and photos, wired a Quo phone and SMS inbox with a spam gate so junk calls stay out of client records, and pulled Jobber, Quo, and QuickBooks into one morning view for open requests, schedule windows, and quote follow-ups.
+                </p>
+              </div>
+              <div class="proof-featured-col">
+                <h4>Human-in-the-loop rule</h4>
+                <p>
+                  Working quote and invoice follow-ups stayed untouched. The owner still prices and approves every estimate—nothing invents numbers or sends on its own.
+                </p>
+              </div>
             </div>
-
-            <div class="qa-item">
-              <p><strong>Personal workflow (live internal system)</strong></p>
-              <h3>One intake path, zero duplicate lists</h3>
-              <p>I run this same discipline inside my own live single-source operating stack. A central rules repo (<code>control-tower</code>) sets the boundaries, and a Gmail-to-CRM intake workflow (<code>CRM-Capture</code> &rarr; <code>CRM-Synced</code>) keeps follow-ups from getting buried in an inbox. Each lane stays strictly separated by tool: business work goes to Linear, family lists stay in Todoist, and volunteer boards live in Trello. Nothing sends or publishes on its own because the setup runs under a Prepare, Don't Execute posture where I give the final sign-off.</p>
-            </div>
-
-            <div class="qa-item">
-              <p><strong>Consultancy work (anonymized local audit)</strong></p>
-              <h3>Technical site, SEO, and AI-search audit for a Springfield clinic</h3>
-              <p>For a Springfield healthcare practice, I completed a website health check paired with a local SEO and AI-search readiness audit. Instead of leaving behind a slide deck, I delivered a written 1-page build handoff spec for implementation work so nothing slips between recommendations and execution. The practice stays anonymous here, and I don't publish invented traffic or revenue claims.</p>
-            </div>
-          </div>
-
-          <p>Note: Sample prototypes (like the estimating map above) stay labeled as illustrative samples. They're separate from both employer roles and active client pilots.</p>
-        </section>
-
-        <section class="section text-block" aria-labelledby="support-heading">
-          <h2 id="support-heading">Choose the support that fits.</h2>
-          <div class="qa-list">
-            <article class="qa-item">
-              <h3>Strategy Session · $250 · 60 minutes</h3>
-              <p>
-                60 minutes, live, and we fix one thing before we hang up. Bring whatever keeps following you home, like quote follow-ups, missed calls, or a messy job handoff. We build the fix right in the tools you already use.</p>
-              <p>
-                No prep needed. Within 48 hours, I send a short written list of next steps. If you choose a First Workflow Pilot or Systems Install, your full $250 session fee applies to it. If you don't leave with a working fix, I refund you right then.
-              </p>
-            </article>
-            <article class="qa-item">
-              <h3>First Workflow Pilot · $2,000 · 2 weeks</h3>
-              <p>
-                The First Workflow Pilot fixes one bottleneck in two weeks, like quote follow-ups, missed-call intake, or keeping job photos tied to the estimate.</p>
-              <p>
-                We use it on real work, not a demo. Your full $250 Strategy Session fee applies to the Pilot.
-              </p>
-              <p>
-                After two weeks, you can stop there, add Monthly Systems Care, or move into a full Systems Install. The Pilot fee doesn't apply to a Systems Install.
-              </p>
-            </article>
-            <article class="qa-item">
-              <h3>Systems Install · from $6,000 · 4 weeks</h3>
-              <p>
-                Choose a Systems Install when more than one handoff breaks down. We build around your real schedule so your office can keep running.</p>
-              <p>
-                That may include intake, quoting, a shared job tracker, written handoffs, and useful AI helpers inside the tools you already use. I take two client teams each month. If you start here, your full $250 Strategy Session fee applies to the install.
-              </p>
-            </article>
-            <article class="qa-item">
-              <h3>Monthly Systems Care · $350/month</h3>
-              <p>
-                This is month-to-month support after a Pilot or Systems Install. No long-term contract.</p>
-              <p>
-                If a workflow I built breaks, I respond by the next business day. I also make small updates as your team or tools change.</p>
-              <p>
-                We have a monthly check-in so small problems don't pile up. I price new workflows separately.
-              </p>
-            </article>
-          </div>
-          <article class="qa-item">
-            <h3>Need a cleaner front door?</h3>
-            <p>
-              Before you fix the back office, I also offer a $1,000 Launch Kit for the first two engagements while I build local examples. It's a focused website or service page that helps people find you through Google and tools like ChatGPT.
+            <p class="proof-featured-note">
+              Active pilot build. The shop stays anonymous until before-and-after numbers are locked—no invented metrics.
             </p>
           </article>
+          <div class="proof-strip">
+            <article class="proof-item">
+              <p class="proof-context">Employer experience</p>
+              <h3>Regulated banking and software delivery</h3>
+              <p>
+                15+ years leading delivery programs (PMP, SAFe RTE, MBA) where unreviewed changes aren’t allowed. I bring those habits down to shop size: one owner per handoff and human sign-off before anything goes live.
+              </p>
+            </article>
+            <article class="proof-item">
+              <p class="proof-context">Personal workflow</p>
+              <h3>One intake path, zero duplicate lists</h3>
+              <p>
+                I run the same written rules on my own week. Incoming requests land in one inbox, business and family lists stay separate, and AI drafts prep before I review it. Nothing sends on its own.
+              </p>
+            </article>
+            <article class="proof-item">
+              <p class="proof-context">Local audit</p>
+              <h3>Site and AI-search audit for a Springfield clinic</h3>
+              <p>
+                Completed a website health check, local SEO review, and AI-search readiness audit—delivered as a one-page build handoff spec instead of a slide deck. Kept anonymous with no invented metrics.
+              </p>
+            </article>
+          </div>
+          <p class="writing-link muted">
+            Want the short written version? <a href="/downloads/coordination-tax.pdf">Why Jobs Stall in Text Threads (PDF)</a>.
+          </p>
         </section>
 
+        <!-- Band 6: Collapsible FAQ -->
         <section id="faq" class="section text-block" aria-labelledby="straight-answers-heading">
           <h2 id="straight-answers-heading">Straight answers</h2>
-          <div class="qa-list">
-            <article class="qa-item">
-              <h3>What does an AI consultant in Springfield, MO cost?</h3>
-              <p>
-                The prices are on this page, so you don't need a call to find them. A Strategy Session is $250 for 60 minutes.
-              </p>
-              <p>
-                A First Workflow Pilot is $2,000 for two weeks. A Systems Install is from $6,000 for four weeks. Monthly Systems Care is $350/month after a Pilot or Install.
-              </p>
-              <p>
-                If you don't leave the Strategy Session with a working fix, I refund you right then. If you keep going, the full $250 applies to a First Workflow Pilot or Systems Install.
-              </p>
-            </article>
-            <article class="qa-item">
-              <h3>Do we need to replace our current software to use AI?</h3>
-              <p>
-                No. We add AI and automation to the tools you already pay for, like Microsoft 365, Google Workspace, QuickBooks, email, spreadsheets, and job trackers.
-              </p>
-              <p>
-                First we write down who owns each handoff. Then we automate where it saves time, so you aren't chasing people by text all day.
-              </p>
-            </article>
-            <article class="qa-item">
-              <h3>How is Christopher Lynn Systems different from a marketing agency or a national AI vendor?</h3>
-              <p>
-                You work one-on-one with me from the first session through the build. I've spent more than 15 years in banking and software delivery, where every step needs an owner and an approval.
-              </p>
-              <p>
-                I start with back-office handoffs like intake, quoting, and job tracking, and add AI only where it saves time. Prices are on this page, and there is no forced retainer.
-              </p>
-            </article>
-            <article class="qa-item">
-              <h3>Can you meet in person at our Springfield or Southwest Missouri office?</h3>
-              <p>
-                Yes. I'm based in Springfield and work on-site with service and trade shops across Greene County, Nixa, Ozark, Republic, and Branson.
-              </p>
-              <p>
-                Strategy Sessions and Systems Installs can happen right in your shop or over video.
-              </p>
-            </article>
-            <article class="qa-item">
-              <h3>How do you keep our business and client data safe when using AI?</h3>
-              <p>
-                We set the AI rules before anything gets built. AI tools run on business accounts set so your data isn't used to train public models.
-              </p>
-              <p>
-                A person approves anything before it goes to a customer. Sensitive financial, HR, and regulated records stay out of AI workflows.
-              </p>
-            </article>
-            <article class="qa-item">
-              <h3>Should we start with the $2,000 First Workflow Pilot or the Systems Install?</h3>
-              <p>
-                Start with the $250 Strategy Session so we can see where the work is getting stuck. Choose the First Workflow Pilot when one workflow needs fixing, like quote follow-ups, missed-call intake, or estimate handoffs. Choose the Systems Install, from $6,000, when intake, quoting, job tracking, and team handoffs all need work.
-              </p>
-            </article>
-            <article class="qa-item">
-              <h3>Will a Pilot or Systems Install disrupt my office or slow my team?</h3>
-              <p>
-                No. We build around your real schedule and use the tools your team already knows. We fix one handoff at a time, so your team can keep serving customers without learning a whole new set of software.
-              </p>
-            </article>
-            <article class="qa-item">
-              <h3>What happens in the Strategy Session?</h3>
-              <p>
-                No slides. No sales pitch. 60 minutes live, and we fix one thing before we hang up. We pick what costs you the most time and put one working fix in your tools. Within 48 hours, I send a short written list of next steps. If you choose a First Workflow Pilot or Systems Install, the full $250 session fee applies.
-              </p>
-            </article>
-            <article class="qa-item">
-              <h3>Do you go AI first?</h3>
-              <p>
-                No. First we cut what nobody needs. Then we simplify what’s left. AI comes last, when it can actually save time.
-              </p>
-            </article>
-            <article class="qa-item">
-              <h3>How do you use AI without creating more mess?</h3>
-              <p>
-                We start with the handoff rules. Then we use AI for repetitive follow-ups and intake updates, with a clear point where a person takes over. Your team still approves anything before it goes to a customer. Clean handoffs keep AI from making more mess.
-              </p>
-            </article>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>What does an AI consultant in Springfield, MO cost?</summary>
+              <div class="faq-body">
+                <p>
+                  A Strategy Session is $250 for 60 minutes. A First Workflow Pilot is $2,000 for two weeks. A Systems Install is from $6,000 for four weeks. Monthly Systems Care is $350/month after a Pilot or Install. If you don’t leave the Strategy Session with a working fix, I refund you right then. If you keep going, the full $250 applies to a Pilot or Install.
+                </p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>Do we need to replace our current software to use AI?</summary>
+              <div class="faq-body">
+                <p>
+                  No. We add AI and automation to the tools you already pay for, like Microsoft 365, Google Workspace, QuickBooks, email, spreadsheets, and job trackers. First we write down who owns each handoff. Then we automate where it saves time.
+                </p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>How is Christopher Lynn Systems different from a marketing agency or a national AI vendor?</summary>
+              <div class="faq-body">
+                <p>
+                  You work one-on-one with me from the first session through the build. I start with back-office handoffs like intake, quoting, and job tracking, and add AI only where it saves time. Prices are on this page, and there is no forced retainer.
+                </p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>Can you meet in person at our Springfield or Southwest Missouri office?</summary>
+              <div class="faq-body">
+                <p>
+                  Yes. I’m based in Springfield and work on-site with service and trade shops across Greene County, Nixa, Ozark, Republic, and Branson. Strategy Sessions and Systems Installs can happen right in your shop or over video.
+                </p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>How do you keep our business and client data safe when using AI?</summary>
+              <div class="faq-body">
+                <p>
+                  We set the AI rules before anything gets built. AI tools run on business accounts set so your data isn’t used to train public models. A person approves anything before it goes to a customer, and sensitive financial, HR, and regulated records stay out of AI workflows.
+                </p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>Should we start with the $2,000 First Workflow Pilot or the Systems Install?</summary>
+              <div class="faq-body">
+                <p>
+                  Start with the $250 Strategy Session so we can see where the work is getting stuck. Choose the First Workflow Pilot when one workflow needs fixing. Choose the Systems Install, from $6,000, when intake, quoting, job tracking, and team handoffs all need work.
+                </p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>Will a Pilot or Systems Install disrupt my office or slow my team?</summary>
+              <div class="faq-body">
+                <p>
+                  No. We build around your real schedule and use the tools your team already knows. We fix one handoff at a time so your team can keep serving customers without learning a whole new set of software.
+                </p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>What happens in the Strategy Session?</summary>
+              <div class="faq-body">
+                <p>
+                  No slides. No sales pitch. 60 minutes live, and we fix one thing before we hang up. Within 48 hours, I send a short written list of next steps. If you choose a First Workflow Pilot or Systems Install, the full $250 session fee applies.
+                </p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>Do you go AI first?</summary>
+              <div class="faq-body">
+                <p>
+                  No. First we cut what nobody needs. Then we simplify what’s left. AI comes last, when it can actually save time.
+                </p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>How do you use AI without creating more mess?</summary>
+              <div class="faq-body">
+                <p>
+                  We start with the handoff rules. Then we use AI for repetitive follow-ups and intake updates, with a clear point where a person takes over. Your team still approves anything before it goes to a customer.
+                </p>
+              </div>
+            </details>
           </div>
         </section>
 
-        <section class="section text-block" aria-labelledby="about-approach-heading">
-          <h2 id="about-approach-heading">About my approach</h2>
-          <p class="lead">
-            I use these same written rules in my own work before I bring them into somebody else's shop. I'm based in Springfield and work in person with service and trade shops across Greene County, Nixa, Ozark, Republic, and Branson.
-          </p>
-          <div class="proof-grid">
-            <article class="proof-card">
-              <h3>Daily operations: written rules and AI prep</h3>
-              <p>
-                I got tired of starting from scratch every morning, so I turned my written rules and voice notes into repeatable workflows.</p>
-              <p>
-                AI helps with prep, sorting, and first drafts before I sit down at my desk. I still review the work at every handoff.
-              </p>
-            </article>
-            <article class="proof-card">
-              <h3>Project delivery: shared context and status</h3>
-              <p>
-                I keep project notes, meeting transcripts, and chat threads tied to one live tracker. Decisions and status live in one place, so people don't have to hunt through messages for an update. When it makes sense, AI can pull research tasks from that tracker.
-              </p>
-            </article>
+        <!-- Essays & Self-Serve Tools -->
+        <section class="section wide-block" aria-labelledby="resources-heading">
+          <h2 id="resources-heading">Read first, or start with a self-serve tool</h2>
+          <div class="split-grid">
+            <div class="resource-col">
+              <h3>Essays on operating rules</h3>
+              <p>See how I think about handoffs, plans, and attention before we talk.</p>
+              <ul class="index-list">
+                <li class="index-item">
+                  <a class="index-row" href="/writing/2026-04-16-the-automated-governance-layer/">
+                    <span class="index-row-text">
+                      <strong>The Automated Rules Layer: Breaking the 'Status Slide' Fiction</strong>
+                      <span>Pull live delivery facts from the work instead of chasing manual status updates.</span>
+                    </span>
+                    <span class="index-arrow" aria-hidden="true">→</span>
+                  </a>
+                </li>
+                <li class="index-item">
+                  <a class="index-row" href="/writing/2026-03-12-the-lie-you-were-told-about-notifications/">
+                    <span class="index-row-text">
+                      <strong>The Lie You Were Told About Notifications</strong>
+                      <span>Why constant pings keep good teams stuck in reactive work.</span>
+                    </span>
+                    <span class="index-arrow" aria-hidden="true">→</span>
+                  </a>
+                </li>
+                <li class="index-item">
+                  <a class="index-row" href="/writing/2026-03-05-its-not-micromanaging-if-you-have/">
+                    <span class="index-row-text">
+                      <strong>It’s Not Micromanaging If You Have a Plan</strong>
+                      <span>How clear written owners remove the need to hover.</span>
+                    </span>
+                    <span class="index-arrow" aria-hidden="true">→</span>
+                  </a>
+                </li>
+              </ul>
+              <a class="resource-all-link" href="/writing/">Browse all 10 essays →</a>
+            </div>
+
+            <div class="resource-col">
+              <h3>Digital Tools &amp; Templates</h3>
+              <p>Ready-to-use spreadsheets and worksheets you can put to work today.</p>
+              <ul class="index-list">
+                <li class="index-item">
+                  <a class="index-row" href="/tools/#audit-worksheet">
+                    <span class="index-row-text">
+                      <strong>Eliminate Before Automating</strong>
+                      <span>1-page printable audit matrix to cut busywork before buying software.</span>
+                    </span>
+                    <span class="resource-meta">
+                      <span class="resource-price">$19</span>
+                      <span class="index-arrow" aria-hidden="true">→</span>
+                    </span>
+                  </a>
+                </li>
+                <li class="index-item">
+                  <a class="index-row" href="/tools/#q1-tracker">
+                    <span class="index-row-text">
+                      <strong>13-Week Q1 Income &amp; Scenario Tracker</strong>
+                      <span>Auto-indexed 13-week revenue model for Excel and Google Sheets.</span>
+                    </span>
+                    <span class="resource-meta">
+                      <span class="resource-price">$19</span>
+                      <span class="index-arrow" aria-hidden="true">→</span>
+                    </span>
+                  </a>
+                </li>
+                <li class="index-item">
+                  <a class="index-row" href="/tools/#social-diagnostic">
+                    <span class="index-row-text">
+                      <strong>The Social Strategy Diagnostic</strong>
+                      <span>15 direct questions to fix capacity and buyer bottlenecks.</span>
+                    </span>
+                    <span class="resource-meta">
+                      <span class="resource-price">$19</span>
+                      <span class="index-arrow" aria-hidden="true">→</span>
+                    </span>
+                  </a>
+                </li>
+              </ul>
+              <a class="resource-all-link" href="/tools/">See all Digital Tools &amp; Templates →</a>
+            </div>
           </div>
-          <div class="callout">
+        </section>
+
+        <!-- Band 7: One decisive close + partner/coach utility strip -->
+        <section class="section wide-block" aria-labelledby="one-on-one-heading">
+          <div class="close-band">
+            <h2 id="one-on-one-heading">One-on-one, with clear prices</h2>
             <p>
-              I lead enterprise delivery teams full time, so I keep this client roster small on purpose.
+              No 90-minute webinar, countdown timer, or forced retainer. I take two Strategy Sessions each week and two Systems Installs each month, working directly with you in Springfield or over video.
             </p>
-            <p>
-              <strong>Why Jobs Stall in Text Threads (PDF):</strong> A simple guide for 5- to 20-person shops tired of chasing updates through texts and status calls.
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="/systems/booking/">Book a Strategy Session</a>
+            </div>
+            <p class="hero-sublink">
+              Quick question first? Email <a href="mailto:chris@christopherlynnsystems.com">chris@christopherlynnsystems.com</a>.
             </p>
-            <p><a href="/downloads/coordination-tax.pdf">Read the handoff guide (PDF)</a>.</p>
           </div>
-        </section>
 
-        <section class="section text-block" aria-labelledby="start-handoff-heading">
-          <h2 id="start-handoff-heading">Start with one stuck handoff.</h2>
-          <p>
-            You don't need a tech background or a bunch of new software. We look at where work gets stuck, assign each handoff a clear owner and a written rule, and add AI only if it helps. If it can't, we leave it alone.
-          </p>
-          <p>
-            I take two Strategy Sessions each week and two Systems Installs each month. You work directly with me. I don't hand you off to someone else.
-          </p>
-          <p><strong>Strategy Session · $250</strong></p>
-          <p>
-            If you choose a First Workflow Pilot or Systems Install, the full $250 session fee applies. If you don't leave with a working fix, I'll refund you right then.
-          </p>
-          <p><a class="btn btn-primary" href="/systems/booking/">Book a Strategy Session</a></p>
-          <p>
-            Got a quick question before you book? Email me at <a href="mailto:chris@christopherlynnsystems.com">chris@christopherlynnsystems.com</a>.
-          </p>
-        </section>
-
-        <section class="section text-block" aria-labelledby="one-on-one-heading">
-          <h2 id="one-on-one-heading">One-on-one, with clear prices</h2>
-          <p>
-            No 90-minute pitch, countdown timer, or group call with strangers. It's you and me, working in the tools your team already uses. No forced retainer. We can spend an hour fixing one thing. If that's all you need, we're done.</p>
-          <p>
-            I run software delivery full time. On the side, I help shops like yours clean up the work that keeps you answering texts at night.
-          </p>
-          <p>
-            I’m in Springfield and can sit in your shop. Prices are on this page, so you don't need a call to find them.
-          </p>
-          <p>
-            Want to see how I think first? Read my <a href="/writing/">essays on leadership and operating rules</a>, or grab a ready-to-use spreadsheet on the <a href="/tools/">Digital Tools &amp; Templates</a> page.
-          </p>
-        </section>
-
-        <section class="section text-block" aria-labelledby="referrals-heading">
-          <h2 id="referrals-heading">Referring a shop owner or partnering as a coach?</h2>
-          <p>
-            Grab the one-pager that fits. One is for coaches, advisors, bookkeepers, CPAs, bankers, and insurance agents introducing a shop owner, and the other covers white-label technical builds for the clients you coach.
-          </p>
-          <div class="referral-actions">
-            <a class="btn btn-secondary" href="/systems/referral/">Referral One-Pager</a>
-            <a class="btn btn-secondary" href="/systems/coaches/">Technical Back-End for Coaches</a>
+          <div class="partner-strip">
+            <div class="partner-strip-copy">
+              <h2>Referring a shop owner or partnering as a coach?</h2>
+              <p>
+                Grab the one-pager for advisors making an introduction, or white-label builds for your coaching clients.
+              </p>
+            </div>
+            <div class="referral-actions">
+              <a class="btn btn-secondary" href="/systems/referral/">Referral One-Pager</a>
+              <a class="btn btn-secondary" href="/systems/coaches/">Technical Back-End for Coaches</a>
+            </div>
           </div>
         </section>
       </main>
