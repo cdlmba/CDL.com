@@ -32,7 +32,7 @@
       "checkout_url": "https://buy.stripe.com/aFa3cvgbsa6qdOi3SgdnW0n",
       "product_url": "https://christopherdlynn.com/tools/#q1-tracker",
       "formats": ["xlsx", "google_sheets"],
-      "audience": "Small business owners and solo operators",
+      "audience": "Overwhelmed founders, executives, and business owners",
       "summary": "Plug in your Q1 start date and take-home goal in cell B4. Auto-indexes 13 weeks and compares 60%-120% revenue scenarios. Excel (.xlsx) + Google Sheets.",
       "details": "Built for owners and solo operators who want a clear 13-week revenue plan without wrestling with a complex financial model. Enter your Q1 start date and take-home goal in cell B4, and the sheet auto-indexes all 13 weeks while comparing 60% to 120% revenue scenarios side by side. Delivered in a view-only Google Drive folder with both the Excel (.xlsx) workbook and a one-click Google Sheets copy link."
     },
@@ -46,7 +46,7 @@
       "checkout_url": "https://buy.stripe.com/6oU6oH3oGa6q6lQ1K8dnW0o",
       "product_url": "https://christopherdlynn.com/tools/#ideal-week",
       "formats": ["xlsx", "google_sheets"],
-      "audience": "Working dads and leaders",
+      "audience": "Busy executives, founders, and working dads",
       "summary": "Map your entire week around deep work, health, and family boundaries in 15 minutes. Includes a filled example (5:00 AM start, 4:50 PM shutdown) ready to customize in Excel or Google Sheets.",
       "details": "Built for working dads and leaders whose weeks get eaten by other people's calendars before Monday even starts. Map out deep work, health, and family boundaries in 15 minutes so you know what fits and what gets cut. Includes a filled-out example (5:00 AM start, 4:50 PM shutdown) ready to customize in Excel or Google Sheets."
     },
@@ -60,7 +60,7 @@
       "checkout_url": "https://buy.stripe.com/eVqcN55wO92mh0udsQdnW0h",
       "product_url": "https://christopherdlynn.com/tools/#firebreak-protocol",
       "formats": ["pdf"],
-      "audience": "Working parents and leaders who carry work stress home",
+      "audience": "Overwhelmed executives, leaders, and working parents",
       "summary": "A simple 15-minute end-of-day shutdown system to cut open loops before you walk through the front door. Includes the 4:50 PM to 5:15 PM guide and printable daily checklist.",
       "details": "Built for anyone who walks through the front door at night while their head is still stuck in work texts and unfinished tasks. This 15-minute end-of-day shutdown sequence parks open loops before you head home so work doesn't bleed into dinner. Includes the 4:50 PM to 5:15 PM transition guide and a printable daily checklist you can keep on your desk."
     },

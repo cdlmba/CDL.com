@@ -170,6 +170,20 @@ if (!ldMatch) {
   if (!faq || !Array.isArray(faq.mainEntity) || faq.mainEntity.length !== 4) {
     errors.push("tools/index.html JSON-LD must include FAQPage with 4 questions");
   }
+  const breadcrumb = graph.find((n) => n["@type"] === "BreadcrumbList");
+  if (!breadcrumb || !Array.isArray(breadcrumb.itemListElement) || breadcrumb.itemListElement.length !== 2) {
+    errors.push("tools/index.html JSON-LD must include BreadcrumbList with 2 ListItem entries");
+  }
+}
+
+if (!page.includes("Executives &amp; Founders")) {
+  errors.push("tools/index.html title must target Executives & Founders");
+}
+if (!read("about/index.html").includes('href="/tools/"')) {
+  errors.push("about/index.html must link to /tools/");
+}
+if (!read("writing/index.html").includes('href="/tools/"')) {
+  errors.push("writing/index.html must link to /tools/");
 }
 
 const llmsFull = read("llms-full.txt");

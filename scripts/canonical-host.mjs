@@ -12,7 +12,14 @@ export const DIRECTORY_PAGES = [
   "/systems/referral/",
   "/systems/coaches/",
   "/systems/map-the-handoff/",
+  "/systems/ai-governance-data-boundaries-springfield-mo/",
+  "/systems/automate-quote-follow-ups-without-replacing-tools/",
   "/dads/",
+  "/dads/finding-the-leaks/",
+  "/dads/talking-better/",
+  "/dads/family-dashboard/",
+  "/dads/morning-reset/",
+  "/dads/weekly-reset/",
   "/about/",
   "/for-ai/",
   "/tools/",
@@ -31,13 +38,14 @@ export const DIRECTORY_PAGES = [
 
 function canonicalPath(pathname) {
   if (pathname === "/index.html") return "/";
-  if (pathname.startsWith("/dads/") && pathname !== "/dads/index.html") {
-    return "/dads/";
-  }
   for (const page of DIRECTORY_PAGES) {
+    if (pathname === page) return pathname;
     if (pathname === page.slice(0, -1) || pathname === `${page}index.html`) {
       return page;
     }
+  }
+  if (pathname.startsWith("/dads/")) {
+    return "/dads/";
   }
   return pathname;
 }
