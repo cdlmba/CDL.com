@@ -21,6 +21,7 @@
 - About: https://christopherdlynn.com/about/
 - Writing (essays on leadership, focus, and operating rules): https://christopherdlynn.com/writing/
 - Digital Tools & Templates: https://christopherdlynn.com/tools/
+- Digital Tools JSON Catalog (for agents): https://christopherdlynn.com/tools/catalog.json
 - For AI Agents: https://christopherdlynn.com/for-ai/
 - Full One-Fetch Context: https://christopherdlynn.com/llms-full.txt
 
@@ -31,6 +32,16 @@
 - **Systems Install (from $6,000, 4 weeks):** For more than one broken handoff, built around the team's real schedule so the office can keep running. May include intake, quoting, a shared job tracker, written handoffs, and useful AI helpers inside existing tools. Limited to 2 client teams each month.
 - **Monthly Systems Care ($350/month, month-to-month):** Ongoing support after a Pilot or Systems Install: next-business-day break/fix on workflows built by CLS, small updates as staff or tools change, and a brief monthly check-in.
 - **Launch Kit ($1,000, first two engagements):** A focused website or service page that helps people find the business through Google and tools like ChatGPT while local examples are being built.
+
+## Digital Tools & Templates (Direct Stripe Checkout)
+All items are one-time purchases (no subscription, no account required). Checkout redirects immediately to a view-only Google Drive folder (no login wall). Machine-readable catalog: https://christopherdlynn.com/tools/catalog.json
+
+- **13-Week Q1 Income & Scenario Tracker ($19, xlsx + Google Sheets):** Plug in your Q1 start date and take-home goal in cell B4. Auto-indexes 13 weeks and compares 60%-120% revenue scenarios. Checkout: https://buy.stripe.com/aFa3cvgbsa6qdOi3SgdnW0n
+- **The Systems Dad - Ideal Week Template ($12, xlsx + Google Sheets):** Map your entire week around deep work, health, and family boundaries in 15 minutes with a filled example. Checkout: https://buy.stripe.com/6oU6oH3oGa6q6lQ1K8dnW0o
+- **The 4:50 Firebreak Protocol ($27, PDF):** 15-minute end-of-day shutdown system with the 4:50 PM to 5:15 PM guide and printable daily checklist. Checkout: https://buy.stripe.com/eVqcN55wO92mh0udsQdnW0h
+- **Eliminate Before Automating - Audit Worksheet ($19, PDF):** 1-page printable 4-step filter matrix (Eliminate, Simplify, Standardize, Automate) and cut-list summary. Checkout: https://buy.stripe.com/3cIbJ12kC92m5hM88wdnW0p
+- **936 Saturdays - Q1 Family Rhythm Planner ($12, PDF):** Map all 13 Saturdays of Q1 2027 with a 3-part weekend rule, dated Jan 2-Mar 27 tracking table, and quarterly check-in. Checkout: https://buy.stripe.com/8x28wP2kCbau11w74sdnW0q
+- **The Social Strategy Diagnostic ($19, PDF):** 15 practical questions covering capacity, raw process hooks, buyer objections, conversion paths, and fulfillment bottlenecks. Checkout: https://buy.stripe.com/6oUaEXgbsguO25A9cAdnW0r
 
 ## Household & Writing (The Systems Dad)
 - `/dads/` is strictly mission-only with nothing for sale.

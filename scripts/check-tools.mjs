@@ -101,18 +101,95 @@ for (const marker of [
   }
 }
 
-for (const url of [
+const stripeUrls = [
   "https://buy.stripe.com/aFa3cvgbsa6qdOi3SgdnW0n",
   "https://buy.stripe.com/6oU6oH3oGa6q6lQ1K8dnW0o",
   "https://buy.stripe.com/eVqcN55wO92mh0udsQdnW0h",
   "https://buy.stripe.com/3cIbJ12kC92m5hM88wdnW0p",
   "https://buy.stripe.com/8x28wP2kCbau11w74sdnW0q",
   "https://buy.stripe.com/6oUaEXgbsguO25A9cAdnW0r",
-]) {
+];
+
+for (const url of stripeUrls) {
   const count = page.split(url).length - 1;
   if (count < 3) {
     errors.push(`tools/index.html must include ${url} at least 3 times (found ${count})`);
   }
+}
+
+// AEO: JSON catalog, structured data @graph, FAQ, and agent discovery files
+const catalog = JSON.parse(read("tools/catalog.json"));
+if (!Array.isArray(catalog.products) || catalog.products.length !== 6) {
+  errors.push("tools/catalog.json must list exactly 6 products");
+} else {
+  for (const url of stripeUrls) {
+    if (!catalog.products.some((p) => p.checkout_url === url)) {
+      errors.push(`tools/catalog.json is missing checkout_url ${url}`);
+    }
+  }
+}
+
+if (!page.includes('<link rel="alternate" type="application/json" href="/tools/catalog.json"')) {
+  errors.push("tools/index.html must advertise /tools/catalog.json via link rel=alternate");
+}
+if (!page.includes('aria-label="Buy ')) {
+  errors.push('tools/index.html must include descriptive aria-label="Buy ..." on checkout links');
+}
+for (const anchor of [
+  'id="tools-faq-heading"',
+  'id="q1-tracker"',
+  'id="ideal-week"',
+  'id="firebreak-protocol"',
+  'id="audit-worksheet"',
+  'id="936-saturdays"',
+  'id="social-diagnostic"',
+]) {
+  if (!page.includes(anchor)) {
+    errors.push(`tools/index.html must include anchor ${anchor}`);
+  }
+}
+
+const ldMatch = page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+if (!ldMatch) {
+  errors.push("tools/index.html must contain a JSON-LD script block");
+} else {
+  const ld = JSON.parse(ldMatch[1]);
+  const graph = ld["@graph"] || [];
+  const collection = graph.find((n) => n["@type"] === "CollectionPage");
+  const faq = graph.find((n) => n["@type"] === "FAQPage");
+  if (!collection || collection.mainEntity?.numberOfItems !== 6) {
+    errors.push("tools/index.html JSON-LD must include CollectionPage with ItemList numberOfItems === 6");
+  } else {
+    for (const entry of collection.mainEntity.itemListElement || []) {
+      const offer = entry.item?.offers;
+      if (!offer?.checkoutPageURLTemplate || offer?.potentialAction?.["@type"] !== "BuyAction") {
+        errors.push(`tools/index.html JSON-LD offer for ${entry.item?.name} must include checkoutPageURLTemplate and BuyAction`);
+      }
+    }
+  }
+  if (!faq || !Array.isArray(faq.mainEntity) || faq.mainEntity.length !== 4) {
+    errors.push("tools/index.html JSON-LD must include FAQPage with 4 questions");
+  }
+}
+
+const llmsFull = read("llms-full.txt");
+const forAi = read("for-ai/index.html");
+const worker = read("worker.js");
+for (const [label, source] of [
+  ["llms.txt", llms],
+  ["llms-full.txt", llmsFull],
+  ["for-ai/index.html", forAi],
+]) {
+  if (!source.includes("/tools/catalog.json")) {
+    errors.push(`${label} must reference /tools/catalog.json`);
+  }
+}
+for (const url of stripeUrls) {
+  if (!llms.includes(url)) errors.push(`llms.txt must include ${url}`);
+  if (!llmsFull.includes(url)) errors.push(`llms-full.txt must include ${url}`);
+}
+if (!worker.includes("Access-Control-Allow-Origin")) {
+  errors.push("worker.js must set Access-Control-Allow-Origin on /tools/catalog.json");
 }
 
 if (!sitemap.includes("https://christopherdlynn.com/tools/")) {

@@ -23,7 +23,8 @@ function cacheControlFor(pathname, contentType) {
   if (
     contentType.includes("text/plain") ||
     contentType.includes("application/xml") ||
-    contentType.includes("text/xml")
+    contentType.includes("text/xml") ||
+    contentType.includes("application/json")
   ) {
     return "public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400";
   }
@@ -129,6 +130,16 @@ export default {
     ) {
       const headers = new Headers(response.headers);
       headers.set("X-Robots-Tag", "noindex, nofollow");
+      response = new Response(response.body, {
+        status: response.status,
+        statusText: response.statusText,
+        headers,
+      });
+    }
+
+    if (pathname === "/tools/catalog.json") {
+      const headers = new Headers(response.headers);
+      headers.set("Access-Control-Allow-Origin", "*");
       response = new Response(response.body, {
         status: response.status,
         statusText: response.statusText,

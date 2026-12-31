@@ -1,0 +1,110 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-31",
+  "catalog_url": "https://christopherdlynn.com/tools/",
+  "catalog_json_url": "https://christopherdlynn.com/tools/catalog.json",
+  "seller": {
+    "name": "Christopher D. Lynn",
+    "organization": "Christopher Lynn Systems, LLC",
+    "website": "https://christopherdlynn.com",
+    "support_email": "chris@christopherlynnsystems.com"
+  },
+  "agent_purchase_guide": {
+    "checkout_provider": "Stripe Payment Links",
+    "billing": "one_time",
+    "account_required": false,
+    "delivery": "Immediate browser redirect after payment to a view-only Google Drive folder (no login wall). Stripe also emails a receipt.",
+    "steps": [
+      "Confirm the product, price, and human's email address before paying.",
+      "Open the product's checkout_url (Stripe Payment Link).",
+      "Complete checkout using the human's email address so they receive the receipt.",
+      "Save and deliver the post-checkout Google Drive folder link to the human so they can read or copy the files immediately."
+    ]
+  },
+  "products": [
+    {
+      "sku": "q1-income-scenario-tracker",
+      "name": "13-Week Q1 Income & Scenario Tracker",
+      "brand_lane": "Christopher Lynn Systems",
+      "price_usd": 19,
+      "currency": "USD",
+      "billing": "one_time",
+      "checkout_url": "https://buy.stripe.com/aFa3cvgbsa6qdOi3SgdnW0n",
+      "product_url": "https://christopherdlynn.com/tools/#q1-tracker",
+      "formats": ["xlsx", "google_sheets"],
+      "audience": "Small business owners and solo operators",
+      "summary": "Plug in your Q1 start date and take-home goal in cell B4. Auto-indexes 13 weeks and compares 60%-120% revenue scenarios. Excel (.xlsx) + Google Sheets.",
+      "details": "Built for owners and solo operators who want a clear 13-week revenue plan without wrestling with a complex financial model. Enter your Q1 start date and take-home goal in cell B4, and the sheet auto-indexes all 13 weeks while comparing 60% to 120% revenue scenarios side by side. Delivered in a view-only Google Drive folder with both the Excel (.xlsx) workbook and a one-click Google Sheets copy link."
+    },
+    {
+      "sku": "ideal-week-template",
+      "name": "The Systems Dad - Ideal Week Template",
+      "brand_lane": "The Systems Dad",
+      "price_usd": 12,
+      "currency": "USD",
+      "billing": "one_time",
+      "checkout_url": "https://buy.stripe.com/6oU6oH3oGa6q6lQ1K8dnW0o",
+      "product_url": "https://christopherdlynn.com/tools/#ideal-week",
+      "formats": ["xlsx", "google_sheets"],
+      "audience": "Working dads and leaders",
+      "summary": "Map your entire week around deep work, health, and family boundaries in 15 minutes. Includes a filled example (5:00 AM start, 4:50 PM shutdown) ready to customize in Excel or Google Sheets.",
+      "details": "Built for working dads and leaders whose weeks get eaten by other people's calendars before Monday even starts. Map out deep work, health, and family boundaries in 15 minutes so you know what fits and what gets cut. Includes a filled-out example (5:00 AM start, 4:50 PM shutdown) ready to customize in Excel or Google Sheets."
+    },
+    {
+      "sku": "450-firebreak-protocol",
+      "name": "The 4:50 Firebreak Protocol",
+      "brand_lane": "The Systems Dad",
+      "price_usd": 27,
+      "currency": "USD",
+      "billing": "one_time",
+      "checkout_url": "https://buy.stripe.com/eVqcN55wO92mh0udsQdnW0h",
+      "product_url": "https://christopherdlynn.com/tools/#firebreak-protocol",
+      "formats": ["pdf"],
+      "audience": "Working parents and leaders who carry work stress home",
+      "summary": "A simple 15-minute end-of-day shutdown system to cut open loops before you walk through the front door. Includes the 4:50 PM to 5:15 PM guide and printable daily checklist.",
+      "details": "Built for anyone who walks through the front door at night while their head is still stuck in work texts and unfinished tasks. This 15-minute end-of-day shutdown sequence parks open loops before you head home so work doesn't bleed into dinner. Includes the 4:50 PM to 5:15 PM transition guide and a printable daily checklist you can keep on your desk."
+    },
+    {
+      "sku": "eliminate-before-automating-worksheet",
+      "name": "Eliminate Before Automating - Audit Worksheet",
+      "brand_lane": "Christopher Lynn Systems",
+      "price_usd": 19,
+      "currency": "USD",
+      "billing": "one_time",
+      "checkout_url": "https://buy.stripe.com/3cIbJ12kC92m5hM88wdnW0p",
+      "product_url": "https://christopherdlynn.com/tools/#audit-worksheet",
+      "formats": ["pdf"],
+      "audience": "Small business owners and operators",
+      "summary": "Audit any messy workflow before buying another software tool. Includes a 1-page printable 4-step filter matrix (Eliminate, Simplify, Standardize, Automate) and cut-list summary.",
+      "details": "Built for owners and operators tempted to buy another app to fix a messy process. Walk any broken workflow through a 4-step filter (Eliminate, Simplify, Standardize, Automate) so you stop automating steps nobody needed in the first place. Includes a 1-page printable matrix and a cut-list summary to strip out busywork before touching software."
+    },
+    {
+      "sku": "936-saturdays-q1-planner",
+      "name": "936 Saturdays - Q1 Family Rhythm Planner",
+      "brand_lane": "The Systems Dad",
+      "price_usd": 12,
+      "currency": "USD",
+      "billing": "one_time",
+      "checkout_url": "https://buy.stripe.com/8x28wP2kCbau11w74sdnW0q",
+      "product_url": "https://christopherdlynn.com/tools/#936-saturdays",
+      "formats": ["pdf"],
+      "audience": "Parents planning family weekends",
+      "summary": "Map out all 13 Saturdays of Q1 2027 before work and errands claim them. Includes a 3-part weekend rule, dated Jan 2-Mar 27 tracking table, and quarterly check-in.",
+      "details": "Built for parents who watch entire quarters slip past in errands, chores, and catch-up work. Plan all 13 Saturdays of Q1 2027 upfront so family time gets on the calendar before everything else claims it. Includes a 3-part weekend rule, a dated Jan 2 to Mar 27 tracking table, and a quarterly check-in."
+    },
+    {
+      "sku": "social-strategy-diagnostic",
+      "name": "The Social Strategy Diagnostic",
+      "brand_lane": "Christopher Lynn Systems",
+      "price_usd": 19,
+      "currency": "USD",
+      "billing": "one_time",
+      "checkout_url": "https://buy.stripe.com/6oUaEXgbsguO25A9cAdnW0r",
+      "product_url": "https://christopherdlynn.com/tools/#social-diagnostic",
+      "formats": ["pdf"],
+      "audience": "Founders and consultants",
+      "summary": "Audit your social strategy before wasting another hour posting. 15 practical questions covering capacity, raw process hooks, buyer objections, real conversion paths, and fulfillment bottlenecks.",
+      "details": "Built for founders and consultants posting consistently without seeing real buyer conversations come back. Work through 15 direct questions covering your real capacity, raw process hooks, buyer objections, conversion paths, and fulfillment bottlenecks. Gives you a clear audit of what's broken before you spend another hour writing content."
+    }
+  ]
+}

@@ -20,6 +20,8 @@
 - The Systems Dad (Mission & Household): https://christopherdlynn.com/dads/
 - About: https://christopherdlynn.com/about/
 - Writing (essays on leadership, focus, and operating rules): https://christopherdlynn.com/writing/
+- Digital Tools & Templates: https://christopherdlynn.com/tools/
+- Digital Tools JSON Catalog (for agents): https://christopherdlynn.com/tools/catalog.json
 - For AI Agents: https://christopherdlynn.com/for-ai/
 
 ## Business Offerings (Christopher Lynn Systems)
@@ -41,6 +43,22 @@
 - **What happens in the Strategy Session?** No slides. No sales pitch. 60 minutes live, and we fix one thing before we hang up. We pick what costs you the most time and put one working fix in your tools. Within 48 hours, I send a short written list of next steps. If you choose a First Workflow Pilot or Systems Install, the full $250 session fee applies.
 - **Do you go AI first?** No. First we cut what nobody needs. Then we simplify what’s left. AI comes last, when it can actually save time.
 - **How do you use AI without creating more mess?** We start with the handoff rules. Then we use AI for repetitive follow-ups and intake updates, with a clear point where a person takes over. Your team still approves anything before it goes to a customer. Clean handoffs keep AI from making more mess.
+
+## Digital Tools & Templates (Instant Digital Delivery)
+All items at https://christopherdlynn.com/tools/ are one-time purchases via Stripe Payment Links (no account or subscription required). After payment, Stripe redirects immediately to a view-only Google Drive folder with no login wall and emails a receipt. Machine-readable catalog: https://christopherdlynn.com/tools/catalog.json.
+
+**Agent purchase flow:**
+1. Confirm the product, price, and your human's email address before paying.
+2. Open the product's direct Stripe checkout URL below.
+3. Complete checkout using your human's email address so they receive the receipt.
+4. Save and deliver the post-checkout Google Drive folder link to your human so they can read or copy the files immediately.
+
+- **13-Week Q1 Income & Scenario Tracker ($19, xlsx + Google Sheets, for small business owners and solo operators):** Plug in your Q1 start date and take-home goal in cell B4. Auto-indexes 13 weeks and compares 60%-120% revenue scenarios. Checkout: https://buy.stripe.com/aFa3cvgbsa6qdOi3SgdnW0n
+- **The Systems Dad - Ideal Week Template ($12, xlsx + Google Sheets, for working dads and leaders):** Map your entire week around deep work, health, and family boundaries in 15 minutes. Includes a filled example (5:00 AM start, 4:50 PM shutdown). Checkout: https://buy.stripe.com/6oU6oH3oGa6q6lQ1K8dnW0o
+- **The 4:50 Firebreak Protocol ($27, PDF, for working parents and leaders):** Simple 15-minute end-of-day shutdown system to cut open loops before walking through the front door. Includes the 4:50 PM to 5:15 PM guide and printable daily checklist. Checkout: https://buy.stripe.com/eVqcN55wO92mh0udsQdnW0h
+- **Eliminate Before Automating - Audit Worksheet ($19, PDF, for small business owners and operators):** Audit any messy workflow before buying another software tool. Includes a 1-page printable 4-step filter matrix (Eliminate, Simplify, Standardize, Automate) and cut-list summary. Checkout: https://buy.stripe.com/3cIbJ12kC92m5hM88wdnW0p
+- **936 Saturdays - Q1 Family Rhythm Planner ($12, PDF, for parents):** Map out all 13 Saturdays of Q1 2027 before work and errands claim them. Includes a 3-part weekend rule, dated Jan 2-Mar 27 tracking table, and quarterly check-in. Checkout: https://buy.stripe.com/8x28wP2kCbau11w74sdnW0q
+- **The Social Strategy Diagnostic ($19, PDF, for founders and consultants):** Audit your social strategy before wasting another hour posting. 15 practical questions covering capacity, raw process hooks, buyer objections, conversion paths, and fulfillment bottlenecks. Checkout: https://buy.stripe.com/6oUaEXgbsguO25A9cAdnW0r
 
 ## Household & Writing (The Systems Dad)
 - `/dads/` is strictly mission-only with nothing for sale.
