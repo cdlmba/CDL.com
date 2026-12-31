@@ -1,5 +1,10 @@
 import { redirectIfNeeded, withHsts } from "./scripts/canonical-host.mjs";
 import { CHECKUP_PATH, handleCheckupLead } from "./scripts/checkup-lead.mjs";
+import {
+  SPRINT_INTAKE_PAGE_PREFIX,
+  SPRINT_INTAKE_PATH,
+  handleSprintIntake,
+} from "./scripts/sprint-intake.mjs";
 
 function cacheControlFor(pathname, contentType) {
   if (pathname.startsWith("/fonts/")) {
@@ -88,6 +93,10 @@ export default {
       return withHsts(request, withSecurityHeaders(await handleCheckupLead(request, env)));
     }
 
+    if (pathname === SPRINT_INTAKE_PATH) {
+      return withHsts(request, withSecurityHeaders(await handleSprintIntake(request, env)));
+    }
+
     const isCacheableMethod =
       request.method === "GET" || request.method === "HEAD";
     const useEdgeCache = isCacheableMethod && isCacheableAssetPath(pathname);
@@ -109,10 +118,23 @@ export default {
     }
 
     const assetResponse = await env.ASSETS.fetch(request);
-    const response = withHsts(
+    let response = withHsts(
       request,
       withSecurityHeaders(withCacheControl(request, assetResponse)),
     );
+
+    if (
+      pathname === SPRINT_INTAKE_PAGE_PREFIX ||
+      pathname.startsWith(SPRINT_INTAKE_PAGE_PREFIX + "/")
+    ) {
+      const headers = new Headers(response.headers);
+      headers.set("X-Robots-Tag", "noindex, nofollow");
+      response = new Response(response.body, {
+        status: response.status,
+        statusText: response.statusText,
+        headers,
+      });
+    }
 
     if (
       cache &&

@@ -16,5 +16,11 @@
     "run_worker_first": true
   },
   "previews": {},
-  "kv_namespaces": [{ "binding": "CHECKUP_LEADS", "id": "a7311c9966a14ba89d4e2000babfed96" }]
+  "kv_namespaces": [{ "binding": "CHECKUP_LEADS", "id": "a7311c9966a14ba89d4e2000babfed96" }],
+  "send_email": [
+    {
+      "name": "INTAKE_EMAIL",
+      "destination_address": "christopher.d.lynn@gmail.com"
+    }
+  ]
 }
