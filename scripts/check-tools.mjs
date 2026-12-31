@@ -60,6 +60,15 @@ if (!page.includes("https://buy.stripe.com/eVqcN55wO92mh0udsQdnW0h")) {
 if (!page.includes("Get the Protocol - $27")) {
   errors.push("tools/index.html must show $27 on The 4:50 Firebreak Protocol CTA button");
 }
+if (!page.includes("Eliminate Before Automating - Audit Worksheet")) {
+  errors.push("tools/index.html must include Eliminate Before Automating - Audit Worksheet card");
+}
+if (!page.includes("https://buy.stripe.com/3cIbJ12kC92m5hM88wdnW0p")) {
+  errors.push("tools/index.html must link to the live Audit Worksheet Stripe Payment Link");
+}
+if (!page.includes("Get the Worksheet - $19")) {
+  errors.push("tools/index.html must show $19 on the Audit Worksheet CTA button");
+}
 
 if (!sitemap.includes("https://christopherdlynn.com/tools/")) {
   errors.push("sitemap.xml must list https://christopherdlynn.com/tools/");
