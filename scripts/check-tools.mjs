@@ -36,7 +36,7 @@ if (!page.includes("Digital Tools &amp; Templates")) {
 if (!page.includes("13-Week Q1 Income &amp; Scenario Tracker")) {
   errors.push("tools/index.html must include 13-Week Q1 Income & Scenario Tracker card");
 }
-if (!page.includes("https://buy.stripe.com/aFa3cvgbsa6qdOi3SgdnW0")) {
+if (!page.includes("https://buy.stripe.com/aFa3cvgbsa6qdOi3SgdnW0n")) {
   errors.push("tools/index.html must link to the live $19 Stripe Payment Link");
 }
 
