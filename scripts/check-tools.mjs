@@ -1,0 +1,66 @@
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { DIRECTORY_PAGES, redirectIfNeeded } from "./canonical-host.mjs";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const read = (p) => readFileSync(join(root, p), "utf8");
+const errors = [];
+
+const page = read("tools/index.html");
+const home = read("index.html");
+const systems = read("systems/index.html");
+const sitemap = read("sitemap.xml");
+const llms = read("llms.txt");
+
+const cssVersion = (home.match(/\/css\/styles\.css\?v=[\w-]+/) || [])[0];
+if (!cssVersion || !page.includes(cssVersion)) {
+  errors.push(`tools/index.html must match home CSS version (${cssVersion})`);
+}
+
+if (!page.includes('<link rel="canonical" href="https://christopherdlynn.com/tools/" />')) {
+  errors.push("tools/index.html must include a self-referencing canonical URL");
+}
+if (/noindex/i.test(page)) {
+  errors.push("tools/index.html must be indexable (no noindex tag)");
+}
+if (/\bplaceholder\b/i.test(page)) {
+  errors.push('tools/index.html must not contain the literal word "placeholder"');
+}
+if (page.includes("\u2014") || /&mdash;/i.test(page)) {
+  errors.push("tools/index.html must not contain em-dashes");
+}
+if (!page.includes("Digital Tools &amp; Templates")) {
+  errors.push("tools/index.html must include Digital Tools & Templates heading");
+}
+if (!page.includes("13-Week Q1 Income &amp; Scenario Tracker")) {
+  errors.push("tools/index.html must include 13-Week Q1 Income & Scenario Tracker card");
+}
+if (!page.includes("https://buy.stripe.com/aFa3cvgbsa6qdOi3SgdnW0")) {
+  errors.push("tools/index.html must link to the live $19 Stripe Payment Link");
+}
+
+if (!sitemap.includes("https://christopherdlynn.com/tools/")) {
+  errors.push("sitemap.xml must list https://christopherdlynn.com/tools/");
+}
+if (!llms.includes("https://christopherdlynn.com/tools/")) {
+  errors.push("llms.txt must list https://christopherdlynn.com/tools/");
+}
+if (!DIRECTORY_PAGES.includes("/tools/")) {
+  errors.push("DIRECTORY_PAGES must include /tools/");
+}
+if (!systems.includes('href="/tools/"')) {
+  errors.push("systems/index.html must link to /tools/");
+}
+
+const redir = redirectIfNeeded(new Request("https://christopherdlynn.com/tools"));
+if (!redir || redir.status !== 301 || redir.headers.get("Location") !== "https://christopherdlynn.com/tools/") {
+  errors.push("https://christopherdlynn.com/tools must 301-redirect to https://christopherdlynn.com/tools/");
+}
+
+if (errors.length) {
+  console.error("Tools checks failed:\n- " + errors.join("\n- "));
+  process.exit(1);
+}
+
+console.log("OK: /tools page, live Stripe link, /systems link, sitemap, llms.txt, and canonical redirect are in place.");

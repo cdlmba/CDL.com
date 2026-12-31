@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "python3 -m http.server 8080 --bind 127.0.0.1",
     "build": "npm test",
-    "test": "node scripts/check-tokens.mjs && node scripts/check-home.mjs && node scripts/check-pages.mjs && node scripts/check-placeholders.mjs && node scripts/check-stack.mjs && node scripts/check-a11y.mjs && node scripts/check-availability.mjs && node scripts/check-checkup.mjs && node scripts/check-writing.mjs && node scripts/check-sprint-intake.mjs && node scripts/indexnow-ping.mjs --dry-run",
+    "test": "node scripts/check-tokens.mjs && node scripts/check-home.mjs && node scripts/check-pages.mjs && node scripts/check-placeholders.mjs && node scripts/check-stack.mjs && node scripts/check-a11y.mjs && node scripts/check-availability.mjs && node scripts/check-checkup.mjs && node scripts/check-writing.mjs && node scripts/check-sprint-intake.mjs && node scripts/check-tools.mjs && node scripts/indexnow-ping.mjs --dry-run",
     "test:live": "node scripts/check-availability.mjs --live",
     "indexnow": "node scripts/indexnow-ping.mjs",
     "indexnow:dry-run": "node scripts/indexnow-ping.mjs --dry-run",

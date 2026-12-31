@@ -15,6 +15,7 @@ export const DIRECTORY_PAGES = [
   "/dads/",
   "/about/",
   "/for-ai/",
+  "/tools/",
   "/writing/",
   "/writing/2026-04-16-the-automated-governance-layer/",
   "/writing/2026-03-12-the-lie-you-were-told-about-notifications/",
