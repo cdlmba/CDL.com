@@ -1186,7 +1186,7 @@ a.btn-primary:hover {
   border: 1px solid var(--border);
   border-radius: 4px;
   overflow: hidden;
-  background: var(--surface);
+  background: #10100E;
 }
 
 .prototype-image {
