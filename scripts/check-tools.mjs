@@ -78,6 +78,15 @@ if (!page.includes("https://buy.stripe.com/8x28wP2kCbau11w74sdnW0q")) {
 if (!page.includes("Get the Planner - $12")) {
   errors.push("tools/index.html must show $12 on the 936 Saturdays Planner CTA button");
 }
+if (!page.includes("The Social Strategy Diagnostic")) {
+  errors.push("tools/index.html must include The Social Strategy Diagnostic card");
+}
+if (!page.includes("https://buy.stripe.com/6oUaEXgbsguO25A9cAdnW0r")) {
+  errors.push("tools/index.html must link to the live Social Strategy Diagnostic Stripe Payment Link");
+}
+if (!page.includes("Get the Diagnostic - $19")) {
+  errors.push("tools/index.html must show $19 on The Social Strategy Diagnostic CTA button");
+}
 
 if (!sitemap.includes("https://christopherdlynn.com/tools/")) {
   errors.push("sitemap.xml must list https://christopherdlynn.com/tools/");
