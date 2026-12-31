@@ -42,7 +42,7 @@ for (const { relativePath, source } of pages) {
 const dads = pages.find((page) => page.relativePath === "dads/index.html").source;
 must(
   dads.includes("https://thesystemsdad.substack.com"),
-  "Dads must keep the Field Notes outbound link",
+  "Dads must keep the Work Mode; Home Mode outbound link",
 );
 
 const fontFiles = readdirSync(join(root, "fonts"));

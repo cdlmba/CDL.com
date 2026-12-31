@@ -255,27 +255,26 @@ for (const [page, label] of [
   }
 }
 
-mustInclude(dads, "<title>The Systems Dad · Household Systems &amp; Field Notes</title>", "Dads must set a title");
+mustInclude(dads, "<title>The Systems Dad · Work Mode; Home Mode</title>", "Dads must set a title");
 mustInclude(dads, 'class="path-card path-dads"', "Dads must use path-dads");
 mustInclude(dads, "<h2>", "Dads must include at least one content section");
 mustInclude(
   dads,
-  "The Systems Dad (COO for Families): free household rhythms built around The 4:50 Choice, Sabbath, and 936 Saturdays",
+  "The Systems Dad: practical household rhythms built around The 4:50 Choice, Sabbath, and 936 Saturdays, plus the weekly Work Mode; Home Mode newsletter.",
   "Dads must set a meta description",
 );
+mustInclude(dads, "Three shifts", "Dads must include Three shifts");
+mustInclude(dads, "What my week looks like", "Dads must include What my week looks like");
 mustInclude(
   dads,
   'href="https://thesystemsdad.substack.com"',
-  "Dads must link Substack for the weekly letter",
+  "Dads must link Substack for the weekly newsletter",
 );
-if (!/Everything\s+here is free/.test(dads)) {
-  errors.push("Dads must lead with the free gift posture");
-}
 if (/\bkits?\b/i.test(dads)) {
   errors.push("Dads must not mention kits");
 }
 if (/buy\.stripe\.com|stan\.store/i.test(dads)) {
-  errors.push("Dads must not add a checkout link next to the no-sale claim");
+  errors.push("Dads must not add a checkout link next to the newsletter");
 }
 
 mustInclude(about, "<title>About Christopher D. Lynn · Program Manager &amp; Systems</title>", "About must set a title");
