@@ -48,6 +48,9 @@ if (!page.includes("The Systems Dad - Ideal Week Template")) {
 if (!page.includes("https://buy.stripe.com/6oU6oH3oGa6q6lQ1K8dnW0o")) {
   errors.push("tools/index.html must link to the live Ideal Week Template Stripe Payment Link");
 }
+if (!page.includes("Get the Template - $12")) {
+  errors.push("tools/index.html must show $12 on the Ideal Week Template CTA button");
+}
 
 if (!sitemap.includes("https://christopherdlynn.com/tools/")) {
   errors.push("sitemap.xml must list https://christopherdlynn.com/tools/");
