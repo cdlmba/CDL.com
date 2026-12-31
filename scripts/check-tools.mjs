@@ -39,6 +39,15 @@ if (!page.includes("13-Week Q1 Income &amp; Scenario Tracker")) {
 if (!page.includes("https://buy.stripe.com/aFa3cvgbsa6qdOi3SgdnW0n")) {
   errors.push("tools/index.html must link to the live $19 Stripe Payment Link");
 }
+if (!page.includes('class="path-grid"') || !page.includes("path-dads")) {
+  errors.push("tools/index.html must render both template cards in a path-grid with path-dads");
+}
+if (!page.includes("The Systems Dad - Ideal Week Template")) {
+  errors.push("tools/index.html must include The Systems Dad - Ideal Week Template card");
+}
+if (!page.includes("https://buy.stripe.com/6oU6oH3oGa6q6lQ1K8dnW0o")) {
+  errors.push("tools/index.html must link to the live Ideal Week Template Stripe Payment Link");
+}
 
 if (!sitemap.includes("https://christopherdlynn.com/tools/")) {
   errors.push("sitemap.xml must list https://christopherdlynn.com/tools/");

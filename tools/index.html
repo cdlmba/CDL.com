@@ -65,16 +65,33 @@
           "url": "https://christopherdlynn.com/"
         },
         "mainEntity": {
-          "@type": "Product",
-          "name": "13-Week Q1 Income & Scenario Tracker",
-          "description": "Plug in your Q1 start date and take-home goal in cell B4. Auto-indexes 13 weeks and compares 60%-120% revenue scenarios. Excel (.xlsx) + Google Sheets.",
-          "offers": {
-            "@type": "Offer",
-            "price": "19",
-            "priceCurrency": "USD",
-            "availability": "https://schema.org/InStock",
-            "url": "https://buy.stripe.com/aFa3cvgbsa6qdOi3SgdnW0n"
-          }
+          "@type": "ItemList",
+          "itemListElement": [
+            {
+              "@type": "Product",
+              "name": "13-Week Q1 Income & Scenario Tracker",
+              "description": "Plug in your Q1 start date and take-home goal in cell B4. Auto-indexes 13 weeks and compares 60%-120% revenue scenarios. Excel (.xlsx) + Google Sheets.",
+              "offers": {
+                "@type": "Offer",
+                "price": "19",
+                "priceCurrency": "USD",
+                "availability": "https://schema.org/InStock",
+                "url": "https://buy.stripe.com/aFa3cvgbsa6qdOi3SgdnW0n"
+              }
+            },
+            {
+              "@type": "Product",
+              "name": "The Systems Dad - Ideal Week Template",
+              "description": "Map your entire week around deep work, health, and family boundaries in 15 minutes. Includes a filled example (5:00 AM start, 4:50 PM shutdown) ready to customize in Excel or Google Sheets.",
+              "offers": {
+                "@type": "Offer",
+                "price": "19",
+                "priceCurrency": "USD",
+                "availability": "https://schema.org/InStock",
+                "url": "https://buy.stripe.com/6oU6oH3oGa6q6lQ1K8dnW0o"
+              }
+            }
+          ]
         }
       }
     </script>
@@ -136,6 +153,7 @@
       .section+.section{margin-top:var(--section-gap)}.text-block{width:100%;max-width:var(--content-max)}
       .path-card{display:flex;flex-direction:column;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-left-width:var(--path-border-width);padding:var(--space-lg)}
       .path-systems{border-left-color:var(--accent-primary)}
+      .path-dads{border-left-color:var(--accent-secondary)}
     </style>
     <link
       rel="stylesheet"
@@ -295,27 +313,48 @@
           </p>
         </section>
 
-        <section class="section text-block" aria-labelledby="q1-tracker-heading">
-          <div class="path-card path-systems">
-            <h2 id="q1-tracker-heading">13-Week Q1 Income &amp; Scenario Tracker</h2>
-            <p>
-              Plug in your Q1 start date and take-home goal in cell B4.
-              Auto-indexes 13 weeks and compares 60%-120% revenue scenarios.
-              Excel (.xlsx) + Google Sheets.
-            </p>
-            <p>
-              Instant access after checkout: view-only Google Drive folder with
-              the Excel file and a one-click Google Sheets copy link.
-            </p>
-            <p class="path-actions">
-              <a
-                class="btn btn-primary"
-                href="https://buy.stripe.com/aFa3cvgbsa6qdOi3SgdnW0n"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Get the Template - $19</a
-              >
-            </p>
+        <section class="section text-block" aria-label="Templates">
+          <div class="path-grid">
+            <div class="path-card path-systems">
+              <h2 id="q1-tracker-heading">13-Week Q1 Income &amp; Scenario Tracker</h2>
+              <p>
+                Plug in your Q1 start date and take-home goal in cell B4.
+                Auto-indexes 13 weeks and compares 60%-120% revenue scenarios.
+                Excel (.xlsx) + Google Sheets.
+              </p>
+              <p>
+                Instant access after checkout: view-only Google Drive folder with
+                the Excel file and a one-click Google Sheets copy link.
+              </p>
+              <div class="path-actions">
+                <a
+                  class="btn btn-primary"
+                  href="https://buy.stripe.com/aFa3cvgbsa6qdOi3SgdnW0n"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Get the Template - $19</a
+                >
+              </div>
+            </div>
+
+            <div class="path-card path-dads">
+              <h2 id="ideal-week-heading">The Systems Dad - Ideal Week Template</h2>
+              <p>
+                Map your entire week around deep work, health, and family
+                boundaries in 15 minutes. Includes a filled example (5:00 AM
+                start, 4:50 PM shutdown) ready to customize in Excel or Google
+                Sheets.
+              </p>
+              <div class="path-actions">
+                <a
+                  class="btn btn-primary"
+                  href="https://buy.stripe.com/6oU6oH3oGa6q6lQ1K8dnW0o"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Get the Template - $19</a
+                >
+              </div>
+            </div>
           </div>
         </section>
 
