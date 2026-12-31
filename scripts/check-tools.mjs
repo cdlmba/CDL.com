@@ -87,6 +87,17 @@ if (!page.includes("https://buy.stripe.com/6oUaEXgbsguO25A9cAdnW0r")) {
 if (!page.includes("Get the Diagnostic - $19")) {
   errors.push("tools/index.html must show $19 on The Social Strategy Diagnostic CTA button");
 }
+for (const marker of [
+  'class="flip-card',
+  "flip-card-front",
+  "flip-card-back",
+  "flip-toggle",
+  "is-flipped",
+]) {
+  if (!page.includes(marker)) {
+    errors.push(`tools/index.html must include flip-card marker: ${marker}`);
+  }
+}
 
 if (!sitemap.includes("https://christopherdlynn.com/tools/")) {
   errors.push("sitemap.xml must list https://christopherdlynn.com/tools/");
