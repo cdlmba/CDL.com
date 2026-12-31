@@ -39,7 +39,7 @@ if (!page.includes("13-Week Q1 Income &amp; Scenario Tracker")) {
 if (!page.includes("https://buy.stripe.com/aFa3cvgbsa6qdOi3SgdnW0n")) {
   errors.push("tools/index.html must link to the live $19 Stripe Payment Link");
 }
-if (!page.includes('class="path-grid"') || !page.includes("path-dads")) {
+if (!page.includes('class="path-grid') || !page.includes("path-dads")) {
   errors.push("tools/index.html must render both template cards in a path-grid with path-dads");
 }
 if (!page.includes("The Systems Dad - Ideal Week Template")) {
