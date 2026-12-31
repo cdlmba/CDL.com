@@ -93,9 +93,25 @@ for (const marker of [
   "flip-card-back",
   "flip-toggle",
   "is-flipped",
+  'id="product-details-heading"',
+  'class="tools-breakdown"',
 ]) {
   if (!page.includes(marker)) {
-    errors.push(`tools/index.html must include flip-card marker: ${marker}`);
+    errors.push(`tools/index.html must include marker: ${marker}`);
+  }
+}
+
+for (const url of [
+  "https://buy.stripe.com/aFa3cvgbsa6qdOi3SgdnW0n",
+  "https://buy.stripe.com/6oU6oH3oGa6q6lQ1K8dnW0o",
+  "https://buy.stripe.com/eVqcN55wO92mh0udsQdnW0h",
+  "https://buy.stripe.com/3cIbJ12kC92m5hM88wdnW0p",
+  "https://buy.stripe.com/8x28wP2kCbau11w74sdnW0q",
+  "https://buy.stripe.com/6oUaEXgbsguO25A9cAdnW0r",
+]) {
+  const count = page.split(url).length - 1;
+  if (count < 3) {
+    errors.push(`tools/index.html must include ${url} at least 3 times (found ${count})`);
   }
 }
 
