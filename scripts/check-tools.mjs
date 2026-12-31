@@ -51,6 +51,15 @@ if (!page.includes("https://buy.stripe.com/6oU6oH3oGa6q6lQ1K8dnW0o")) {
 if (!page.includes("Get the Template - $12")) {
   errors.push("tools/index.html must show $12 on the Ideal Week Template CTA button");
 }
+if (!page.includes("The 4:50 Firebreak Protocol")) {
+  errors.push("tools/index.html must include The 4:50 Firebreak Protocol card");
+}
+if (!page.includes("https://buy.stripe.com/eVqcN55wO92mh0udsQdnW0h")) {
+  errors.push("tools/index.html must link to the live 4:50 Firebreak Protocol Stripe Payment Link");
+}
+if (!page.includes("Get the Protocol - $27")) {
+  errors.push("tools/index.html must show $27 on The 4:50 Firebreak Protocol CTA button");
+}
 
 if (!sitemap.includes("https://christopherdlynn.com/tools/")) {
   errors.push("sitemap.xml must list https://christopherdlynn.com/tools/");
